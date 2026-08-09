@@ -438,6 +438,7 @@ assert determinant(-ENDPOINT, END_OTHER_RAY) > K()
 # bounded-result inconsistency under this frame.
 SIDE_VECTOR = canonical_coordinate(1, 8) - canonical_coordinate(1, 0)
 LENGTH_RATIO_SQUARED = norm_squared(ENDPOINT) / norm_squared(SIDE_VECTOR)
+assert LENGTH_RATIO_SQUARED == K(F(307, 2), F(137, 2))
 assert LENGTH_RATIO_SQUARED < K(14400)
 
 
@@ -473,6 +474,11 @@ def main() -> None:
     print(f"FACE_CROSSINGS: {len(CROSSINGS)}")
     print(f"ENDPOINT_A: {ENDPOINT.A}")
     print(f"ENDPOINT_B: {ENDPOINT.B}")
+    print("LENGTH_SQUARED_IN_EDGE_UNITS: 85+137*phi = (307+137*sqrt(5))/2")
+    print(
+        "LENGTH_SQUARED_IN_EDGE_UNITS_APPROX: "
+        f"{LENGTH_RATIO_SQUARED.approx():.12f}"
+    )
     print(f"LENGTH_IN_EDGE_UNITS: {LENGTH_RATIO_SQUARED.approx() ** 0.5:.12f}")
     print("INTERMEDIATE_VERTEX_HITS: 0")
     print("COLLINEAR_VERTEX_OCCURRENCES: 2 (start and endpoint only)")

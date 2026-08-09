@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "SHA256SUMS.txt"
-EXPECTED_PDF_SHA256 = (
+STALE_PDF_SHA256 = (
     "5b1f46eca24f6f3b5a6d8539aa37668dea1fe09a9e7ba12c5d63b6a1fa2f20f6"
 )
 
@@ -151,6 +151,143 @@ def verify_privacy_and_redistribution(files: set[str]) -> None:
             raise AssertionError(f"email address found in public candidate: {rel}")
 
 
+def multiply_phi(x: tuple[int, int], y: tuple[int, int]) -> tuple[int, int]:
+    """Multiply a+b*phi pairs using phi^2=phi+1."""
+
+    a, b = x
+    c, d = y
+    return a * c + b * d, a * d + b * c + b * d
+
+
+def verify_witness_semantics(files: set[str]) -> None:
+    """Prevent a coordinate-scale change from being called a second witness."""
+
+    raw_square = (118, 189)
+    side_square = (3, -1)
+    edge_normalized_square = (85, 137)
+    if multiply_phi(edge_normalized_square, side_square) != raw_square:
+        raise AssertionError("raw-to-edge-normalized length identity failed")
+    if (
+        2 * edge_normalized_square[0] + edge_normalized_square[1],
+        edge_normalized_square[1],
+    ) != (307, 137):
+        raise AssertionError("phi-to-sqrt(5) normalized-length identity failed")
+
+    independent_source = (
+        ROOT / "verification/src/independent/verify_counterexample.py"
+    ).read_text(encoding="utf-8")
+    independent_log = (
+        ROOT / "verification/logs/independent_expected.txt"
+    ).read_text(encoding="utf-8")
+    canonical_log = (
+        ROOT / "verification/logs/canonical_candidate_expected.txt"
+    ).read_text(encoding="utf-8")
+
+    source_markers = [
+        "CANONICAL_VERTEX_RELABELING = (",
+        "CANONICAL_FACE_RELABELING = (",
+        "CANONICAL_FACE_PATH = (",
+        "CANONICAL_CROSSED_EDGES = (",
+        "assert edge_normalized_length_sq == Ratio(K(85, 137))",
+        "WITNESS_RELATION_TO_CANONICAL: SAME_PHYSICAL_WITNESS_UNDER_RELABELING",
+    ]
+    for marker in source_markers:
+        if marker not in independent_source:
+            raise AssertionError(f"independent verifier missing semantic marker: {marker}")
+
+    log_markers = [
+        "WITNESS_RELATION_TO_CANONICAL: SAME_PHYSICAL_WITNESS_UNDER_RELABELING",
+        "CANONICAL_VERTEX_RELABELING: 0->0 1->8 2->10 3->2",
+        "CANONICAL_FACE_PATH_MATCH: PASS",
+        "CANONICAL_CROSSED_EDGES_MATCH: PASS",
+        "RAW_COORDINATE_LENGTH_SQUARED: 118+189*phi = (425+189*sqrt(5))/2",
+        "RAW_COORDINATE_LENGTH_APPROX: 20.586607876814725",
+        "PENTAGON_SIDE_SQUARED_IN_RAW_COORDINATES: 3-phi = (5-sqrt(5))/2",
+        "EDGE_NORMALIZED_LENGTH_SQUARED: 85+137*phi = (307+137*sqrt(5))/2",
+        "EDGE_NORMALIZED_LENGTH_APPROX: 17.512014631639",
+    ]
+    positions = []
+    for marker in log_markers:
+        position = independent_log.find(marker)
+        if position < 0:
+            raise AssertionError(f"independent expected log missing semantic marker: {marker}")
+        positions.append(position)
+    if positions != sorted(positions):
+        raise AssertionError("independent expected log semantic markers are out of order")
+    canonical_length_markers = [
+        "LENGTH_SQUARED_IN_EDGE_UNITS: 85+137*phi = (307+137*sqrt(5))/2",
+        "LENGTH_SQUARED_IN_EDGE_UNITS_APPROX: 306.670656458736",
+        "LENGTH_IN_EDGE_UNITS: 17.512014631639",
+    ]
+    for marker in canonical_length_markers:
+        if marker not in canonical_log:
+            raise AssertionError(f"canonical expected log lost length marker: {marker}")
+
+    required_public_markers = {
+        "README.md": "same physical headline witness under an exact relabeling",
+        "REPRODUCIBILITY.md": "same physical witness, not a second counterexample",
+        "verification/README.md": "same finite counterexample",
+        "CLAIMS_EVIDENCE_MATRIX.md": (
+            "same physical headline witness under relabeling"
+        ),
+        "STATUS.md": "same physical headline witness, not an additional counterexample",
+        "PROVENANCE.md": "same physical witness under relabeling",
+        "release/RELEASE_NOTES_v1.0.0.md": (
+            "same-witness encoding with exact relabeling"
+        ),
+        "audits/public_safe_reports/MATHEMATICAL_AUDIT.md": (
+            "same physical headline witness"
+        ),
+        "audits/public_safe_reports/FRESH_HOSTILE_MATHEMATICAL_AUDIT_2026-08-09.md": (
+            "SAME_PHYSICAL_WITNESS_UNDER_RELABELING"
+        ),
+        "proof/PROBLEM_AND_PROOF.md": (
+            "S = 306.670656458736..., sqrt(S) = 17.512014631639..."
+        ),
+        "paper/manuscript.tex": (
+            "approximately $306.670656458736$; its square root, the edge-unit length, "
+            "is approximately $17.512014631639$"
+        ),
+        "audits/public_safe_reports/PRIORITY_AUDIT_ARCHITECTURE_2026-08-09.md": (
+            "Exact squared edge-unit length `(307+137*sqrt(5))/2`"
+        ),
+        "SECURITY.md": "third-party `xu-cheng/latex-action`, pinned in `pdf.yml`",
+    }
+    for rel, marker in required_public_markers.items():
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        if " ".join(marker.split()) not in " ".join(text.split()):
+            raise AssertionError(f"{rel} lost the same-witness semantic boundary")
+
+    false_claim_fragments = [
+        "two distinct explicit counterexamples",
+        "distinct second explicit witness",
+        "not a relabeling of the headline witness",
+        "certifies a distinct witness rather than a relabeling",
+        "different source-type-`a0` distance-two short geodesic",
+        "second-counterexample verifier",
+        "second exact counterexample verifier",
+        "$(307+137\\sqrt5)/2$, approximately $17.512",
+        "| exact length `(307+137*sqrt(5))/2`",
+        "which is approximately `17.512014631639`",
+    ]
+    for rel in sorted(files):
+        path = ROOT / rel
+        if rel == "scripts/verify_repository.py" or path.suffix.lower() not in TEXT_SUFFIXES:
+            continue
+        text = path.read_text(encoding="utf-8", errors="strict")
+        lowered = text.lower()
+        for fragment in false_claim_fragments:
+            if fragment in lowered:
+                raise AssertionError(f"stale distinct-witness claim in {rel}: {fragment!r}")
+        if path.suffix.lower() == ".md" and (
+            "20.5866" in text or "20.587" in text
+        ):
+            if not all(marker in lowered for marker in ["raw", "edge-normalized", "17.512"]):
+                raise AssertionError(
+                    f"raw-coordinate length lacks normalization context in {rel}"
+                )
+
+
 def verify_scope() -> None:
     headline_files = [
         ROOT / "README.md",
@@ -172,21 +309,22 @@ def verify_scope() -> None:
             if phrase in text:
                 raise AssertionError(f"quarantined extension imported into {path.name}: {phrase}")
     status = (ROOT / "STATUS.md").read_text(encoding="utf-8")
-    if "PUBLIC_CANDIDATE_PASS_VISIBILITY_PENDING" not in status:
-        raise AssertionError("STATUS.md must retain the reconciled release hold")
+    if "MANUSCRIPT_UNIT_REPAIR_PRIVATE_CI_PENDING" not in status:
+        raise AssertionError("STATUS.md must retain the unit-repair private-CI hold")
     if "No absolute historical-priority or first-discovery claim" not in status:
         raise AssertionError("STATUS.md must retain the priority disclaimer")
     if not (ROOT / "paper/manuscript.pdf").is_file():
         raise AssertionError("exact-source manuscript PDF is required")
-    if digest(ROOT / "paper/manuscript.pdf") != EXPECTED_PDF_SHA256:
-        raise AssertionError("paper/manuscript.pdf is not the preflighted exact-source artifact")
+    if digest(ROOT / "paper/manuscript.pdf") != STALE_PDF_SHA256:
+        raise AssertionError("paper/manuscript.pdf is not the recorded stale artifact")
     build_status = (ROOT / "paper/BUILD_STATUS.md").read_text(encoding="utf-8")
     required_build_markers = [
-        "CURRENT_SOURCE_PDF_REBUILD: PASS_PRIVATE_CI",
-        "CURRENT_SOURCE_VISUAL_PREFLIGHT: PASS",
-        "CURRENT_SOURCE_PDF_PARITY: ESTABLISHED_BY_EXACT_SOURCE_PRIVATE_CI",
-        "CURRENT_PDF_STATUS: EXACT_SOURCE_PRIVATE_CI_PASS",
-        "CURRENT_PDF_SHA256: 5b1f46eca24f6f3b5a6d8539aa37668dea1fe09a9e7ba12c5d63b6a1fa2f20f6",
+        "CURRENT_SOURCE_PDF_REBUILD: PENDING_PRIVATE_CI",
+        "CURRENT_SOURCE_VISUAL_PREFLIGHT: PENDING_NEW_ARTIFACT",
+        "CURRENT_SOURCE_PDF_PARITY: NOT_ESTABLISHED_SOURCE_CHANGED",
+        "CURRENT_PDF_STATUS: STALE_SUPERSEDED_ARTIFACT",
+        "STALE_PDF_SHA256: 5b1f46eca24f6f3b5a6d8539aa37668dea1fe09a9e7ba12c5d63b6a1fa2f20f6",
+        "EVIDENCE_BUNDLE_STATUS: STALE_PENDING_REBUILT_PDF",
         "RELEASE_BADGE_ELIGIBLE: NO",
     ]
     for marker in required_build_markers:
@@ -194,11 +332,11 @@ def verify_scope() -> None:
             raise AssertionError(f"BUILD_STATUS.md missing current boundary: {marker}")
     preflight = (ROOT / "paper/PDF_PREFLIGHT.md").read_text(encoding="utf-8")
     required_preflight_markers = [
-        "CURRENT_SOURCE_PDF_REBUILD: PASS_PRIVATE_CI",
-        "CURRENT_SOURCE_VISUAL_PREFLIGHT: PASS",
-        "CURRENT_SOURCE_PDF_PARITY: ESTABLISHED_BY_EXACT_SOURCE_PRIVATE_CI",
-        "CURRENT_ARTIFACT_VERDICT: PASS_FOR_EXACT_SOURCE_PRIVATE_CI",
-        "CURRENT_RELEASE_VERDICT: PUBLIC_CANDIDATE_PASS_VISIBILITY_PENDING",
+        "CURRENT_SOURCE_PDF_REBUILD: PENDING_PRIVATE_CI",
+        "CURRENT_SOURCE_VISUAL_PREFLIGHT: PENDING_NEW_ARTIFACT",
+        "CURRENT_SOURCE_PDF_PARITY: NOT_ESTABLISHED_SOURCE_CHANGED",
+        "CURRENT_ARTIFACT_VERDICT: STALE_DO_NOT_RELEASE",
+        "CURRENT_RELEASE_VERDICT: HOLD_UNIT_REPAIR_PDF_PENDING",
     ]
     for marker in required_preflight_markers:
         if marker not in preflight:
@@ -211,6 +349,20 @@ def verify_scope() -> None:
         raise AssertionError("README.md must retain the qualified novelty classification")
     if "RELEASE_NOTES_v1.0.0.md" not in readme:
         raise AssertionError("README.md must link the final Version 1.0.0 release notes")
+    if "Private repair hold" not in readme or "embedded PDF" not in readme:
+        raise AssertionError("README.md must disclose the stale PDF repair hold")
+
+    security = (ROOT / "SECURITY.md").read_text(encoding="utf-8")
+    security_markers = [
+        "third-party `xu-cheng/latex-action`",
+        "pinned in `pdf.yml`",
+        "approved private-CI dependency",
+        "No unpinned action, new local binary, or local dependency fetch",
+    ]
+    flat_security = " ".join(security.split())
+    for marker in security_markers:
+        if " ".join(marker.split()) not in flat_security:
+            raise AssertionError(f"SECURITY.md missing workflow boundary: {marker}")
 
     bibliography = (ROOT / "paper/references.bib").read_text(encoding="utf-8")
     manuscript = (ROOT / "paper/manuscript.tex").read_text(encoding="utf-8")
@@ -248,14 +400,16 @@ def main() -> int:
     verify_required(files)
     verify_ledger(files)
     verify_privacy_and_redistribution(files)
+    verify_witness_semantics(files)
     verify_scope()
     verify_archives()
     print(f"PUBLIC_FILES_CHECKED: {len(files)}")
     print("CHECKSUM_LEDGER: PASS")
     print("PRIVACY_AND_REDISTRIBUTION_SCAN: PASS")
+    print("WITNESS_SEMANTICS: SAME_PHYSICAL_WITNESS_UNDER_RELABELING PASS")
     print("CANONICAL_SCOPE_SCAN: PASS")
     print("ARCHIVE_INTEGRITY: PASS")
-    print("PUBLIC_CANDIDATE_VERIFICATION: PASS")
+    print("PRIVATE_SOURCE_REPAIR_VERIFICATION: PASS_PDF_REBUILD_PENDING")
     return 0
 
 

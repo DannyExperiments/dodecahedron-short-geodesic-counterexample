@@ -5,6 +5,12 @@ Internet used: no
 Scope: the literal core counterexample in the current manuscript; the proposed
 M10 or all-length classification is expressly excluded.
 
+Witness-equivalence correction: 2026-08-09. The original audit draft compared
+the independent verifier's raw circumradius-one length with the canonical
+edge-normalized length and therefore mislabeled one physical witness as two.
+Two exact follow-up adjudications agree on the relabeling and normalization
+below. The core mathematical verdict remains unchanged.
+
 ## Primary verdict
 
 ```text
@@ -16,6 +22,7 @@ NO_INTERMEDIATE_VERTEX: PASS
 GRAPH_DISTANCE_TWO: PASS
 SOURCE_TYPE_A0: PASS
 EDGE_NORMALIZED_LENGTH_FORMULA: PASS
+CROSS_ENCODING_EQUIVALENCE: SAME_PHYSICAL_WITNESS_UNDER_RELABELING
 FUCHS_CONJECTURE_3_2_REFUTED: YES
 FIRST_INVALID_INFERENCE: NONE
 M10_OR_GLOBAL_CLASSIFICATION_IMPORTED: NO
@@ -223,17 +230,45 @@ Division therefore gives the edge-normalized formula
 ```
 
 Its square root is approximately `17.512014631639`, exactly as stated in the
-manuscript.
+repaired manuscript. The squared value itself is approximately
+`306.670656458736`; these two quantities must not be conflated.
 
 ## 7. Independent encoding and replay
 
-The second verifier uses `Z[zeta_5]` and a reflection-word implementation, but
-it certifies a distinct witness rather than a relabeling of the manuscript's
-headline path. Its expected output gives face path `0 -> 5 -> 6 -> ...`,
-endpoints `0` and `3`, graph path `0-19-3`, and length about `20.5866`. Thus it
-independently corroborates the negation of the universal conjecture; it is not
-evidence for the headline witness's particular face word, endpoints, or
-length.
+The second verifier uses `Z[zeta_5]` and an independently written
+reflection-word implementation. Exact cross-encoding comparison shows that it
+certifies the same physical headline witness under relabeling. The vertex map
+is
+
+```text
+0->0  1->8  2->10  3->2  4->13  5->15  6->6  7->18  8->4  9->14
+10->12  11->1  12->9  13->5  14->19  15->7  16->11  17->3  18->17  19->16.
+```
+
+Under this map, independent face path `0 -> 5 -> 6 -> ...` becomes the full
+canonical face path `1 -> 3 -> 11 -> ...`; every crossed physical edge maps
+to the canonical crossed-edge list; endpoints `0,3` become `0,2`; and graph
+path `0-19-3` becomes `0-16-2`.
+
+The independent coordinate pentagon has circumradius one. Its raw squared
+displacement and raw length are
+
+```text
+118+189*phi = (425+189*sqrt(5))/2,
+20.586607876814725... .
+```
+
+Its side-square is `3-phi=(5-sqrt(5))/2`. Therefore
+
+```text
+(118+189*phi)/(3-phi)
+  = 85+137*phi
+  = (307+137*sqrt(5))/2,
+```
+
+with edge-normalized length `17.512014631639...`, exactly the canonical
+value. The second program is independent implementation evidence for the
+headline witness, not an additional counterexample.
 
 Replay results in the available host environment (Python 3.9.6) were:
 
@@ -252,9 +287,10 @@ all assertions and byte-matched the frozen expected log.  This is consistent
 with, but is not represented as, an unmodified replay.  The repository's
 Python-3.11 CI is the appropriate route for an unmodified run.
 
-The independent expected log's `LENGTH_SQUARED` and `LENGTH_APPROX` belong to
-that distinct witness. No normalization or equality with the headline
-length-`17.512` certificate is asserted.
+The repaired independent expected log labels the raw-coordinate square and
+length separately from the pentagon side-square and edge-normalized exact and
+approximate values. It also records the same-witness relabeling verdict and
+the exact face-path and crossed-edge matches.
 
 ## 8. Conclusion and exact scope
 

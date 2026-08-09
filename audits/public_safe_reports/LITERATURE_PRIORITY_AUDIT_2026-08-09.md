@@ -108,13 +108,14 @@ Searches included the following combinations and variants:
   `vertex-to-vertex geodesic`, `type A0`, `type A_0`, `graph distance two`,
   `endpoint distance`, `regular dodecahedron`, and `self-intersecting
   geodesic`;
-- the distinctive squared-length expression `307+137 sqrt(5)`;
+- the distinctive squared-length expression `(307+137 sqrt(5))/2`;
 - DOI, author, and problem-number searches across publisher pages, Crossref,
   OpenAlex, Semantic Scholar, arXiv discovery results, institutional
   repositories, author/bibliography pages, and general web search;
 - MathOverflow and public problem/discussion discovery searches.
 
-No overlap with the literal 16-face word, exact length, `A0` endpoint frame,
+No overlap with the literal 16-face word, exact squared-length expression,
+edge-unit length, `A0` endpoint frame,
 or graph-distance-two witness was located.  Searches for the bare phrase
 “Conjecture 3.2” produce many unrelated conjectures and were not treated as
 evidence without source-level matching.

@@ -19,7 +19,8 @@ comparison nor source audit replaces a PDF build and visual preflight.
 | no intermediate developed vertex | canonical verifier | preserved |
 | graph distance `2` through `0-16-2` | frozen certificate | preserved |
 | exact source identity `-S0=eta^2*S1` | source-frame verifier | preserved |
-| squared edge-unit length `(307+137 sqrt(5))/2` | canonical verifier | preserved |
+| squared edge-unit length `(307+137 sqrt(5))/2`, approximately `306.670656458736` | canonical verifier | preserved |
+| edge-unit length `sqrt((307+137 sqrt(5))/2)`, approximately `17.512014631639` | canonical verifier | preserved |
 | three transverse self-intersections | source-frame verifier | explicitly disclosed |
 | published census zero is erroneous under printed conditions | `evidence/CENSUS_RECONCILIATION.md` | qualified exactly |
 | historical enumeration failure mechanism | unavailable | stated unknown |
@@ -33,5 +34,6 @@ After the mathematical comparison, the Fuchs 2009 series number was corrected
 to `MPIM Preprint Series 2009 (91)` and an explicit Fuchs 2016 source was added
 for the sentence permitting self-intersections. These are source-supported
 citation repairs only; the theorem, certificate, and proof are unchanged. That
-exact source rebuilt in pinned private CI run `31292333118`; the integrated
-four-page A4 PDF passed page-by-page visual and private-text preflight.
+superseded source rebuilt in pinned private CI run `31292333118`; that
+four-page artifact passed its historical preflight. The current unit-corrected
+source awaits a new private-CI build and fresh visual/private-text preflight.

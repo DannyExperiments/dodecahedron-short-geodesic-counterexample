@@ -53,7 +53,7 @@ Together with strict sector membership, this gives `beta-alpha=2*pi/5`, hence so
 (307 + 137*sqrt(5))/2 = 85 + 137*phi,
 ```
 
-and the length is approximately `17.512014631639`. This is well inside the source's printed length cutoff of 120. The candidate therefore contradicts the literal statement of Fuchs Conjecture 3.2 and the corresponding printed census cell, assuming the independently audited exact certificate is correct. This report does not independently re-prove that certificate; it audits priority and terminology.
+the squared value is approximately `306.670656458736`, and the length is approximately `17.512014631639`. This is well inside the source's printed length cutoff of 120. The candidate therefore contradicts the literal statement of Fuchs Conjecture 3.2 and the corresponding printed census cell, assuming the independently audited exact certificate is correct. This report does not independently re-prove that certificate; it audits priority and terminology.
 
 ## PROOF_ARCHITECTURE_PRIOR_ART
 
@@ -79,7 +79,7 @@ No located source assembles these ingredients into the exact candidate or derive
 | Exact arithmetic in `Q(sqrt(5))` / cyclotomic pentagon coordinates | Standard pentagonal geometry; used broadly in dodecahedral unfolding and translation-surface computation | Standard | The exact displacement, crossing parameters, and witness length for this word |
 | Exact orientation, interval, and determinant certificate | Standard exact computational geometry | Standard | A compact replayable certificate for all fifteen crossings and all vertex-avoidance tests |
 | Face word and physical-edge sequence | No match located | Apparently new | Literal 15-crossing counterexample data |
-| Exact length `(307+137*sqrt(5))/2` | No match located | Apparently new | Exact metric invariant of the candidate |
+| Exact squared edge-unit length `(307+137*sqrt(5))/2` | No match located | Apparently new | Exact metric invariant of the candidate |
 
 ## EXTENSION_BY_EXTENSION_PRIORITY_TABLE
 
@@ -90,7 +90,7 @@ No located source assembles these ingredients into the exact candidate or derive
 | Classification of closed saddle connections on the dodecahedron | Yes | Known, Athreya--Aulicino--Hooper | Closed scope; does not imply this open segment |
 | Exact source-type-`A0`, graph-distance-two counterexample | No | Apparently new | Core result only |
 | Exact 15-crossing face word | No | Apparently new | A relabeled equivalent could evade text search |
-| Exact length `(307+137*sqrt(5))/2` | No | Apparently new | Exact-formula searches were negative; not an absolute certificate |
+| Exact squared edge-unit length `(307+137*sqrt(5))/2` | No | Apparently new | Exact-formula searches were negative; not an absolute certificate |
 | Figure-8 identity `-S0=eta^2*S1` for this witness | No | Apparently new | The type convention itself is Fuchs's |
 | Correction of the printed `A0`/distance-two census zero | No prior correction located | Apparently new consequence | The raw census code and 3,750-entry list were not located, so the implementation failure cannot be diagnosed |
 | A complete all-length symbolic classification (`M10`/`#19`) | Excluded | No claim audited | Must not be inferred from the core certificate |
@@ -170,7 +170,7 @@ The original enumeration program and raw 3,750-entry list were not located. It i
 | Arnold Mathematical Journal | [Official PDF](https://amj.math.stonybrook.edu/pdf-Springer-final/020-0170.pdf) and [archive](https://armj.math.stonybrook.edu/archive.html) | Problem statement and source terminology verified; no journal erratum located |
 | MPIM | [Fuchs 2009 record](https://archive.mpim-bonn.mpg.de/id/eprint/802/) | Confirms the correct identifier is MPIM Preprint Series 2009 (91) |
 | MathNet and cited-by routes | [Fuchs--Fuchs 2007 record](https://www.mathnet.ru/eng/mmj283) and forward-citation searches | Located related closed-geodesic literature but no core counterexample |
-| Ancillary data/code | arXiv:1811.04131 ancillary files, author dodecahedron site, GitHub and code searches | No matching face word, exact length, source-frame certificate, or raw Fuchs 2021 census list located |
+| Ancillary data/code | arXiv:1811.04131 ancillary files, author dodecahedron site, GitHub and code searches | No matching face word, exact squared-length formula, source-frame certificate, or raw Fuchs 2021 census list located |
 | Problem comments | MathOverflow, Mathematics Stack Exchange, UnsolvedMath, and exact-problem web searches | No public comment or solution to Conjecture 3.2 located |
 | Non-English searches | Russian `короткая геодезическая`, `додекаэдр`, `расстояние 2`; French `géodésique courte`, `dodécaèdre`; Spanish `geodésica corta`, `dodecaedro`; German `kurze Geodäte`, `Dodekaeder` | Recovered general/historical polyhedral-geodesic material but no exact candidate or stronger theorem |
 
@@ -185,7 +185,7 @@ The original enumeration program and raw 3,750-entry list were not located. It i
 
 ## SAFE_NOVELTY_LANGUAGE
 
-> A documented public-source search through 2026-08-09 found no earlier occurrence of this exact Figure-8-certified source-type-`A0`, graph-distance-two witness, its exact length, any other counterexample to Fuchs Conjecture 3.2, or a theorem implying such a counterexample. The explicit counterexample and resulting correction of the printed census cell are therefore apparently new, with moderate confidence. The underlying unfolding, translation-surface, cyclotomic-coordinate, and exact-orientation methods are established prior art. Absolute historical priority is not claimed.
+> A documented public-source search through 2026-08-09 found no earlier occurrence of this exact Figure-8-certified source-type-`A0`, graph-distance-two witness, its exact squared edge-unit length, any other counterexample to Fuchs Conjecture 3.2, or a theorem implying such a counterexample. The explicit counterexample and resulting correction of the printed census cell are therefore apparently new, with moderate confidence. The underlying unfolding, translation-surface, cyclotomic-coordinate, and exact-orientation methods are established prior art. Absolute historical priority is not claimed.
 
 ## UNSAFE_CLAIMS_TO_REMOVE
 

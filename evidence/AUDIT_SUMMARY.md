@@ -1,11 +1,12 @@
 # Audit summary
 
 The core counterexample has two high-confidence independent hostile passes.
-The canonical exact programs replay that headline certificate. A separate
-independent program certifies a different source-type-`A0` distance-two
-counterexample of length about `20.587`; it corroborates the negation of the
-universal conjecture but does not replay the headline witness. The hostile
-audits found no invalid inference
+The canonical exact programs replay that headline certificate. A separately
+written program encodes the same physical source-type-`A0` distance-two
+witness under an exact relabeling. Its raw circumradius-one length is about
+`20.5866`, while division by the pentagon side length gives the same
+edge-normalized length `17.512014631639`. It is independent implementation
+evidence, not a second witness. The hostile audits found no invalid inference
 in the legal-face-path, strict-crossing, no-intermediate-vertex,
 graph-distance, source-frame, or self-intersection arguments.
 

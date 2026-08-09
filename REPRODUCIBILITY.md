@@ -1,10 +1,11 @@
 # Reproducibility
 
-The repository contains exact verifiers for two distinct explicit
-counterexamples. Neither requires third-party Python packages. The canonical
-programs check the headline length-`17.512` witness; the independent program
-checks a separate length-`20.587` witness and is not a relabeling of the
-headline path.
+The repository contains two exact implementations of one explicit
+counterexample. Neither requires third-party Python packages. The canonical
+programs use edge-normalized coordinates. The independently written program
+uses different dodecahedron labels and circumradius-one pentagon coordinates,
+then exactly verifies that its face path, crossed edges, and endpoints map to
+the canonical headline witness.
 
 ## Canonical verifier
 
@@ -34,7 +35,7 @@ The canonical verifier checks:
 - the source Figure-8 endpoint-ray identity; and
 - strict endpoint angle branches and source type `A0`.
 
-## Distinct independent certificate
+## Independent encoding of the same certificate
 
 Python 3.10 or later:
 
@@ -48,11 +49,26 @@ Compare stdout byte-for-byte with:
 verification/logs/independent_expected.txt
 ```
 
-This file is preserved exactly from an independent construction and uses
-`dataclass(slots=True)`, hence the Python 3.10 requirement. Its expected output
-records face path `0 -> 5 -> 6 -> ...`, endpoint `3`, graph path `0-19-3`, and
-length about `20.5866`; these data deliberately differ from the headline
-certificate.
+This file originated as an independent construction and uses
+`dataclass(slots=True)`, hence the Python 3.10 requirement. Its labels differ:
+face path `0 -> 5 -> 6 -> ...`, endpoint `3`, and graph path `0-19-3`. The
+exact vertex relabeling sends that path to the canonical face path, endpoint
+`2`, and graph path `0-16-2`; it also sends every crossed edge to the canonical
+crossed-edge list.
+
+The apparent length discrepancy is only coordinate scale. The independent
+encoding prints both scales explicitly:
+
+```text
+raw squared displacement = 118+189*phi = (425+189*sqrt(5))/2
+raw displacement length  = 20.586607876814725...
+pentagon side-square      = 3-phi = (5-sqrt(5))/2
+edge-normalized square    = 85+137*phi = (307+137*sqrt(5))/2
+edge-normalized length    = 17.512014631639...
+```
+
+Thus the program is an independent exact encoding and replay of the same
+physical witness, not a second counterexample.
 
 ## Full local check
 
@@ -61,8 +77,8 @@ bash scripts/verify.sh
 ```
 
 On Python 3.9, the full script runs the canonical verifier and reports the
-independent verifier as an explicit environment skip. GitHub Actions pins
-Python 3.11 and runs both exact implementations.
+independent encoding as an explicit environment skip. GitHub Actions pins
+Python 3.11 and runs both exact implementations of the same witness.
 
 ## Repository integrity
 

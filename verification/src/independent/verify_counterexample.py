@@ -288,6 +288,36 @@ EXPECTED_ENDPOINT_LOCAL_INDEX = 1
 EXPECTED_ENDPOINT_VERTEX = 3
 T: Z = (4, 12, 16, 9)
 
+# Exact equivalence certificate for the canonical repository encoding.  The
+# independently written verifier uses different vertex/face labels and a
+# circumradius-one pentagon, but it describes the same physical developed
+# segment.  Each tuple entry maps an index in this file to the canonical label.
+CANONICAL_VERTEX_RELABELING = (
+    0, 8, 10, 2, 13, 15, 6, 18, 4, 14,
+    12, 1, 9, 5, 19, 7, 11, 3, 17, 16,
+)
+CANONICAL_FACE_RELABELING = (1, 2, 5, 0, 9, 3, 11, 10, 6, 4, 7, 8)
+CANONICAL_FACES = (
+    (6, 18, 4, 8, 10),
+    (10, 8, 0, 16, 2),
+    (17, 16, 0, 12, 1),
+    (3, 13, 2, 16, 17),
+    (5, 9, 1, 12, 14),
+    (14, 12, 0, 8, 4),
+    (5, 14, 4, 18, 19),
+    (3, 17, 1, 9, 11),
+    (11, 9, 5, 19, 7),
+    (6, 10, 2, 13, 15),
+    (19, 18, 6, 15, 7),
+    (15, 13, 3, 11, 7),
+)
+CANONICAL_FACE_PATH = (1, 3, 11, 8, 6, 5, 1, 3, 11, 10, 8, 6, 4, 5, 2, 1)
+CANONICAL_CROSSED_EDGES = (
+    (2, 16), (3, 13), (7, 11), (5, 19), (4, 14),
+    (0, 8), (2, 16), (3, 13), (7, 15), (7, 19),
+    (5, 19), (5, 14), (12, 14), (0, 12), (0, 16),
+)
+
 # Raw exact determinant quotients.  Each K pair means a+b*phi.
 EXPECTED_T_U = (
     (((3, -1), (4, 12)), ((-1, 2), (4, 12))),
@@ -422,6 +452,30 @@ def verify() -> None:
     distance, graph_path = graph_distance(START_VERTEX, EXPECTED_ENDPOINT_VERTEX)
     assert distance == 2 and graph_path == (0, 19, 3)
 
+    # The label map preserves every outward-oriented face cycle (up to cyclic
+    # rotation), sends the full face itinerary and every crossed physical edge
+    # to the canonical certificate, and sends 0-19-3 to 0-16-2.
+    assert len(set(CANONICAL_VERTEX_RELABELING)) == len(CANONICAL_VERTEX_RELABELING)
+    for face_id, face in enumerate(FACES):
+        mapped = tuple(CANONICAL_VERTEX_RELABELING[v] for v in face)
+        canonical = CANONICAL_FACES[CANONICAL_FACE_RELABELING[face_id]]
+        assert any(
+            mapped == canonical[shift:] + canonical[:shift]
+            for shift in range(len(canonical))
+        )
+    assert tuple(
+        CANONICAL_FACE_RELABELING[face_id] for face_id in EXPECTED_FACE_IDS
+    ) == CANONICAL_FACE_PATH
+    assert tuple(
+        tuple(
+            sorted(
+                (CANONICAL_VERTEX_RELABELING[a], CANONICAL_VERTEX_RELABELING[b])
+            )
+        )
+        for a, b in EXPECTED_CROSSED_EDGES
+    ) == CANONICAL_CROSSED_EDGES
+    assert tuple(CANONICAL_VERTEX_RELABELING[v] for v in graph_path) == (0, 16, 2)
+
     # Endpoint-angle class.  On each oriented face, alpha/beta are measured
     # from its forward boundary ray to the outgoing/incoming geodesic ray.
     start_next = globally_oriented_neighbor(START_LABELS, START_LOCAL_INDEX, +1)
@@ -445,6 +499,10 @@ def verify() -> None:
 
     length_sq = norm_sq(D)
     assert length_sq == K(118, 189)
+    pentagon_side_sq = norm_sq(zsub(P[1], P[0]))
+    assert pentagon_side_sq == K(3, -1)
+    edge_normalized_length_sq = Ratio(length_sq, pentagon_side_sq)
+    assert edge_normalized_length_sq == Ratio(K(85, 137))
 
     print("FIELD: Q(sqrt(5)) / Z[zeta_5] exact arithmetic")
     print("FACE_PATH: " + " -> ".join(str(fid) for fid in EXPECTED_FACE_IDS))
@@ -457,8 +515,27 @@ def verify() -> None:
     print(f"GRAPH_DISTANCE: {distance} via {'-'.join(map(str, graph_path))}")
     print("ENDPOINT_RAY_ROTATION: 3*pi/5")
     print("TYPE_A0: beta-alpha=2*pi/5 PASS")
-    print("LENGTH_SQUARED: 118+189*phi = (425+189*sqrt(5))/2")
-    print(f"LENGTH_APPROX: {sqrt(length_sq.real()):.15f}")
+    print("WITNESS_RELATION_TO_CANONICAL: SAME_PHYSICAL_WITNESS_UNDER_RELABELING")
+    print(
+        "CANONICAL_VERTEX_RELABELING: "
+        + " ".join(
+            f"{source}->{target}"
+            for source, target in enumerate(CANONICAL_VERTEX_RELABELING)
+        )
+    )
+    print("CANONICAL_FACE_PATH_MATCH: PASS")
+    print("CANONICAL_CROSSED_EDGES_MATCH: PASS")
+    print("RAW_COORDINATE_LENGTH_SQUARED: 118+189*phi = (425+189*sqrt(5))/2")
+    print(f"RAW_COORDINATE_LENGTH_APPROX: {sqrt(length_sq.real()):.15f}")
+    print("PENTAGON_SIDE_SQUARED_IN_RAW_COORDINATES: 3-phi = (5-sqrt(5))/2")
+    print(
+        "EDGE_NORMALIZED_LENGTH_SQUARED: "
+        "85+137*phi = (307+137*sqrt(5))/2"
+    )
+    print(
+        "EDGE_NORMALIZED_LENGTH_APPROX: "
+        f"{sqrt(edge_normalized_length_sq.real()):.12f}"
+    )
     print("COUNTEREXAMPLE_CERTIFIED: YES")
 
 

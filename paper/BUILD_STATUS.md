@@ -4,28 +4,25 @@
 SOURCE_PRESENT: YES
 SOURCE_FILE: manuscript.tex
 BIBLIOGRAPHY_PRESENT: YES
-CURRENT_SOURCE_PDF_REBUILD: PASS_PRIVATE_CI
-CURRENT_SOURCE_VISUAL_PREFLIGHT: PASS
-CURRENT_SOURCE_PDF_PARITY: ESTABLISHED_BY_EXACT_SOURCE_PRIVATE_CI
-CURRENT_SOURCE_COMMIT: 2590ba98890e71ec1067d2a69118b4b5ffd92490
-CURRENT_SOURCE_WORKFLOW_RUN: 31292333118
-CURRENT_SOURCE_WORKFLOW_JOB: 93191524686
-CURRENT_ARTIFACT_ZIP_SHA256: 57f3e20887a81346c90dc648c5185fe7b0c1062f96c96fe51d1001f00a9cfa2e
-CURRENT_PDF_SHA256: 5b1f46eca24f6f3b5a6d8539aa37668dea1fe09a9e7ba12c5d63b6a1fa2f20f6
-CURRENT_PDF_PAGE_COUNT: 4
-CURRENT_PDF_PAGE_SIZE: A4
-CURRENT_PDF_STATUS: EXACT_SOURCE_PRIVATE_CI_PASS
+CURRENT_SOURCE_PDF_REBUILD: PENDING_PRIVATE_CI
+CURRENT_SOURCE_VISUAL_PREFLIGHT: PENDING_NEW_ARTIFACT
+CURRENT_SOURCE_PDF_PARITY: NOT_ESTABLISHED_SOURCE_CHANGED
+UNIT_REPAIR: SQUARED_VALUE_306_670656458736_VS_LENGTH_17_512014631639
+STALE_SOURCE_COMMIT: 2590ba98890e71ec1067d2a69118b4b5ffd92490
+STALE_SOURCE_WORKFLOW_RUN: 31292333118
+STALE_SOURCE_WORKFLOW_JOB: 93191524686
+STALE_ARTIFACT_ZIP_SHA256: 57f3e20887a81346c90dc648c5185fe7b0c1062f96c96fe51d1001f00a9cfa2e
+STALE_PDF_SHA256: 5b1f46eca24f6f3b5a6d8539aa37668dea1fe09a9e7ba12c5d63b6a1fa2f20f6
+CURRENT_PDF_STATUS: STALE_SUPERSEDED_ARTIFACT
+EVIDENCE_BUNDLE_STATUS: STALE_PENDING_REBUILT_PDF
 RELEASE_BADGE_ELIGIBLE: NO
 ```
 
-The current citation-repaired source compiled successfully in pinned private
-CI. The exact workflow artifact was downloaded, hash-checked, installed as
-`paper/manuscript.pdf`, and inspected page by page. All four A4 pages are
-openable and searchable, with no clipping, overlap, broken glyphs, or malformed
-equations. Page four contains only the three references and ordinary blank
-remainder; this is acceptable and is not a layout defect. Extracted text and
-metadata contain no local path, private chat URL, email address, internal
-attachment identifier, or author identity.
+The unit-corrected `manuscript.tex` has not yet been rebuilt. The embedded
+`paper/manuscript.pdf` is the previously preflighted artifact, but it is stale
+relative to the current source and is not releasable. Authorized private CI,
+artifact download/hash verification, and a new page-by-page visual/privacy
+preflight are required before any exact-source PDF status can be restored.
 
 A first private CI compile on 2026-08-09 reached TeX and exposed one
 nonmathematical omission: the manuscript used a `theorem` environment without

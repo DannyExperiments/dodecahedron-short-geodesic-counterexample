@@ -27,9 +27,9 @@ if [[ "$python_ok" == "1" ]]; then
   diff -u \
     "$repo_root/verification/logs/independent_expected.txt" \
     "$tmp_root/independent.txt"
-  echo "INDEPENDENT_REPLAY: PASS (Python $python_version)"
+  echo "SAME_WITNESS_RELABELING_REPLAY: PASS (Python $python_version)"
 else
-  echo "INDEPENDENT_REPLAY: SKIPPED_REQUIRES_PYTHON_3_10 (found Python $python_version)"
+  echo "SAME_WITNESS_RELABELING_REPLAY: SKIPPED_REQUIRES_PYTHON_3_10 (found Python $python_version)"
 fi
 
 python3 -B "$repo_root/scripts/verify_repository.py"

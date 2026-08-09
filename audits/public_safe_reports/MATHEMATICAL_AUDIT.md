@@ -3,6 +3,13 @@
 Audit date: 2026-08-09
 Internet used: no
 
+Witness-equivalence correction: 2026-08-09. The original audit draft
+misclassified the independently written verifier as a second witness because
+it compared raw circumradius-one coordinates directly with edge-normalized
+canonical coordinates. Two exact follow-up adjudications agree that the two
+programs encode the same physical witness under relabeling. This correction
+changes the evidence classification, not the core counterexample verdict.
+
 ## Verdict
 
 ```text
@@ -43,24 +50,35 @@ The three transverse face-interior self-intersections are not intermediate
 vertex hits and do not violate local geodesicity. The source definition does
 not add a simplicity hypothesis.
 
-## Independent encoding and replay
+## Independent same-witness encoding and replay
 
 The canonical dependency-free verifier replayed unmodified and returned all
-exact assertions passed. A second independently written verifier certifies a
-different source-type-`A0` distance-two short geodesic: its face path begins
-`0 -> 5 -> 6 -> ...`, its endpoints are `0` and `3`, and its length is about
-`20.5866`. It is independent corroboration that the universal conjecture is
-false, not a relabeling of the headline witness. Its archived source requires
-Python 3.10 or later because it uses `dataclass(slots=True)`; the mathematical
-audit also replayed it under a syntax-only Python-3.9 compatibility
-substitution. The public workflow uses Python 3.11 and executes the archived
-source without alteration.
+exact assertions passed. A second independently written verifier uses
+`Z[zeta_5]`, different dodecahedron labels, and a circumradius-one pentagon.
+The exact vertex relabeling begins `0->0`, `3->2`, and `19->16`; it sends the
+independent face path `0 -> 5 -> 6 -> ...` to the full canonical face path,
+sends every crossed edge to the canonical crossed-edge list, and sends graph
+path `0-19-3` to `0-16-2`.
+
+The independent raw squared displacement is
+`118+189*phi=(425+189*sqrt(5))/2`, with raw length about `20.5866`. Its
+pentagon side-square is `3-phi`, so its edge-normalized square is exactly
+`85+137*phi=(307+137*sqrt(5))/2` and its edge-normalized length is
+`17.512014631639`. The program therefore independently implements and replays
+the same physical headline witness; it does not supply an additional witness.
+
+Its source requires Python 3.10 or later because it uses
+`dataclass(slots=True)`; the mathematical audit also replayed it under a
+syntax-only Python-3.9 compatibility substitution. The public workflow uses
+Python 3.11 and executes the source without alteration.
 
 ## Scope
 
-No all-length finite-state classification, search completeness theorem,
-length bound, or identification between independent labelings is required for
-the counterexample. Those claims are excluded from the canonical scope.
+No all-length finite-state classification, search completeness theorem, or
+length bound is required for the counterexample. The cross-encoding
+identification is now exact and machine-checked; it is evidence for the same
+headline certificate, not a second route to the universal negation. The
+stronger claims remain excluded from the canonical scope.
 
 This report is one passed audit, not a claim that all release gates are
 complete.

@@ -12,6 +12,18 @@ source-level manuscript audit also passed. The exact replay and source-frame
 checks corroborate them. Any later exact fatal objection would still block
 release.
 
+The public-safe reports incorporate a 2026-08-09 cross-encoding correction:
+the canonical and independently written verifiers encode the same physical
+witness under exact relabeling and scale normalization. The correction removes
+the earlier false second-witness classification without changing the core
+counterexample verdict.
+
+A later independent HOLD corrected a separate presentation defect: the exact
+squared edge-unit length is approximately `306.670656458736`, whereas
+`17.512014631639` is its square root and hence the edge-unit length. The
+counterexample theorem and exact expression are unchanged; the repaired
+manuscript source is awaiting private-CI PDF reconstruction.
+
 Public-safe report:
 
 - [`public_safe_reports/MATHEMATICAL_AUDIT.md`](public_safe_reports/MATHEMATICAL_AUDIT.md)

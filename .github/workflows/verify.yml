@@ -26,5 +26,5 @@ jobs:
           python-version: "3.11"
       - name: Verify deterministic evidence bundle
         run: python3 -B scripts/build_evidence_bundle.py --check
-      - name: Verify hashes, scope, privacy, and archives
+      - name: Verify hashes, witness semantics, scope, privacy, and archives
         run: python3 -B scripts/verify_repository.py

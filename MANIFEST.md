@@ -6,10 +6,11 @@ This repository is an allowlisted, sanitized release surface. It contains:
 - a source-faithful reconciliation of the published census conflict;
 - two public-safe hostile mathematical audit reports and a separate hostile
   source-level manuscript audit status;
-- canonical exact verifier programs for the headline witness and a distinct
-  second exact counterexample verifier, with expected outputs;
-- current core-only manuscript TeX, bibliography, and exact-source private-CI
-  PDF, together with hostile-audit, build, and visual-preflight records;
+- canonical exact verifier programs and an independently written exact
+  same-witness encoding under relabeling, with expected outputs and explicit
+  raw/edge-normalized length data;
+- unit-corrected core-only manuscript TeX and bibliography; the embedded PDF
+  and its prior preflight are explicitly marked stale pending private CI;
 - three independent public-source priority lanes, represented by sanitized
   literature/status and architecture/terminology reports;
 - formalization feasibility and Aristotle request material;

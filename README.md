@@ -22,6 +22,11 @@ No Lean badge is authorized: no scope-matched theorem is kernel checked.
 [Release notes](release/RELEASE_NOTES_v1.0.0.md) ·
 [Citation](CITATION.cff)
 
+**Private repair hold:** `manuscript.tex` contains the corrected distinction
+between squared length and length. The embedded PDF and deterministic evidence
+bundle still belong to the superseded source and must not be released; a fresh
+private-CI PDF build and page-by-page preflight are pending.
+
 Dmitry Fuchs's Conjecture 3.2 asserts that a short geodesic of source type
 `A0` on the regular dodecahedron cannot join vertices at graph distance two.
 Here *short* means that the geodesic joins two vertices and contains no other
@@ -42,12 +47,19 @@ so the segment has source type `A0`. Its squared length in edge units is
 (307 + 137*sqrt(5))/2.
 ```
 
+This squared value is approximately `306.670656458736`; its square root, the
+edge-unit length, is approximately `17.512014631639`.
+
 The construction has passed two independent hostile mathematical audits and a
 separate hostile source-level manuscript audit. The repository also preserves
-a distinct, independently encoded source-type-`A0` distance-two witness of
-length about `20.587`; that second certificate independently refutes the same
-universal conjecture but is not a relabeling of the headline witness. Three independent public-source priority lanes through August 9, 2026 found no
-earlier counterexample. The permitted
+an independently written `Z[zeta_5]` encoding of the **same physical headline
+witness under an exact relabeling**. In that encoding the raw circumradius-one
+coordinates give squared displacement `118+189*phi` and length about
+`20.5866`; the pentagon side-square is `3-phi`, so the edge-normalized square
+is exactly `85+137*phi=(307+137*sqrt(5))/2` and the edge-normalized length is
+the same `17.512014631639`. It is an independent implementation and replay,
+not a second witness. Three independent public-source priority lanes through
+August 9, 2026 found no earlier counterexample. The permitted
 classification is **apparently new after documented search, with moderate
 confidence**; absolute historical priority is not claimed.
 
@@ -108,9 +120,9 @@ rays and the terminal angle uses the reversed terminal tangent. Printed page
 | Source-frame/type calculation | Frozen and replayable |
 | Mathematical audit | Two independent hostile passes with high confidence plus a hostile source-level manuscript pass; exact replay corroborated |
 | Current literature and priority | Three independent lanes through 2026-08-09; apparently new after documented search, moderate confidence; no absolute-priority claim |
-| Manuscript | Core-only TeX is hostile-audited; the citation-repaired exact source rebuilt in pinned private CI and its four-page A4 PDF passed page-by-page visual and privacy preflight |
+| Manuscript | Unit-corrected TeX frozen for private CI; embedded PDF is stale relative to source, and rebuild/visual/privacy preflight are pending |
 | Lean/Aristotle | Feasibility packet prepared; no kernel-checked theorem |
-| Release status | The repository remains private; public visibility, public-main CI, immutable release, and DOI remain pending |
+| Release status | `MANUSCRIPT_UNIT_REPAIR_PRIVATE_CI_PENDING`; evidence bundle and release assets are stale until the rebuilt PDF is integrated |
 
 The exact verifiers use only Python's standard library. They perform finite
 arithmetic in `Q(sqrt(5))[eta]/(eta^2-phi*eta+1)` and do not use floating point
@@ -119,8 +131,8 @@ for any certification decision. See [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 ## Repository map
 
 - [`proof/`](proof/) — exact source problem and complete finite certificate.
-- [`verification/`](verification/) — exact verifiers for the headline witness
-  and a distinct second counterexample, with expected outputs.
+- [`verification/`](verification/) — two exact encodings of the same headline
+  witness under relabeling, with expected outputs and explicit normalization.
 - [`audits/`](audits/) — sanitized audit status and public-safe reports.
 - [`paper/`](paper/) — current core-only manuscript TeX and exact-source PDF,
   build/preflight records, hostile-audit prompt, and bibliography.
