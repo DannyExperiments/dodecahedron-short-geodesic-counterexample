@@ -10,4 +10,3 @@ priority have not been adjudicated. No majority-vote shortcut is permitted:
 one exact fatal objection blocks release.
 
 See [`../audits/public_safe_reports/MATHEMATICAL_AUDIT.md`](../audits/public_safe_reports/MATHEMATICAL_AUDIT.md).
-

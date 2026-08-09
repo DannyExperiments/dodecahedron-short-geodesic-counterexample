@@ -24,4 +24,3 @@ algebraic certificate proving legal crossings, no intermediate vertex, graph
 distance two, and the exact ray identity `-S0=eta^2*S1`. The result must then
 be labeled `Partial exact-witness certificate`; it is not a complete
 formalization of the headline theorem.
-

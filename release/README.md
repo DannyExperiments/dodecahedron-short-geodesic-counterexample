@@ -19,4 +19,3 @@ Before release:
 
 `EVIDENCE_BUNDLE.zip` is a deterministic, sanitized subset. It does not
 contain private evidence or third-party source files.
-

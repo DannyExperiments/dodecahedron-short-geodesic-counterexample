@@ -37,6 +37,9 @@ REQUIRED = {
     "release/EVIDENCE_BUNDLE.zip",
     ".github/workflows/verify.yml",
     ".github/workflows/replay.yml",
+    ".github/workflows/pdf.yml",
+    ".gitattributes",
+    ".gitignore",
     "CITATION.cff",
     "AI_DISCLOSURE.md",
 }
@@ -71,6 +74,8 @@ def regular_files() -> set[str]:
             continue
         rel = path.relative_to(ROOT).as_posix()
         if rel == "SHA256SUMS.txt":
+            continue
+        if "__pycache__" in path.relative_to(ROOT).parts or path.suffix in {".pyc", ".pyo"}:
             continue
         result.add(rel)
     return result

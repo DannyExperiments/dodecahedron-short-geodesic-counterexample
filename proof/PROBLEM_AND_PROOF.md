@@ -176,4 +176,3 @@ Conjecture 3.2.
 The finite exact arithmetic is independently replayable in
 [`../verification/`](../verification/). No bounded-search completeness claim
 is used.
-

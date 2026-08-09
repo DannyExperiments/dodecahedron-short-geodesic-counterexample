@@ -1,6 +1,6 @@
 # Independent hostile audit of the core counterexample
 
-Audit date: 2026-08-09  
+Audit date: 2026-08-09
 Internet used: no
 
 ## Verdict
@@ -61,4 +61,3 @@ the counterexample. Those claims are excluded from the canonical scope.
 
 This report is one passed audit, not a claim that all release gates are
 complete.
-

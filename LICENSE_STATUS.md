@@ -8,4 +8,3 @@ ordinary principles governing ideas and factual information. Third-party
 source text, figures, and PDFs are not redistributed here.
 
 Choose and add a standard license only during the final human release review.
-

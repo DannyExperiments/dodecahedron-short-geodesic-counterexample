@@ -20,4 +20,3 @@ kernel.
 
 Add the DOI badge only after an immutable release is deposited, the DOI
 resolves, and the archived hashes match the GitHub release.
-

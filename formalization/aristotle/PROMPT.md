@@ -26,4 +26,3 @@ Requirements:
 
 Return exactly one downloadable ZIP containing all sources and verification
 records.
-

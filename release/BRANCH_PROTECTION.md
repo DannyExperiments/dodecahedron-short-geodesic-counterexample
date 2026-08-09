@@ -27,4 +27,3 @@ Replay exact certificate
 
 Add the PDF or Lean job only after that workflow exists, passes on `main`, and
 its path filters cannot leave a required check permanently pending.
-

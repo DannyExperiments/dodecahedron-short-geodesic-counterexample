@@ -10,4 +10,3 @@ private dashboard URLs or account information into the public candidate.
 The packet asks for a finite exact certificate formalization. Completion is
 not a certificate until the returned source is inspected, rebuilt, axiom
 checked, and compared with the exact public theorem.
-

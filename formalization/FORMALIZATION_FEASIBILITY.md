@@ -65,4 +65,3 @@ rebuildable archive counts.
 - statement-scope comparison against `proof/PROBLEM_AND_PROOF.md`;
 - independent review of every definition translating source geometry; and
 - badge label matching the exact formalized scope.
-

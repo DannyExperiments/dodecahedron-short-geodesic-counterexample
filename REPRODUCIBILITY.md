@@ -67,4 +67,3 @@ python3 scripts/verify_repository.py
 This verifies required files, `SHA256SUMS.txt`, the public-safe file policy,
 scope exclusions, absence of private paths/internal URLs, and deterministic
 evidence-bundle integrity.
-

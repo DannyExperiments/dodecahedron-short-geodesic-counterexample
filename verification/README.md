@@ -26,4 +26,3 @@ The programs make no network requests, install no dependencies, and execute
 no external binaries. All certification predicates use exact rational and
 quadratic-field arithmetic. Decimal values are printed only after exact
 assertions pass.
-

@@ -17,4 +17,3 @@ of novelty. The release process separates:
 
 No AI system is proposed as an author. The intended human-approved repository
 author identity is `DannyExperiments`.
-
