@@ -8,7 +8,9 @@ Current state: `PUBLIC_CANDIDATE_PASS_VISIBILITY_PENDING`.
 - [x] Literal counterexample certificate frozen.
 - [x] Source Figure-8 endpoint convention restored and checked.
 - [x] Canonical dependency-free verifier replayed exactly on Python 3.9.6.
-- [x] A second independent verifier encoding inspected and audit-replayed.
+- [x] A distinct second counterexample encoding inspected and audit-replayed;
+      it refutes the same conjecture but is not a relabeling of the headline
+      witness.
 - [x] Two independent hostile mathematical audits passed with high confidence.
 - [x] Published length-`<120` census conflict reconciled: the printed
       `A0`/distance-two zero is erroneous; the historical software mechanism

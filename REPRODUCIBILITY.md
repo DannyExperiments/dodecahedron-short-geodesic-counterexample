@@ -1,7 +1,10 @@
 # Reproducibility
 
-The repository contains two independent exact verifier implementations.
-Neither requires third-party Python packages.
+The repository contains exact verifiers for two distinct explicit
+counterexamples. Neither requires third-party Python packages. The canonical
+programs check the headline length-`17.512` witness; the independent program
+checks a separate length-`20.587` witness and is not a relabeling of the
+headline path.
 
 ## Canonical verifier
 
@@ -31,7 +34,7 @@ The canonical verifier checks:
 - the source Figure-8 endpoint-ray identity; and
 - strict endpoint angle branches and source type `A0`.
 
-## Independent verifier
+## Distinct independent certificate
 
 Python 3.10 or later:
 
@@ -45,8 +48,11 @@ Compare stdout byte-for-byte with:
 verification/logs/independent_expected.txt
 ```
 
-This file is preserved exactly from an independent encoding and uses
-`dataclass(slots=True)`, hence the Python 3.10 requirement.
+This file is preserved exactly from an independent construction and uses
+`dataclass(slots=True)`, hence the Python 3.10 requirement. Its expected output
+records face path `0 -> 5 -> 6 -> ...`, endpoint `3`, graph path `0-19-3`, and
+length about `20.5866`; these data deliberately differ from the headline
+certificate.
 
 ## Full local check
 

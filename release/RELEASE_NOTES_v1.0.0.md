@@ -15,7 +15,8 @@ historical implementation mechanism is unknown.
 
 - manuscript PDF and TeX source;
 - exact problem and counterexample proof;
-- canonical and independent exact verifier sources;
+- canonical headline-witness verifier sources and a distinct
+  second-counterexample verifier source;
 - public-safe mathematical and literature audits;
 - repository and evidence-bundle checksum ledgers; and
 - formalization artifacts only to their exact rebuilt scope.

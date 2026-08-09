@@ -43,9 +43,11 @@ so the segment has source type `A0`. Its squared length in edge units is
 ```
 
 The construction has passed two independent hostile mathematical audits and a
-separate hostile source-level manuscript audit; it is also supported by two
-independent exact encodings. Three independent public-source priority lanes
-through August 9, 2026 found no earlier counterexample. The permitted
+separate hostile source-level manuscript audit. The repository also preserves
+a distinct, independently encoded source-type-`A0` distance-two witness of
+length about `20.587`; that second certificate independently refutes the same
+universal conjecture but is not a relabeling of the headline witness. Three independent public-source priority lanes through August 9, 2026 found no
+earlier counterexample. The permitted
 classification is **apparently new after documented search, with moderate
 confidence**; absolute historical priority is not claimed.
 
@@ -117,8 +119,8 @@ for any certification decision. See [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 ## Repository map
 
 - [`proof/`](proof/) — exact source problem and complete finite certificate.
-- [`verification/`](verification/) — two independent exact verifier
-  implementations and expected outputs.
+- [`verification/`](verification/) — exact verifiers for the headline witness
+  and a distinct second counterexample, with expected outputs.
 - [`audits/`](audits/) — sanitized audit status and public-safe reports.
 - [`paper/`](paper/) — current core-only manuscript TeX and exact-source PDF,
   build/preflight records, hostile-audit prompt, and bibliography.

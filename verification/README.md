@@ -1,7 +1,13 @@
 # Exact verification
 
-Two independent implementations check the same finite counterexample under
-different labelings.
+The repository contains exact checks for two distinct finite counterexamples.
+The canonical programs certify the headline face word beginning
+`1,3,11,...`, with endpoints `0` and `2` and length about `17.512`.  The
+independent program certifies a different face path beginning `0,5,6,...`,
+with endpoints `0` and `3` and length about `20.587`.  Both are source-type
+`A0` short geodesics whose endpoints have graph distance two.  The second is
+independent corroboration that the universal conjecture is false; it is not a
+relabeling or independent replay of the headline certificate.
 
 ## Canonical implementation
 
@@ -11,7 +17,7 @@ different labelings.
 - Python 3.9 or later
 - standard library only
 
-## Independent implementation
+## Distinct independent certificate
 
 - `src/independent/verify_counterexample.py`
 - expected stdout under `logs/independent_expected.txt`

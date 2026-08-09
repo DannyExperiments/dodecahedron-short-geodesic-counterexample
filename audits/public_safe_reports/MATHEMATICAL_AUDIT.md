@@ -46,12 +46,15 @@ not add a simplicity hypothesis.
 ## Independent encoding and replay
 
 The canonical dependency-free verifier replayed unmodified and returned all
-exact assertions passed. A second independently written verifier gives the
-same decisive properties under a different labeling. Its archived source
-requires Python 3.10 or later because it uses `dataclass(slots=True)`; the
-mathematical audit also replayed it under a syntax-only Python-3.9
-compatibility substitution. The public workflow uses Python 3.11 and executes
-the archived source without alteration.
+exact assertions passed. A second independently written verifier certifies a
+different source-type-`A0` distance-two short geodesic: its face path begins
+`0 -> 5 -> 6 -> ...`, its endpoints are `0` and `3`, and its length is about
+`20.5866`. It is independent corroboration that the universal conjecture is
+false, not a relabeling of the headline witness. Its archived source requires
+Python 3.10 or later because it uses `dataclass(slots=True)`; the mathematical
+audit also replayed it under a syntax-only Python-3.9 compatibility
+substitution. The public workflow uses Python 3.11 and executes the archived
+source without alteration.
 
 ## Scope
 

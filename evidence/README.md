@@ -5,7 +5,8 @@ The public evidence consists of:
 - the exact human-readable certificate;
 - the public-safe mathematical and priority audit reports;
 - the public-safe source-census reconciliation;
-- the canonical and independent exact verifier sources;
+- the exact verifier sources for the canonical headline witness and a distinct
+  second counterexample;
 - their expected outputs;
 - the claim-scope and claims–evidence maps; and
 - the exact-source private-CI manuscript PDF; and

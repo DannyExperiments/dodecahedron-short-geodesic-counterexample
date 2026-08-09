@@ -1,8 +1,9 @@
 # Public provenance
 
-This clean candidate repository was assembled from a frozen exact
-counterexample certificate, two independent exact verifier encodings, and a
-public-safe hostile audits, and three independent public-source priority lanes.
+This clean candidate repository was assembled from a frozen exact headline
+counterexample certificate, canonical exact verifier programs, a distinct
+second exact counterexample verifier, public-safe hostile audits, and three
+independent public-source priority lanes.
 The private evidence archive retains raw prompts,
 model receipts, thread URLs, and source-research material; none of those
 private artifacts is redistributed here.

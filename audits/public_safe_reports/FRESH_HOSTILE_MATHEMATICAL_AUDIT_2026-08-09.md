@@ -227,22 +227,13 @@ manuscript.
 
 ## 7. Independent encoding and replay
 
-The second verifier uses `Z[zeta_5]`, a different vertex labeling, and a
-reflection-word implementation rather than the manuscript's canonical
-placement representation.  The two encodings are identified by the full
-vertex relabeling
-
-```text
-0->0,  1->11, 2->3,  3->17, 4->8,
-5->13, 6->6,  7->15, 8->1,  9->12,
-10->2, 11->16, 12->10, 13->4, 14->9,
-15->5, 16->19, 17->18, 18->7, 19->14.
-```
-
-It maps the complete face word, crossed-edge word, start, and endpoint of the
-canonical encoding to the independent one.  Its printed value
-`118+189*phi` is the raw circumradius-one displacement squared; after division
-by `3-phi` it is exactly the manuscript's edge-normalized value above.
+The second verifier uses `Z[zeta_5]` and a reflection-word implementation, but
+it certifies a distinct witness rather than a relabeling of the manuscript's
+headline path. Its expected output gives face path `0 -> 5 -> 6 -> ...`,
+endpoints `0` and `3`, graph path `0-19-3`, and length about `20.5866`. Thus it
+independently corroborates the negation of the universal conjecture; it is not
+evidence for the headline witness's particular face word, endpoints, or
+length.
 
 Replay results in the available host environment (Python 3.9.6) were:
 
@@ -261,10 +252,9 @@ all assertions and byte-matched the frozen expected log.  This is consistent
 with, but is not represented as, an unmodified replay.  The repository's
 Python-3.11 CI is the appropriate route for an unmodified run.
 
-One clarity note: the independent expected log labels its unnormalized value
-only as `LENGTH_SQUARED`.  It is not a mathematical contradiction, but a
-future documentation revision should say explicitly that this is the
-circumradius-one displacement squared and give the `3-phi` normalization.
+The independent expected log's `LENGTH_SQUARED` and `LENGTH_APPROX` belong to
+that distinct witness. No normalization or equality with the headline
+length-`17.512` certificate is asserted.
 
 ## 8. Conclusion and exact scope
 
