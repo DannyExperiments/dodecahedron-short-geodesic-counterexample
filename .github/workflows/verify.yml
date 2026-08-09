@@ -1,0 +1,28 @@
+name: Verify public candidate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-public-candidate:
+    name: Verify public candidate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify deterministic evidence bundle
+        run: python3 scripts/build_evidence_bundle.py --check
+      - name: Verify hashes, scope, privacy, and archives
+        run: python3 scripts/verify_repository.py
+

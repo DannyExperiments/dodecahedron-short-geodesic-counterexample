@@ -1,0 +1,257 @@
+\documentclass[a4paper,11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\setlength{\emergencystretch}{2em}
+
+\title{A short dodecahedral geodesic at graph distance two}
+\date{}
+
+\newcommand{\Qfive}{\mathbb{Q}(\sqrt{5})}
+\newcommand{\Azero}{A_0}
+
+\begin{document}
+
+\begin{abstract}
+Fuchs conjectured that a short geodesic of type $A_0$ on a regular
+dodecahedron cannot join vertices at graph distance two.  We give an explicit
+counterexample with fifteen open-edge crossings.  Exact arithmetic in a
+quadratic cyclotomic coordinate ring verifies the face itinerary, absence of
+an intermediate vertex, endpoint distance, and the source endpoint-angle
+condition.  The squared length in edge units is
+$(307+137\sqrt5)/2$, approximately $17.512$.  The witness also shows that the
+corresponding zero in the published length-$<120$ census is erroneous under
+the conditions stated there, although the historical implementation failure
+mechanism is unknown.
+\end{abstract}
+
+\maketitle
+
+\section{The conjecture and the source convention}
+
+Let $D$ be a regular dodecahedron.  A geodesic considered here begins at a
+vertex, crosses a sequence of faces as a locally straight curve, and ends at a
+vertex.  It is \emph{short} if no other dodecahedral vertex occurs in the
+interior of its parametrized segment.  Graph distance refers to distance in
+the one-skeleton of $D$.
+
+Fuchs's Conjecture 3.2 states that a short geodesic of source type $A_0$
+cannot end at graph distance two from its initial vertex
+\cite[Conjecture 3.2, p.~515]{Fuchs2021}.  The type convention is
+orientation-sensitive.  If $\alpha$ is measured from the positive boundary
+ray at the initial endpoint and $\beta$ is measured from the positive
+boundary ray at the terminal endpoint to the \emph{reversed} terminal
+tangent, then for pentagons
+\begin{equation}\label{eq:a0}
+  \text{type }A_0 \quad\Longleftrightarrow\quad
+  \beta-\alpha=\frac{2\pi}{5}.
+\end{equation}
+Fuchs explicitly states that this characterization imposes no additional
+restriction on $\alpha$ \cite[p.~506]{Fuchs2021}.
+
+\begin{theorem}\label{thm:counterexample}
+There is a short source-type-$A_0$ geodesic on the regular dodecahedron whose
+endpoints have graph distance two.
+\end{theorem}
+
+\section{An exact unfolding certificate}
+
+We use the following outward-oriented cyclic face list:
+\begin{align*}
+F_0&=[6,18,4,8,10],&F_1&=[10,8,0,16,2],\\
+F_2&=[17,16,0,12,1],&F_3&=[3,13,2,16,17],\\
+F_4&=[5,9,1,12,14],&F_5&=[14,12,0,8,4],\\
+F_6&=[5,14,4,18,19],&F_7&=[3,17,1,9,11],\\
+F_8&=[11,9,5,19,7],&F_9&=[6,10,2,13,15],\\
+F_{10}&=[19,18,6,15,7],&F_{11}&=[15,13,3,11,7].
+\end{align*}
+There are twenty vertices, thirty edges, and twelve pentagonal faces; every
+edge occurs in two faces and every vertex in three.  The face complex is a
+connected combinatorial sphere.
+
+Start at vertex $0$ in $F_1$ and unfold the consecutive face occurrences
+\begin{equation}\label{eq:word}
+1,3,11,8,6,5,1,3,11,10,8,6,4,5,2,1.
+\end{equation}
+The common physical edges of successive faces are
+\begin{multline}\label{eq:edges}
+2\!-!16,\ 3\!-!13,\ 7\!-!11,\ 5\!-!19,\ 4\!-!14,
+\ 0\!-!8,\ 2\!-!16,\ 3\!-!13,\\
+7\!-!15,\ 7\!-!19,\ 5\!-!19,\ 5\!-!14,
+\ 12\!-!14,\ 0\!-!12,\ 0\!-!16.
+\end{multline}
+
+Put
+\[
+  \eta=e^{i\pi/5},\qquad \phi=\frac{1+\sqrt5}{2},\qquad
+  \eta^2=\phi\eta-1.
+\]
+We calculate in the exact plane
+\[
+  \mathcal R=\{A+B\eta:A,B\in\Qfive\}.
+\]
+For an oriented face $F=[v_0,\ldots,v_4]$, assign the canonical coordinate
+$c_F(v_j)=\eta^{2j}$.  Place the initial $F_1$ by translating vertex $0$ to
+the origin.  Each following face is the unique copy that agrees on the shared
+edge and has its centroid on the opposite side of that edge.  This is exactly
+reflection unfolding across the shared edge.
+
+In the terminal occurrence of $F_1$, vertex $2$ has displacement
+\begin{equation}\label{eq:z}
+  Z=A+B\eta,\qquad
+  A=\frac{31+13\sqrt5}{2},\qquad B=-17-8\sqrt5.
+\end{equation}
+For a developed edge with endpoints $a,b$, its intersection with $tZ$ is
+obtained from
+\[
+  tZ=a+s(b-a).
+\]
+The exact values for the fifteen edges in \eqref{eq:edges} are as follows.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{rlll}
+\toprule
+$j$ & edge & $t_j$ & $s_j$\\
+\midrule
+0&$2$-$16$&$-\frac12+\frac14\sqrt5$&$\frac58+\frac18\sqrt5$\\
+1&$3$-$13$&$\frac72-\frac32\sqrt5$&$-2+\sqrt5$\\
+2&$7$-$11$&$-\frac58+\frac38\sqrt5$&$\frac38+\frac18\sqrt5$\\
+3&$5$-$19$&$7-3\sqrt5$&$-4+2\sqrt5$\\
+4&$4$-$14$&$-\frac34+\frac12\sqrt5$&$\frac18+\frac18\sqrt5$\\
+5&$0$-$8$&$\frac{21}{2}-\frac92\sqrt5$&$-6+3\sqrt5$\\
+6&$2$-$16$&$-\frac78+\frac58\sqrt5$&$-\frac18+\frac18\sqrt5$\\
+7&$3$-$13$&$14-6\sqrt5$&$-8+4\sqrt5$\\
+8&$7$-$15$&$-\frac{15}{11}+\frac{10}{11}\sqrt5$&$-\frac3{11}+\frac2{11}\sqrt5$\\
+9&$7$-$19$&$-2+\frac65\sqrt5$&$-\frac12+\frac3{10}\sqrt5$\\
+10&$5$-$19$&$-\frac{17}{22}+\frac{15}{22}\sqrt5$&$\frac1{22}+\frac3{22}\sqrt5$\\
+11&$5$-$14$&$-1+\frac45\sqrt5$&$\frac15\sqrt5$\\
+12&$12$-$14$&$-\frac2{11}+\frac5{11}\sqrt5$&$\frac4{11}+\frac1{11}\sqrt5$\\
+13&$0$-$12$&$\frac25\sqrt5$&$\frac12-\frac1{10}\sqrt5$\\
+14&$0$-$16$&$\frac9{22}+\frac5{22}\sqrt5$&$\frac7{22}-\frac1{22}\sqrt5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $x=a+b\sqrt5\in\Qfive$, its sign is exact: if $a$ and $b$ have
+opposite signs, compare $a^2$ with $5b^2$ after first recording the sign of
+$a$.  Applying this elementary test to the displayed entries and consecutive
+differences gives
+\begin{equation}\label{eq:strict}
+  0<t_0<t_1<\cdots<t_{14}<1,\qquad 0<s_j<1
+  \quad(0\leq j\leq14).
+\end{equation}
+The same determinant test on the five boundary edges of each face occurrence
+shows that its intersection with the segment has precisely the expected entry
+and exit contacts.  Since a regular pentagon is convex, \eqref{eq:strict}
+therefore proves that \eqref{eq:word} is a legal unfolding and that every
+crossing is in the relative interior of its physical edge.
+
+The only developed face vertices collinear with $Z$ are vertex $0$ in the
+initial occurrence, at parameter zero, and vertex $2$ in the final
+occurrence, at parameter one.  This follows from the same exact determinant
+test applied to the five vertices in every occurrence.  Hence the developed
+segment contains no intermediate dodecahedral vertex and the geodesic is
+short.
+
+The vertices $0$ and $2$ are not adjacent, while the face list contains the
+two-edge path
+\[
+  0-16-2.
+\]
+Their graph distance is exactly two.
+
+It remains to verify the source type.  In the initial outward-oriented copy
+of $F_1$, the Figure-8 positive boundary ray is
+\[
+  S_0:0\longrightarrow16.
+\]
+In the terminal developed copy of the same oriented face, it is
+\[
+  S_1:2\longrightarrow10.
+\]
+The terminal angle uses the reversed tangent $-Z$.  Exact sector determinants
+place $Z$ and $-Z$ strictly inside their respective pentagonal endpoint
+sectors, and the developed rays satisfy
+\begin{equation}\label{eq:ray}
+  -S_0=\eta^2S_1.
+\end{equation}
+Thus \eqref{eq:ray} gives $\beta-\alpha=2\pi/5$, so the geodesic is of source
+type $A_0$ by \eqref{eq:a0}.
+
+Finally, for $z=A+B\eta$ one has
+\[
+  |z|^2=A^2+B^2+\phi AB.
+\]
+Dividing $|Z|^2$ by the squared side length of the canonical pentagon yields
+\begin{equation}\label{eq:length}
+  \ell^2=\frac{307+137\sqrt5}{2},\qquad
+  \ell=17.512014631639\ldots.
+\end{equation}
+This completes the proof of Theorem~\ref{thm:counterexample}.
+
+\section{Self-intersections and the published census}
+
+The developed segment has three transverse intersections between distinct
+face occurrences.  The occurrence pairs and their exact segment parameters
+are
+\begin{align*}
+(0,15):&\quad
+\left(-\frac{71}{202}+\frac{33}{202}\sqrt5,
+      \frac{66}{101}+\frac{12}{101}\sqrt5\right),\\
+(3,10):&\quad
+\left(-\frac{3}{202}+\frac{27}{202}\sqrt5,
+      -\frac{122}{101}+\frac{88}{101}\sqrt5\right),\\
+(6,15):&\quad
+\left(-\frac{109}{101}+\frac{72}{101}\sqrt5,
+      \frac{273}{202}-\frac{33}{202}\sqrt5\right).
+\end{align*}
+All six parameters lie strictly between zero and one.  Each intersection is
+inside a face and is transverse.  These regular surface points do not impair
+local straightness and are not intermediate vertex hits.  The source's
+definition of shortness and Conjecture 3.2 impose no simplicity condition.
+Fuchs elsewhere explicitly qualifies geodesics as non-self-intersecting when
+that restriction is intended \cite{Fuchs2009}.
+
+The source reports a list of 3,750 geodesics satisfying the following bounded
+conditions: a fixed initial vertex, edge, and face; first segment in that
+face; initial angle less than $3\pi/10$; and edge-normalized length below 120
+\cite[p.~515]{Fuchs2021}.  For the present witness, exact endpoint-sector
+determinants give
+\[
+  0<\alpha<\frac{\pi}{5}<\frac{3\pi}{10},
+\]
+and \eqref{eq:length} gives $\ell<120$.  The preceding proof verifies every
+other printed condition.  Therefore the zero reported in the
+$A_0$/distance-two table cell is an omission, misclassification, or reporting
+error under the stated census conditions.
+
+The original enumeration code and raw list were not available for this
+analysis.  We therefore do not claim to know whether the historical failure
+was an undocumented filter, incomplete word generation, an endpoint-frame
+classification error, or tabulation loss.  No novelty or historical-priority
+claim is made here.
+
+\section{Exact reproducibility and scope}
+
+The accompanying standard-library Python programs independently replay the
+finite arithmetic: one verifies the face placements, crossings, shortness,
+distance, and length; a second verifies the Figure-8 endpoint frame and the
+self-intersections.  The scripts use no floating-point value in a
+certification decision.  They are reproducibility certificates for the
+displayed finite calculation, not a bounded search or a substitute for an
+all-length argument.
+
+This paper proves only the explicit counterexample above and the resulting
+correction to the published census cell.  It does not assert a classification
+of all short geodesics or any finite-state all-length theorem.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,30 @@
+# Source-to-canonical comparison
+
+The source candidate `manuscript.tex` was compared textually with the frozen
+core certificate, exact verifier outputs, mathematical audit, and census
+reconciliation. A subsequent hostile source-level audit passed the manuscript
+against those same canonical materials with high confidence. Neither source
+comparison nor source audit replaces a PDF build and visual preflight.
+
+| Manuscript item | Canonical evidence | Scope result |
+|---|---|---|
+| Fuchs Conjecture 3.2 and source type `A0` | `ORIGINAL_PROBLEM.md`; `proof/PROBLEM_AND_PROOF.md` | preserved |
+| endpoint-ray convention and reversed terminal tangent | canonical source-frame verifier | preserved |
+| outward-oriented 12-face model | canonical verifier source | reproduced |
+| 16-term face-occurrence word | frozen certificate | exact |
+| 15 crossed physical edges | frozen certificate | exact |
+| endpoint displacement in `Q(sqrt(5))[eta]` | canonical verifier | exact |
+| all 15 crossing and edge parameters | canonical verifier | reproduced |
+| strict crossing order and open-edge crossings | canonical verifier | preserved |
+| no intermediate developed vertex | canonical verifier | preserved |
+| graph distance `2` through `0-16-2` | frozen certificate | preserved |
+| exact source identity `-S0=eta^2*S1` | source-frame verifier | preserved |
+| squared edge-unit length `(307+137 sqrt(5))/2` | both exact verifiers | preserved |
+| three transverse self-intersections | source-frame verifier | explicitly disclosed |
+| published census zero is erroneous under printed conditions | `evidence/CENSUS_RECONCILIATION.md` | qualified exactly |
+| historical enumeration failure mechanism | unavailable | stated unknown |
+| all-length M10 classification | not proved | explicitly excluded |
+| novelty and historical priority | documented scan through 2026-08-09 | qualified moderate-low negative-search language only; no absolute-priority claim |
+
+The source candidate contains no author entry, no M10 state count, and no
+claim of formal verification, peer review, public release, or DOI deposit.

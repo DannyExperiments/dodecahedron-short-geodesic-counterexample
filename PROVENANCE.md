@@ -1,0 +1,27 @@
+# Public provenance
+
+This clean candidate repository was assembled from a frozen exact
+counterexample certificate, two independent exact verifier encodings, and a
+public-safe hostile audit. The private evidence archive retains raw prompts,
+model receipts, thread URLs, and source-research material; none of those
+private artifacts is redistributed here.
+
+The authoritative mathematical source is Dmitry Fuchs's 2021 article linked
+in [`ORIGINAL_PROBLEM.md`](ORIGINAL_PROBLEM.md). The source PDF and source-page
+images are not included.
+
+The census reconciliation was performed against the official 2021 PDF and
+Fuchs's 2009 MPIM preprint, then checked against fresh exact replays of the
+canonical geometry and source-frame verifiers.  It proves only that the
+published census stratification is inconsistent with the exact witness under
+the printed conditions.  The original enumeration code and raw 3,750-entry
+list were not located, so the historical implementation failure mechanism is
+recorded as unknown.
+
+Research direction, release decisions, authorship, and final approval belong
+to `DannyExperiments`. AI systems assisted discovery, formal calculation,
+proof reconstruction, audit prompting, literature-search preparation,
+formalization planning, and repository assembly. Outputs were treated as
+candidates and checked against exact sources and replayable artifacts.
+
+No raw private conversation is part of the public evidence chain.
