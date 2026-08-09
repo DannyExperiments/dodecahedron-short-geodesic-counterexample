@@ -12,6 +12,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "SHA256SUMS.txt"
+EXPECTED_PDF_SHA256 = (
+    "5b1f46eca24f6f3b5a6d8539aa37668dea1fe09a9e7ba12c5d63b6a1fa2f20f6"
+)
 
 REQUIRED = {
     "README.md",
@@ -167,18 +170,21 @@ def verify_scope() -> None:
             if phrase in text:
                 raise AssertionError(f"quarantined extension imported into {path.name}: {phrase}")
     status = (ROOT / "STATUS.md").read_text(encoding="utf-8")
-    if "CORE_PASS_CENSUS_RECONCILED_THREE_PRIORITY_LANES_PDF_REBUILD_PENDING_RELEASE_HOLD" not in status:
+    if "CORE_PASS_CENSUS_RECONCILED_THREE_PRIORITY_LANES_EXACT_PDF_PASS_PRIVATE_REVIEW_HOLD" not in status:
         raise AssertionError("STATUS.md must retain the reconciled release hold")
     if "No absolute historical-priority or first-discovery claim" not in status:
         raise AssertionError("STATUS.md must retain the priority disclaimer")
     if not (ROOT / "paper/manuscript.pdf").is_file():
-        raise AssertionError("retained historical manuscript PDF is required")
+        raise AssertionError("exact-source manuscript PDF is required")
+    if digest(ROOT / "paper/manuscript.pdf") != EXPECTED_PDF_SHA256:
+        raise AssertionError("paper/manuscript.pdf is not the preflighted exact-source artifact")
     build_status = (ROOT / "paper/BUILD_STATUS.md").read_text(encoding="utf-8")
     required_build_markers = [
-        "CURRENT_SOURCE_PDF_REBUILD: PENDING",
-        "CURRENT_SOURCE_VISUAL_PREFLIGHT: PENDING",
-        "CURRENT_SOURCE_PDF_PARITY: NOT_ESTABLISHED",
-        "HISTORICAL_PDF_STATUS: STALE_AFTER_SOURCE_CORRECTION",
+        "CURRENT_SOURCE_PDF_REBUILD: PASS_PRIVATE_CI",
+        "CURRENT_SOURCE_VISUAL_PREFLIGHT: PASS",
+        "CURRENT_SOURCE_PDF_PARITY: ESTABLISHED_BY_EXACT_SOURCE_PRIVATE_CI",
+        "CURRENT_PDF_STATUS: EXACT_SOURCE_PRIVATE_CI_PASS",
+        "CURRENT_PDF_SHA256: 5b1f46eca24f6f3b5a6d8539aa37668dea1fe09a9e7ba12c5d63b6a1fa2f20f6",
         "RELEASE_BADGE_ELIGIBLE: NO",
     ]
     for marker in required_build_markers:
@@ -186,11 +192,11 @@ def verify_scope() -> None:
             raise AssertionError(f"BUILD_STATUS.md missing current boundary: {marker}")
     preflight = (ROOT / "paper/PDF_PREFLIGHT.md").read_text(encoding="utf-8")
     required_preflight_markers = [
-        "CURRENT_SOURCE_PDF_REBUILD: PENDING",
-        "CURRENT_SOURCE_VISUAL_PREFLIGHT: PENDING",
-        "CURRENT_SOURCE_PDF_PARITY: NOT_ESTABLISHED",
-        "HISTORICAL_ARTIFACT_STATUS: STALE_AFTER_SOURCE_CORRECTION",
-        "CURRENT_RELEASE_VERDICT: HOLD",
+        "CURRENT_SOURCE_PDF_REBUILD: PASS_PRIVATE_CI",
+        "CURRENT_SOURCE_VISUAL_PREFLIGHT: PASS",
+        "CURRENT_SOURCE_PDF_PARITY: ESTABLISHED_BY_EXACT_SOURCE_PRIVATE_CI",
+        "CURRENT_ARTIFACT_VERDICT: PASS_FOR_EXACT_SOURCE_PRIVATE_CI",
+        "CURRENT_RELEASE_VERDICT: PRIVATE_REVIEW_HOLD",
     ]
     for marker in required_preflight_markers:
         if marker not in preflight:

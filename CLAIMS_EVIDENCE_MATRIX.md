@@ -11,7 +11,7 @@
 | The witness refutes Fuchs Conjecture 3.2 | conjunction of all rows above | two independent hostile mathematical audits | priority/current status remains separate |
 | The published `A0`/distance-two census zero is erroneous under the printed conditions | exact length and angle-sector checks; all core rows above; source pages 506 and 515 | `evidence/CENSUS_RECONCILIATION.md` | omission vs misclassification vs reporting mechanism remains unknown |
 | No earlier public counterexample was located through 2026-08-09 | three independent public-source priority lanes; literature and architecture reports | apparently new after documented search, moderate confidence | negative search does not establish absolute priority or first discovery |
-| The current citation-repaired TeX and retained PDF are source-identical | **not asserted** | prior three-page PDF is retained only as a stale historical artifact | exact-source rebuild, source/PDF comparison, and visual re-preflight are pending; PDF badge remains withheld |
+| The current citation-repaired TeX and PDF are source-matched | private CI run `31292333118` at exact source commit `2590ba98890e71ec1067d2a69118b4b5ffd92490` | four-page artifact passed page-by-page visual and private-text preflight | public PDF badge remains withheld until the workflow passes on public `main` and is anonymously click-tested |
 | A stronger all-length classification holds | **not asserted** | none accepted | explicitly excluded |
 | The headline theorem is formally verified | **not asserted** | feasibility packet only | no Lean/Aristotle badge |
 

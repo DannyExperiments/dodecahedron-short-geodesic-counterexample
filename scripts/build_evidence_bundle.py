@@ -42,6 +42,7 @@ ALLOWLIST = [
     "formalization/README.md",
     "formalization/FORMALIZATION_FEASIBILITY.md",
     "paper/manuscript.tex",
+    "paper/manuscript.pdf",
     "paper/references.bib",
     "paper/README.md",
     "paper/BUILD.md",

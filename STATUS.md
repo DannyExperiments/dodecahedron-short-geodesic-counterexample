@@ -1,6 +1,6 @@
 # Release status
 
-Current state: `CORE_PASS_CENSUS_RECONCILED_THREE_PRIORITY_LANES_PDF_REBUILD_PENDING_RELEASE_HOLD`.
+Current state: `CORE_PASS_CENSUS_RECONCILED_THREE_PRIORITY_LANES_EXACT_PDF_PASS_PRIVATE_REVIEW_HOLD`.
 
 ## Completed
 
@@ -25,19 +25,18 @@ Current state: `CORE_PASS_CENSUS_RECONCILED_THREE_PRIORITY_LANES_PDF_REBUILD_PEN
       2026-08-09; the qualified classification is apparently new after
       documented search with moderate confidence, without an absolute-priority
       claim.
-- [x] A superseded layout-repaired source rebuilt in pinned private CI; its
-      retained three-page A4 PDF passed the historical preflight recorded in
-      `paper/PDF_PREFLIGHT.md`.
+- [x] The citation-repaired exact source rebuilt in pinned private CI run
+      `31292333118`; its exact four-page A4 artifact passed page-by-page visual,
+      metadata, searchability, and private-text preflight.
+- [x] The exact PDF was integrated into the deterministic evidence bundle and
+      the repository checksum ledger.
 
 ## Required before public-candidate pass
 
-- [ ] Rebuild the citation-repaired exact source and compare its PDF against the
-      canonical certificate.
-- [ ] Visually inspect every page of the rebuilt exact-source PDF.
 - [ ] Decide whether to attempt Lean and/or Aristotle; do not claim formal
       verification unless a returned theorem is rebuilt and scope-matched.
-- [ ] Re-run final privacy, scope, checksum, verifier, and archive-integrity
-      checks after the last audit lane is integrated.
+- [x] Re-run final privacy, scope, checksum, verifier, and archive-integrity
+      checks after the last audit lane and exact PDF are integrated.
 - [ ] Human approval of authorship, license, AI disclosure, visibility, DOI
       metadata, and external notice.
 

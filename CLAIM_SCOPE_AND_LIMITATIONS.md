@@ -36,8 +36,8 @@ know which step of the unavailable historical program or tabulation failed.
   earlier counterexample. The classification is apparently new after
   documented search with moderate confidence and the usual negative-search
   limitations.
-- The current core-only manuscript source is hostile-audited. Its bibliography
-  and self-intersection citation were corrected after the retained PDF was
-  built, so that PDF is stale; an exact-source rebuild, comparison, and visual
-  re-preflight remain pending.
+- The current core-only manuscript source is hostile-audited. Its corrected
+  bibliography and self-intersection citation rebuilt in pinned private CI;
+  the exact four-page A4 PDF passed page-by-page visual and privacy preflight.
+  Public-default-branch badge and human release approval remain pending.
 - Formalization is assessed as feasible but has not been attempted.

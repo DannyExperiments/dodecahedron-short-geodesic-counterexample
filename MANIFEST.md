@@ -7,9 +7,8 @@ This repository is an allowlisted, sanitized candidate surface. It contains:
 - two public-safe hostile mathematical audit reports and a separate hostile
   source-level manuscript audit status;
 - two independent exact verifier implementations and expected outputs;
-- current core-only manuscript TeX and bibliography, a retained historical PDF
-  explicitly marked stale, hostile-audit status, and pending exact-source
-  rebuild and visual re-preflight records;
+- current core-only manuscript TeX, bibliography, and exact-source private-CI
+  PDF, together with hostile-audit, build, and visual-preflight records;
 - three independent public-source priority lanes, represented by sanitized
   literature/status and architecture/terminology reports;
 - formalization feasibility and Aristotle request material;

@@ -32,6 +32,6 @@ claim of formal verification, peer review, public release, or DOI deposit.
 After the mathematical comparison, the Fuchs 2009 series number was corrected
 to `MPIM Preprint Series 2009 (91)` and an explicit Fuchs 2016 source was added
 for the sentence permitting self-intersections. These are source-supported
-citation repairs only; the theorem, certificate, and proof are unchanged. The
-retained PDF predates those repairs, so current source/PDF parity and visual
-preflight are pending.
+citation repairs only; the theorem, certificate, and proof are unchanged. That
+exact source rebuilt in pinned private CI run `31292333118`; the integrated
+four-page A4 PDF passed page-by-page visual and private-text preflight.

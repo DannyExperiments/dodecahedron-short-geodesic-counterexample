@@ -68,11 +68,11 @@ This verifies required files, `SHA256SUMS.txt`, the public-safe file policy,
 scope exclusions, absence of private paths/internal URLs, and deterministic
 evidence-bundle integrity.
 
-A superseded layout-repaired manuscript source passed private workflow run
-`31290774033`. Its retained historical PDF is `paper/manuscript.pdf`, SHA-256
-`93acb2831ca1f52129a78940d6e67aa1f30d765457bb8680fbc0b97b1c41659d`;
-it has three A4 pages and passed the historical text/privacy and visual checks
-recorded in `paper/PDF_PREFLIGHT.md`. The current TeX and bibliography contain
-a source-number correction and an explicit self-intersection citation, so
-source/PDF parity is not established. Exact-source rebuild and page-by-page
-visual re-preflight are pending, and no PDF badge is authorized.
+The citation-repaired exact manuscript source at commit
+`2590ba98890e71ec1067d2a69118b4b5ffd92490` passed pinned private workflow run
+`31292333118`. Its exact artifact is `paper/manuscript.pdf`, SHA-256
+`5b1f46eca24f6f3b5a6d8539aa37668dea1fe09a9e7ba12c5d63b6a1fa2f20f6`;
+it has four A4 pages and passed the text/privacy, metadata, searchability, and
+page-by-page visual checks recorded in `paper/PDF_PREFLIGHT.md`. No PDF badge
+is authorized until the workflow passes on public `main` and is anonymously
+click-tested.

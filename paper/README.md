@@ -3,10 +3,10 @@
 `manuscript.tex` is the current core-only manuscript source. It passed a
 hostile source-level audit against the canonical certificate; its later source
 number and self-intersection citation repairs do not change the mathematics.
-`manuscript.pdf` was built from the prior source and is retained only as a
-stale historical artifact. Exact-source rebuild, source/PDF comparison, and
-page-by-page visual re-preflight are pending. Nothing here is approved for
-public release.
+`manuscript.pdf` is the exact artifact built from that citation-repaired source
+in pinned private CI run `31292333118`. Its four A4 pages passed page-by-page
+visual, searchability, metadata, and private-text preflight. Nothing here is
+approved for public release.
 
 The final paper must:
 

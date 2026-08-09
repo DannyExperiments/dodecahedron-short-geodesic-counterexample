@@ -8,6 +8,7 @@ The public evidence consists of:
 - the canonical and independent exact verifier sources;
 - their expected outputs;
 - the claim-scope and claims–evidence maps; and
+- the exact-source private-CI manuscript PDF; and
 - the deterministic evidence bundle under `release/`.
 
 Raw prompts, model receipts, thread URLs, private logs, personal screenshots,

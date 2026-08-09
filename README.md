@@ -1,7 +1,7 @@
 # A short dodecahedral geodesic at graph distance two
 
 [Paper production status](paper/README.md) ·
-[Historical paper PDF — stale after citation repair](paper/manuscript.pdf) ·
+[Current paper PDF](paper/manuscript.pdf) ·
 [Exact problem and certificate](proof/PROBLEM_AND_PROOF.md) ·
 [Mathematical audit](audits/public_safe_reports/MATHEMATICAL_AUDIT.md) ·
 [Reproduce](REPRODUCIBILITY.md) ·
@@ -93,7 +93,7 @@ rays and the terminal angle uses the reversed terminal tangent. Printed page
 | Source-frame/type calculation | Frozen and replayable |
 | Mathematical audit | Two independent hostile passes with high confidence plus a hostile source-level manuscript pass; exact replay corroborated |
 | Current literature and priority | Three independent lanes through 2026-08-09; apparently new after documented search, moderate confidence; no absolute-priority claim |
-| Manuscript | Core-only TeX is hostile-audited; the retained PDF predates the citation/source repair and is stale; exact-source rebuild and visual re-preflight are pending |
+| Manuscript | Core-only TeX is hostile-audited; the citation-repaired exact source rebuilt in pinned private CI and its four-page A4 PDF passed page-by-page visual and privacy preflight |
 | Lean/Aristotle | Feasibility packet prepared; no kernel-checked theorem |
 | Public release | Not authorized |
 
@@ -107,9 +107,8 @@ for any certification decision. See [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 - [`verification/`](verification/) — two independent exact verifier
   implementations and expected outputs.
 - [`audits/`](audits/) — sanitized audit status and public-safe reports.
-- [`paper/`](paper/) — current core-only manuscript TeX, a retained historical
-  PDF explicitly marked stale, pending rebuild/preflight records, hostile-audit
-  prompt, and bibliography.
+- [`paper/`](paper/) — current core-only manuscript TeX and exact-source PDF,
+  build/preflight records, hostile-audit prompt, and bibliography.
 - [`formalization/`](formalization/) — Lean/Aristotle feasibility and exact
   request packet.
 - [`release/`](release/) — deterministic evidence bundle and release gates.

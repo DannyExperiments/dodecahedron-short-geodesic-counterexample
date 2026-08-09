@@ -22,8 +22,6 @@ historical implementation mechanism is unknown.
 
 ## Current status
 
-Draft only. PDF build and visual preflight, final human approval of the
-qualified three-lane priority wording, authorship, license, public visibility,
-release metadata, and DOI deposit remain pending. The present retained PDF is
-a stale historical artifact and is not a planned release asset unless rebuilt
-from the current exact source.
+Draft only. The exact-source PDF build and visual preflight are complete.
+Final human approval of the qualified three-lane priority wording, authorship,
+license, public visibility, release metadata, and DOI deposit remain pending.

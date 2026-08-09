@@ -1,12 +1,11 @@
 # PDF preflight
 
 ```text
-CURRENT_SOURCE_PDF_REBUILD: PENDING
-CURRENT_SOURCE_VISUAL_PREFLIGHT: PENDING
-CURRENT_SOURCE_PDF_PARITY: NOT_ESTABLISHED
-HISTORICAL_ARTIFACT_STATUS: STALE_AFTER_SOURCE_CORRECTION
-CURRENT_RELEASE_VERDICT: HOLD
-HISTORICAL_PDF_FILE: paper/manuscript.pdf
+CURRENT_SOURCE_PDF_REBUILD: PASS_PRIVATE_CI
+CURRENT_SOURCE_VISUAL_PREFLIGHT: PASS
+CURRENT_SOURCE_PDF_PARITY: ESTABLISHED_BY_EXACT_SOURCE_PRIVATE_CI
+CURRENT_RELEASE_VERDICT: PRIVATE_REVIEW_HOLD
+CURRENT_PDF_FILE: paper/manuscript.pdf
 FIRST_REPAIRED_PRIVATE_CI_RUN: 31290454927
 FIRST_ARTIFACT_PAGE_COUNT: 4
 FIRST_ARTIFACT_PAGE_SIZE: A4
@@ -15,11 +14,12 @@ FIRST_ARTIFACT_SEARCHABLE: PASS
 FIRST_ARTIFACT_CLIPPING_OR_OVERLAP: PASS
 FIRST_ARTIFACT_EQUATION_VISUAL_CHECK: PASS
 LAYOUT_REPAIR_AFTER_INSPECTION: REFERENCES_PAGINATION_ONLY
-FINAL_EXACT_SOURCE_COMMIT: 512aaf206a5b079f9b5185e8b9c4f7263c76df87
-FINAL_EXACT_WORKFLOW_RUN: 31290774033
-FINAL_ARTIFACT_ZIP_SHA256: fa17604db6a67cac327a908795e69dbcb55292286a881b8ded581e2729c78ba6
-FINAL_PDF_SHA256: 93acb2831ca1f52129a78940d6e67aa1f30d765457bb8680fbc0b97b1c41659d
-FINAL_ARTIFACT_PAGE_COUNT: 3
+FINAL_EXACT_SOURCE_COMMIT: 2590ba98890e71ec1067d2a69118b4b5ffd92490
+FINAL_EXACT_WORKFLOW_RUN: 31292333118
+FINAL_EXACT_WORKFLOW_JOB: 93191524686
+FINAL_ARTIFACT_ZIP_SHA256: 57f3e20887a81346c90dc648c5185fe7b0c1062f96c96fe51d1001f00a9cfa2e
+FINAL_PDF_SHA256: 5b1f46eca24f6f3b5a6d8539aa37668dea1fe09a9e7ba12c5d63b6a1fa2f20f6
+FINAL_ARTIFACT_PAGE_COUNT: 4
 FINAL_ARTIFACT_PAGE_SIZE: A4
 FINAL_ARTIFACT_OPENABLE: PASS
 FINAL_ARTIFACT_SEARCHABLE: PASS
@@ -32,7 +32,7 @@ FINAL_ARTIFACT_JAVASCRIPT: NO
 FINAL_ARTIFACT_AUTHOR_METADATA: BLANK
 FINAL_ARTIFACT_TITLE_METADATA: BLANK
 FONT_EMBEDDING: NOT_INDEPENDENTLY_CHECKED
-HISTORICAL_VERDICT: PASS_FOR_SUPERSEDED_SOURCE_ONLY
+CURRENT_ARTIFACT_VERDICT: PASS_FOR_EXACT_SOURCE_PRIVATE_CI
 PUBLIC_DEFAULT_BRANCH_BADGE: WITHHELD
 ```
 
@@ -47,8 +47,15 @@ glyph, excessive whitespace, or unreadable reference was found. Extracted text
 contains no local absolute path, private chat URL, email address, placeholder,
 or internal attachment identifier.
 
-This is a historical preflight record. It does not transfer to the current
-citation-repaired source. Exact-source rebuild and page-by-page visual
-re-preflight are pending. Neither this record nor the retained stale PDF
-authorizes public visibility, a green public badge, a DOI, a peer-review claim,
-or a formal-verification claim.
+The citation-repaired exact source then rebuilt in private CI run
+`31292333118`. Its four A4 pages were independently rendered and inspected;
+there is no clipping, overlap, malformed equation, broken glyph, or unreadable
+reference. Page four contains the three references with normal blank remainder
+and is acceptable. Extracted text and metadata contain no local absolute path,
+private chat URL, email address, internal attachment identifier, or author
+identity. This exact artifact replaces the historical PDF.
+
+This private-CI preflight does not authorize public visibility, a green public
+badge, a DOI, a peer-review claim, or a formal-verification claim. The PDF badge
+remains withheld until the workflow passes on public `main` and both the badge
+image and target are anonymously click-tested.
