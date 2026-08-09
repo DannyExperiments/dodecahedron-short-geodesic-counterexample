@@ -7,14 +7,16 @@
 - [x] Priority wording approved.
 - [x] Unit-corrected exact-source PDF rebuilt and reviewed page by page.
 - [x] Current TeX/PDF hashes match the repaired private package.
-- [ ] The exact replay workflow passes both same-witness encodings on the default branch.
+- [x] The exact replay workflow passes both same-witness encodings on the default branch.
 - [x] Formalization claim accurately states that no kernel-checked theorem exists; no formalization badge is shown.
 - [x] Final repaired PDF privacy and third-party redistribution scan passes.
 - [x] Authorship and author order approved as `DannyExperiments`.
 - [x] AI disclosure approved.
 - [x] License choice approved as no repository-wide reuse license; all rights reserved.
 - [x] Public repository name approved.
-- [ ] Visibility changed to public and anonymously verified.
+- [x] Visibility changed to public and anonymously verified.
+- [x] Integrity/privacy, exact replay, and PDF badge images and targets
+      anonymously verified after passing on public `main`.
 - [ ] Release tag/assets/hashes approved.
 - [x] DOI metadata pattern approved; minting remains after the immutable public release.
 - [ ] External problem-page notice approved.

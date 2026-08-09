@@ -28,7 +28,8 @@ It intentionally excludes:
 - the unaudited stronger all-length classification and its computational
   artifacts; and
 - any absolute historical-priority or first-discovery claim, formal
-  verification, peer review, public release, or DOI deposit.
+  verification, peer review, immutable GitHub release publication, or DOI
+  deposit.
 
 `SHA256SUMS.txt` hashes every regular repository file except itself. The
 deterministic public evidence ZIP has a separate sidecar hash.

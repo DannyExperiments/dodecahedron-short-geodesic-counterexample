@@ -1,20 +1,21 @@
-# Badge activation gate
+# Badge activation record
 
-Do not display a green badge until the corresponding workflow exists and has
-passed on the default branch of the actual GitHub repository.
+The integrity/privacy, exact replay, and PDF reconstruction workflows passed on
+public `main` at commit `ea9c20f27fa2e9fa98d5fb055aa17fe5939b40a7`.
+Their badge images and targets were anonymously click-tested before activation.
+The recorded workflow runs are `31298395817`, `31298395809`, and
+`31298395841`, respectively.
 
-After the clean repository is created at the approved final slug, add these
-directly under the README title only after click-testing both image and target:
+These are the exact active README badges:
 
 ```markdown
-[![Verify public candidate](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/verify.yml/badge.svg)](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/verify.yml)
-[![Replay exact certificate](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/replay.yml/badge.svg)](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/replay.yml)
-[![PDF build](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/pdf.yml/badge.svg)](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/pdf.yml)
+[![Verify public evidence](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/verify.yml)
+[![Replay exact certificate](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/replay.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/replay.yml)
+[![PDF build](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/pdf.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/pdf.yml)
 ```
 
-The unit-corrected exact source and integrated PDF passed private CI and visual
-preflight. Display the PDF badge only after the same workflow passes on public
-`main` with both image and target anonymously click-tested.
+The unit-corrected exact source and integrated PDF also retain their separate
+private-CI and page-by-page visual-preflight record.
 Add a Lean badge only after a scope-matched theorem rebuilds without
 placeholders or unsafe axioms. Label a partial result exactly, for example
 `Partial exact-witness Lean check`; never write `Lean verified` for a partial

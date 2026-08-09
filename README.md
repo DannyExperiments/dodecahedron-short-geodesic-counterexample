@@ -1,15 +1,10 @@
 # A short dodecahedral geodesic at graph distance two
 
-<!--
-Activate these badges only after the named workflows pass on public `main`
-and both the badge image and target are anonymously click-tested:
-
 [![Verify public evidence](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/verify.yml)
 [![Replay exact certificate](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/replay.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/replay.yml)
 [![PDF build](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/pdf.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/pdf.yml)
 
-No Lean badge is authorized: no scope-matched theorem is kernel checked.
--->
+No Lean badge is shown: no scope-matched theorem is kernel checked.
 
 [Paper PDF](paper/manuscript.pdf) ·
 [TeX source](paper/manuscript.tex) ·
@@ -22,11 +17,13 @@ No Lean badge is authorized: no scope-matched theorem is kernel checked.
 [Release notes](release/RELEASE_NOTES_v1.0.0.md) ·
 [Citation](CITATION.cff)
 
-**Private candidate status:** the unit-corrected source was rebuilt in pinned
-private CI, and the exact returned PDF passed hash, text, metadata, and
-page-by-page visual preflight. The PDF-dependent evidence bundle and checksum
-ledgers have been regenerated. Public visibility, public-`main` CI, badge
-activation, release publication, and DOI deposit remain separate human gates.
+**Public evidence status:** the repository is public. At commit
+`ea9c20f27fa2e9fa98d5fb055aa17fe5939b40a7`, the integrity/privacy, exact
+certificate replay, and PDF reconstruction workflows all passed on `main`;
+the three badge images and targets were then anonymously click-tested. The
+unit-corrected paper PDF also retains its earlier hash, text, metadata, and
+page-by-page visual preflight. An immutable Version 1.0.0 release, DOI deposit,
+and external problem-page notice remain pending.
 
 Dmitry Fuchs's Conjecture 3.2 asserts that a short geodesic of source type
 `A0` on the regular dodecahedron cannot join vertices at graph distance two.
@@ -123,7 +120,7 @@ rays and the terminal angle uses the reversed terminal tangent. Printed page
 | Current literature and priority | Three independent lanes through 2026-08-09; apparently new after documented search, moderate confidence; no absolute-priority claim |
 | Manuscript | Unit-corrected TeX and exact-source private-CI PDF frozen; four-page visual, text, metadata, and privacy preflight passed |
 | Lean/Aristotle | Feasibility packet prepared; no kernel-checked theorem |
-| Release status | `PUBLIC_CANDIDATE_PASS_VISIBILITY_PENDING`; no public action, badge, immutable release, or DOI is claimed |
+| Release status | `PUBLIC_MAIN_CI_PASS_RELEASE_PENDING`; public repository and three passing badges confirmed; no immutable release or DOI is claimed |
 
 The exact verifiers use only Python's standard library. They perform finite
 arithmetic in `Q(sqrt(5))[eta]/(eta^2-phi*eta+1)` and do not use floating point
@@ -145,10 +142,10 @@ for any certification decision. See [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 ## Automation badges
 
 The repository includes workflows for integrity/privacy verification, exact
-certificate replay, and PDF reconstruction. Their badges remain deliberately
-withheld until the corresponding workflows pass on the public default branch
-and are anonymously click-tested. The Lean badge is withheld because there is
-no scope-matched kernel theorem. Activation instructions are in
+certificate replay, and PDF reconstruction. All three passed on public `main`,
+and their badge images and targets were anonymously click-tested before the
+badges above were activated. No Lean badge is shown because there is no
+scope-matched kernel theorem. The exact activation record is in
 [`release/BADGE_ACTIVATION.md`](release/BADGE_ACTIVATION.md).
 
 ## Authorship and AI disclosure

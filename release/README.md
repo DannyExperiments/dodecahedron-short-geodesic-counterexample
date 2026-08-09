@@ -10,7 +10,8 @@ passed hash and four-page visual/text/metadata/private-text preflight. Every
 PDF-dependent bundle and ledger was then regenerated and private verification
 rerun.
 
-The remaining gates are public visibility, public-default-branch CI, badge
-activation and anonymous checks, immutable release approval, DOI deposit, and
-external notice. None has occurred merely because the private artifact set is
-internally complete.
+The repository is public. All three authorized non-Lean workflows passed on
+public `main`, and their badge images and targets were anonymously checked
+before activation. The remaining gates are immutable Version 1.0.0 release
+approval and publication, DOI deposit and resolution, and external notice.
+None follows merely from the public repository or its passing CI.

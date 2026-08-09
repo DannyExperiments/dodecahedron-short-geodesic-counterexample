@@ -29,7 +29,8 @@ current exact-source artifact has now passed both.
 | novelty and historical priority | three independent public-source priority lanes through 2026-08-09 | apparently new after documented search, moderate confidence; no absolute-priority claim |
 
 The source candidate contains no author entry, no M10 state count, and no
-claim of formal verification, peer review, public release, or DOI deposit.
+claim of formal verification, peer review, immutable GitHub release
+publication, or DOI deposit.
 
 After the mathematical comparison, the Fuchs 2009 series number was corrected
 to `MPIM Preprint Series 2009 (91)` and an explicit Fuchs 2016 source was added

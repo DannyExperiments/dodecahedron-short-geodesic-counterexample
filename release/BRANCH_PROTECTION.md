@@ -1,6 +1,6 @@
 # Branch-protection configuration
 
-After the repository is public, protect the branch pattern:
+For the public repository, protect the branch pattern:
 
 ```text
 main
