@@ -1,6 +1,6 @@
 45fad118e4d4a22c3f0da8bf8fe99cb0e3a8ac4c7f076003609116c3d227c709  .gitattributes
 aec17b8667fdd7159c5f4ef8dc6b084cf25f997935444e03998eb9be677defa1  .github/workflows/pdf.yml
-5351ec98e22746436e32b1f1d9c1b5f822c251da9ced90b349d7a42c94223981  .github/workflows/publish-v1.0.0.yml
+61f7239d5dddec29a769cbe00d8ba1fc96fc18365df0cfc7ffc077511ddd3dcd  .github/workflows/publish-v1.0.0.yml
 57d94cfc09de8283f549520a3c11aba180e569d34dd3346e9bd162004687f39c  .github/workflows/replay.yml
 4d3c3f297cddf103e21e444b33c221e7b64e85f9a18c1a4e39c8e4303afc331a  .github/workflows/verify.yml
 ec912a8c4953e686c0b8b10c29f5cc181f8adcf8e394819d97fbe7a845e16745  .gitignore
