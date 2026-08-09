@@ -12,4 +12,3 @@ hashes.
 
 Do not submit raw private chats, access tokens, personal screenshots, local
 absolute paths, or copyrighted source PDFs.
-

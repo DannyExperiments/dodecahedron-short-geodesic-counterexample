@@ -29,6 +29,9 @@ ALLOWLIST = [
     "CITATION.cff",
     "audits/README.md",
     "audits/public_safe_reports/MATHEMATICAL_AUDIT.md",
+    "audits/public_safe_reports/FRESH_HOSTILE_MATHEMATICAL_AUDIT_2026-08-09.md",
+    "audits/public_safe_reports/LITERATURE_PRIORITY_AUDIT_2026-08-09.md",
+    "audits/public_safe_reports/PRIORITY_AUDIT_ARCHITECTURE_2026-08-09.md",
     "verification/README.md",
     "verification/src/canonical/verify_candidate.py",
     "verification/src/canonical/verify_source_frame.py",
@@ -39,6 +42,7 @@ ALLOWLIST = [
     "formalization/README.md",
     "formalization/FORMALIZATION_FEASIBILITY.md",
     "paper/manuscript.tex",
+    "paper/manuscript.pdf",
     "paper/references.bib",
     "paper/README.md",
     "paper/BUILD.md",
@@ -46,6 +50,7 @@ ALLOWLIST = [
     "paper/PDF_PREFLIGHT.md",
     "paper/SOURCE_TO_CANONICAL_COMPARISON.md",
     "paper/HOSTILE_MANUSCRIPT_AUDIT_PROMPT.md",
+    "release/RELEASE_NOTES_v1.0.0.md",
 ]
 
 

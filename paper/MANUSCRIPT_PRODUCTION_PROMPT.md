@@ -43,7 +43,9 @@ counterexample.
 9. Prove `-S0=eta^2*S1` with strict branch inequalities.
 10. Discuss the three transverse self-intersections and why they do not
     violate the source definition or local geodesicity.
-11. Give the exact squared length and approximate edge-unit length.
+11. Give the exact squared length, its numerical value, and the approximate
+    edge-unit length; never approximate the squared quantity by its square
+    root.
 12. State that the witness satisfies every printed length-`<120` census
     condition and therefore makes the published `A0`/distance-two zero
     erroneous under those conditions.  State separately that the historical

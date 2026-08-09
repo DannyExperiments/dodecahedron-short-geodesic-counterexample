@@ -15,4 +15,3 @@ The Aristotle request packet is prepared in [`aristotle/`](aristotle/). A
 returned archive is acceptable only after it is downloaded, inspected,
 rebuilt with pinned dependencies, checked for placeholders/unsafe axioms, and
 compared statement-for-statement with the manuscript theorem.
-

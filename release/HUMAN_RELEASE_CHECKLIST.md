@@ -1,19 +1,20 @@
 # Human release checklist
 
-- [ ] Exact final theorem and exclusions approved.
-- [ ] All mathematical audit objections reconciled.
+- [x] Exact final theorem and exclusions approved.
+- [x] All mathematical audit objections reconciled.
 - [x] Published census conflict reconciled with neutral exact wording.
-- [ ] Three literature/priority lanes adjudicated.
-- [ ] Priority wording approved.
-- [ ] Final PDF opened and reviewed page by page.
-- [ ] Final TeX/PDF hashes match the audited package.
-- [ ] Both verifier workflows pass on the default branch.
-- [ ] Formalization claim and badge, if any, match rebuilt scope.
-- [ ] Privacy and third-party redistribution scan passes.
-- [ ] Authorship and author order approved.
-- [ ] AI disclosure approved.
-- [ ] License choice approved.
-- [ ] Public repository name and visibility approved.
+- [x] Three independent public-source priority lanes reconciled through 2026-08-09.
+- [x] Priority wording approved.
+- [x] Unit-corrected exact-source PDF rebuilt and reviewed page by page.
+- [x] Current TeX/PDF hashes match the repaired private package.
+- [ ] The exact replay workflow passes both same-witness encodings on the default branch.
+- [x] Formalization claim accurately states that no kernel-checked theorem exists; no formalization badge is shown.
+- [x] Final repaired PDF privacy and third-party redistribution scan passes.
+- [x] Authorship and author order approved as `DannyExperiments`.
+- [x] AI disclosure approved.
+- [x] License choice approved as no repository-wide reuse license; all rights reserved.
+- [x] Public repository name approved.
+- [ ] Visibility changed to public and anonymously verified.
 - [ ] Release tag/assets/hashes approved.
-- [ ] DOI metadata approved.
+- [x] DOI metadata pattern approved; minting remains after the immutable public release.
 - [ ] External problem-page notice approved.

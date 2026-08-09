@@ -1,6 +1,6 @@
 # Release status
 
-Current state: `CORE_PASS_CENSUS_RECONCILED_RELEASE_HOLD`.
+Current state: `PUBLIC_CANDIDATE_PASS_VISIBILITY_PENDING`.
 
 ## Completed
 
@@ -8,43 +8,62 @@ Current state: `CORE_PASS_CENSUS_RECONCILED_RELEASE_HOLD`.
 - [x] Literal counterexample certificate frozen.
 - [x] Source Figure-8 endpoint convention restored and checked.
 - [x] Canonical dependency-free verifier replayed exactly on Python 3.9.6.
-- [x] A second independent verifier encoding inspected and audit-replayed.
-- [x] One independent hostile mathematical audit passed with high confidence.
+- [x] The independently written verifier inspected and audit-replayed; exact
+      relabeling and scale normalization show that it encodes the same physical
+      headline witness, not an additional counterexample.
+- [x] All false second-witness claims corrected; the subsequent length-unit
+      HOLD required a localized proof and manuscript wording repair.
+- [x] Two independent hostile mathematical audits passed with high confidence.
 - [x] Published length-`<120` census conflict reconciled: the printed
       `A0`/distance-two zero is erroneous; the historical software mechanism
       is unknown.
 - [x] Stronger all-length classification excluded from the headline claim.
-- [x] Stronger route retained only as post-slate candidate `#19`, status
-      `NOT_PROVED`.
-- [x] Sanitized private public-candidate skeleton assembled.
+- [x] Stronger route retained only as a separate future research direction,
+      status `NOT_PROVED`.
+- [x] Sanitized release repository assembled.
 - [x] Formalization-feasibility and Aristotle request packets prepared.
-- [x] Core-only `amsart` manuscript source prepared without compilation or a
-      PDF claim.
+- [x] Core-only `amsart` manuscript source repaired so the squared value
+      `306.670656458736...` is not conflated with length
+      `17.512014631639...`.
 - [x] Core-only manuscript source hostile-audited against the canonical
       certificate; verdict `PASS`, no invalid inference, high confidence.
-- [x] Documented public-source priority scan completed through 2026-08-09;
-      qualified moderate-low language frozen without an absolute-priority
+- [x] Three independent public-source priority lanes completed through
+      2026-08-09; the qualified classification is apparently new after
+      documented search with moderate confidence, without an absolute-priority
       claim.
+- [x] The unit-corrected source rebuilt in pinned private CI run
+      `31297278395` from exact source commit
+      `825b394cf0b0d9ad551d9edb1413840081a5af5b`; artifact `9033381151`
+      was downloaded and its PDF hash matched the recorded value.
+- [x] All four A4 pages of the exact returned PDF were rendered and inspected;
+      the corrected abstract is visible, and visual, text, metadata, and
+      private-text preflight passed.
+- [x] The Aristotle request packet, deterministic evidence bundle, release
+      asset ledger, and root checksum ledger were regenerated after the PDF
+      integration.
 
-## Required before public-candidate pass
+## Remaining release steps
 
-- [ ] Compare final TeX/PDF against the canonical certificate.
-- [ ] Clean-build and visually inspect every PDF page.
-- [ ] Decide whether to attempt Lean and/or Aristotle; do not claim formal
-      verification unless a returned theorem is rebuilt and scope-matched.
-- [ ] Re-run privacy, scope, checksum, verifier, and archive-integrity checks.
-- [ ] Human approval of authorship, license, AI disclosure, visibility, DOI
-      metadata, and external notice.
+- [x] Formalization status frozen as not attempted; no Lean or Aristotle badge
+      or kernel-verification claim is made.
+- [x] Rebuild the unit-corrected source in authorized private CI, download and
+      hash the exact artifact, and inspect every rendered page.
+- [x] Replace the superseded PDF; rebuild the evidence bundle, release asset
+      ledger, and root checksums; then rerun final privacy, scope, replay, and
+      archive checks.
+- [x] Repository authorship convention `DannyExperiments`, AI disclosure,
+      all-rights-reserved license posture, and DOI metadata pattern approved.
+- [ ] Public visibility change, public-main CI, badge activation, immutable
+      release, DOI deposit, and external notice.
 
 ## Explicit exclusions
 
 - No absolute historical-priority or first-discovery claim is authorized; the
-  only permitted novelty wording is the qualified moderate-low negative-search
+  only permitted novelty wording is the qualified moderate-confidence negative-search
   result with its 2026-08-09 cutoff.
-- No public release, DOI, or external status notice is authorized.
+- No DOI or external status notice exists yet.
 - No journal acceptance, peer review, or human-specialist endorsement is
   claimed.
 - No Lean or Aristotle result exists in this repository.
-- Post-slate candidate `#19` (the proposed all-length M10 classification) is
-  `NOT_PROVED` and is not part of the theorem, manuscript, verifier claim, or
-  release evidence.
+- The proposed all-length classification is `NOT_PROVED` and is not part of
+  the theorem, manuscript, verifier claim, or release evidence.

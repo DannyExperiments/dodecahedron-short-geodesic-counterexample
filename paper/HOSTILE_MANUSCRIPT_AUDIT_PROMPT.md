@@ -30,7 +30,11 @@ implementations. In particular:
 7. Reconstruct Fuchs's Figure-8 endpoint rays, the reversed terminal tangent,
    the sector placement, and the identity -S0=eta^2*S1. Reject any adjacent
    ray or unsigned-angle shortcut.
-8. Recompute the exact edge-normalized squared length.
+8. Recompute the exact edge-normalized squared length. Verify that the
+   independently written `Z[zeta_5]` implementation maps to the same physical
+   witness under its stated vertex/face relabeling and that
+   `(118+189*phi)/(3-phi)=85+137*phi`. Distinguish the squared value
+   `306.670656458736...` from its square root `17.512014631639...`.
 9. Check the three stated transverse face-interior self-intersections and the
    claim that the source's definition and Conjecture 3.2 do not impose
    simplicity.

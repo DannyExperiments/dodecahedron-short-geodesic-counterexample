@@ -1,22 +1,16 @@
 # Release staging
 
-This directory contains only deterministic public evidence and release
-planning. It is not a published release.
+This directory contains the deterministic public evidence bundle, its hash,
+the Version 1.0.0 asset ledger, and the remaining release controls. It is not
+yet a published release.
 
-Before release:
+The mathematical counterexample and priority scope remain frozen. The
+unit-corrected TeX rebuilt in authorized private CI; the exact downloaded PDF
+passed hash and four-page visual/text/metadata/private-text preflight. Every
+PDF-dependent bundle and ledger was then regenerated and private verification
+rerun.
 
-1. complete all mathematical and literature gates;
-2. freeze the exact priority language;
-3. produce and compare the final TeX/PDF;
-4. decide the precise formalization scope;
-5. rerun all repository checks;
-6. obtain human approval of authorship, license, AI disclosure, visibility,
-   DOI metadata, and external notice;
-7. push a clean independent history to a private GitHub repository;
-8. wait for all required workflows to pass;
-9. review the live private page; and only then
-10. make the repository public and create an immutable release.
-
-`EVIDENCE_BUNDLE.zip` is a deterministic, sanitized subset. It does not
-contain private evidence or third-party source files.
-
+The remaining gates are public visibility, public-default-branch CI, badge
+activation and anonymous checks, immutable release approval, DOI deposit, and
+external notice. None has occurred merely because the private artifact set is
+internally complete.

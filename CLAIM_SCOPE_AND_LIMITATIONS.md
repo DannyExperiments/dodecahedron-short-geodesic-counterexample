@@ -29,11 +29,16 @@ know which step of the unavailable historical program or tabulation failed.
 
 ## Known uncertainties
 
-- One hostile mathematical audit has passed the core witness with high
-  confidence; no human specialist or journal referee report exists.
-- A documented public-source scan through 2026-08-09 found no earlier
-  counterexample, with moderate-low confidence and the usual negative-search
+- Two independent hostile mathematical audits have passed the core witness
+  with high confidence, and a separate hostile source-level manuscript audit
+  passed; no human specialist or journal referee report exists.
+- Three independent public-source priority lanes through 2026-08-09 found no
+  earlier counterexample. The classification is apparently new after
+  documented search with moderate confidence and the usual negative-search
   limitations.
-- A core-only manuscript source exists, but it has not been compiled, visually
-  inspected, hostile-audited, or compared against a final PDF.
+- The current core-only manuscript source is hostile-audited. Its corrected
+  bibliography, self-intersection citation, and squared-length wording rebuilt
+  in pinned private CI; the exact four-page A4 PDF passed page-by-page visual,
+  text, metadata, and privacy preflight. Public-default-branch badge and human
+  release approval remain pending.
 - Formalization is assessed as feasible but has not been attempted.

@@ -13,6 +13,7 @@
 
 \newcommand{\Qfive}{\mathbb{Q}(\sqrt{5})}
 \newcommand{\Azero}{A_0}
+\newtheorem{theorem}{Theorem}
 
 \begin{document}
 
@@ -23,7 +24,8 @@ counterexample with fifteen open-edge crossings.  Exact arithmetic in a
 quadratic cyclotomic coordinate ring verifies the face itinerary, absence of
 an intermediate vertex, endpoint distance, and the source endpoint-angle
 condition.  The squared length in edge units is
-$(307+137\sqrt5)/2$, approximately $17.512$.  The witness also shows that the
+$(307+137\sqrt5)/2$, approximately $306.670656458736$; its square root,
+the edge-unit length, is approximately $17.512014631639$.  The witness also shows that the
 corresponding zero in the published length-$<120$ census is erroneous under
 the conditions stated there, although the historical implementation failure
 mechanism is unknown.
@@ -215,8 +217,9 @@ All six parameters lie strictly between zero and one.  Each intersection is
 inside a face and is transverse.  These regular surface points do not impair
 local straightness and are not intermediate vertex hits.  The source's
 definition of shortness and Conjecture 3.2 impose no simplicity condition.
-Fuchs elsewhere explicitly qualifies geodesics as non-self-intersecting when
-that restriction is intended \cite{Fuchs2009}.
+Fuchs explicitly states that a vertex-ended simple geodesic segment may have
+self-intersections \cite[p.~201]{Fuchs2016}, and elsewhere qualifies geodesics
+as non-self-intersecting when that restriction is intended \cite{Fuchs2009}.
 
 The source reports a list of 3,750 geodesics satisfying the following bounded
 conditions: a fixed initial vertex, edge, and face; first segment in that
@@ -251,6 +254,7 @@ This paper proves only the explicit counterexample above and the resulting
 correction to the published census cell.  It does not assert a classification
 of all short geodesics or any finite-state all-length theorem.
 
+\enlargethispage{4\baselineskip}
 \bibliographystyle{amsplain}
 \bibliography{references}
 

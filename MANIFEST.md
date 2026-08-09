@@ -1,13 +1,18 @@
-# Public-candidate manifest
+# Release manifest
 
-This repository is an allowlisted, sanitized candidate surface. It contains:
+This repository is an allowlisted, sanitized release surface. It contains:
 
 - theorem-first problem and counterexample exposition;
 - a source-faithful reconciliation of the published census conflict;
-- one public-safe mathematical audit report;
-- two independent exact verifier implementations and expected outputs;
-- core-only manuscript source, hostile-audit status, build instructions,
-  and bibliography;
+- two public-safe hostile mathematical audit reports and a separate hostile
+  source-level manuscript audit status;
+- canonical exact verifier programs and an independently written exact
+  same-witness encoding under relabeling, with expected outputs and explicit
+  raw/edge-normalized length data;
+- unit-corrected core-only manuscript TeX, bibliography, and exact-source
+  private-CI PDF with a fresh four-page visual/text/metadata preflight;
+- three independent public-source priority lanes, represented by sanitized
+  literature/status and architecture/terminology reports;
 - formalization feasibility and Aristotle request material;
 - deterministic evidence-bundle tooling;
 - release, badge, and branch-protection guidance; and

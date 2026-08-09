@@ -39,4 +39,3 @@ Regular Polyhedra*, Arnold Mathematical Journal **7** (2021), 493–517,
 
 The repository does not redistribute the source PDF or source-page images.
 Readers should consult the DOI-linked publication.
-

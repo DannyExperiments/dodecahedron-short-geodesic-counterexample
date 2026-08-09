@@ -1,8 +1,11 @@
 # Manuscript status
 
-`manuscript.tex` is a core-only source candidate.  It has not been compiled,
-hostile-audited, or approved for release.  No `manuscript.pdf` exists and no
-visual-preflight claim is made.
+`manuscript.tex` is the current core-only manuscript source. It correctly
+distinguishes the squared edge-unit value `306.670656458736...` from its square
+root, the length `17.512014631639...`. `manuscript.pdf` is the exact returned
+artifact from the pinned private-CI build of that source. Its four A4 pages
+passed page-by-page visual, searchability, metadata, and private-text
+preflight. Nothing here is approved for public release.
 
 The final paper must:
 
@@ -23,8 +26,8 @@ See [`HOSTILE_MANUSCRIPT_AUDIT_PROMPT.md`](HOSTILE_MANUSCRIPT_AUDIT_PROMPT.md),
 [`SOURCE_TO_CANONICAL_COMPARISON.md`](SOURCE_TO_CANONICAL_COMPARISON.md), and
 [`BUILD_STATUS.md`](BUILD_STATUS.md).
 
-The PDF workflow and README badge must not be enabled until a final PDF
-cleanly rebuilds and passes visual preflight.  The historical census software
+The PDF badge must not be enabled until the same workflow passes on the public
+default branch and its image and target are anonymously click-tested. The historical census software
 mechanism is deliberately described as unknown; the source candidate claims
 only the demonstrable error in the published zero cell under the printed
 conditions.

@@ -64,13 +64,22 @@ A = 31/2 + (13/2)*sqrt(5),
 B = -17 - 8*sqrt(5).
 ```
 
-The exact squared length in edge units is
+Let `S` denote the exact squared length in edge units. Then
 
 ```text
-(307 + 137*sqrt(5))/2,
+S = (307 + 137*sqrt(5))/2
+  = 85 + 137*phi.
 ```
 
-which is approximately `17.512014631639`.
+Numerically,
+
+```text
+S       = 306.670656458736...,
+sqrt(S) = 17.512014631639... .
+```
+
+Thus `17.512014631639...` is the edge-unit length, not the squared
+edge-unit length.
 
 For a crossed developed edge with endpoints `a,b`, solve
 
@@ -176,4 +185,3 @@ Conjecture 3.2.
 The finite exact arithmetic is independently replayable in
 [`../verification/`](../verification/). No bounded-search completeness claim
 is used.
-
