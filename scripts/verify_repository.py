@@ -42,6 +42,8 @@ REQUIRED = {
     "paper/PDF_PREFLIGHT.md",
     "formalization/aristotle/GEO-5000007_ARISTOTLE_CORE_REQUEST_PACKET_2026-08-09.zip",
     "release/EVIDENCE_BUNDLE.zip",
+    "release/RELEASE_ASSET_SHA256SUMS.txt",
+    "release/RELEASE_NOTES_v1.0.0.md",
     ".github/workflows/verify.yml",
     ".github/workflows/replay.yml",
     ".github/workflows/pdf.yml",
@@ -170,7 +172,7 @@ def verify_scope() -> None:
             if phrase in text:
                 raise AssertionError(f"quarantined extension imported into {path.name}: {phrase}")
     status = (ROOT / "STATUS.md").read_text(encoding="utf-8")
-    if "CORE_PASS_CENSUS_RECONCILED_THREE_PRIORITY_LANES_EXACT_PDF_PASS_PRIVATE_REVIEW_HOLD" not in status:
+    if "PUBLIC_CANDIDATE_PASS_VISIBILITY_PENDING" not in status:
         raise AssertionError("STATUS.md must retain the reconciled release hold")
     if "No absolute historical-priority or first-discovery claim" not in status:
         raise AssertionError("STATUS.md must retain the priority disclaimer")
@@ -196,7 +198,7 @@ def verify_scope() -> None:
         "CURRENT_SOURCE_VISUAL_PREFLIGHT: PASS",
         "CURRENT_SOURCE_PDF_PARITY: ESTABLISHED_BY_EXACT_SOURCE_PRIVATE_CI",
         "CURRENT_ARTIFACT_VERDICT: PASS_FOR_EXACT_SOURCE_PRIVATE_CI",
-        "CURRENT_RELEASE_VERDICT: PRIVATE_REVIEW_HOLD",
+        "CURRENT_RELEASE_VERDICT: PUBLIC_CANDIDATE_PASS_VISIBILITY_PENDING",
     ]
     for marker in required_preflight_markers:
         if marker not in preflight:
@@ -207,6 +209,8 @@ def verify_scope() -> None:
         raise AssertionError("README.md must record all three independent priority lanes")
     if "apparently new after documented search" not in readme:
         raise AssertionError("README.md must retain the qualified novelty classification")
+    if "RELEASE_NOTES_v1.0.0.md" not in readme:
+        raise AssertionError("README.md must link the final Version 1.0.0 release notes")
 
     bibliography = (ROOT / "paper/references.bib").read_text(encoding="utf-8")
     manuscript = (ROOT / "paper/manuscript.tex").read_text(encoding="utf-8")

@@ -50,6 +50,7 @@ ALLOWLIST = [
     "paper/PDF_PREFLIGHT.md",
     "paper/SOURCE_TO_CANONICAL_COMPARISON.md",
     "paper/HOSTILE_MANUSCRIPT_AUDIT_PROMPT.md",
+    "release/RELEASE_NOTES_v1.0.0.md",
 ]
 
 

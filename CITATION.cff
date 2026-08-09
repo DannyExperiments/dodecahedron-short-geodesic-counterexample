@@ -1,8 +1,9 @@
 cff-version: 1.2.0
-message: "If you use this release candidate, cite the repository metadata below."
+message: "If you use this research release, cite it using the metadata below."
 title: "A short dodecahedral geodesic at graph distance two"
 type: software
-version: 0.1.0-private-candidate
+version: 1.0.0
+date-released: 2026-08-09
 repository-code: "https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample"
 authors:
   - name: "DannyExperiments"
@@ -12,6 +13,7 @@ preferred-citation:
   authors:
     - name: "DannyExperiments"
   year: 2026
+  url: "https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample"
 keywords:
   - polyhedral geodesics
   - regular dodecahedron

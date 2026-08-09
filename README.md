@@ -1,11 +1,25 @@
 # A short dodecahedral geodesic at graph distance two
 
-[Paper production status](paper/README.md) ·
-[Current paper PDF](paper/manuscript.pdf) ·
+<!--
+Activate these badges only after the named workflows pass on public `main`
+and both the badge image and target are anonymously click-tested:
+
+[![Verify public evidence](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/verify.yml)
+[![Replay exact certificate](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/replay.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/replay.yml)
+[![PDF build](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/pdf.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/pdf.yml)
+
+No Lean badge is authorized: no scope-matched theorem is kernel checked.
+-->
+
+[Paper PDF](paper/manuscript.pdf) ·
+[TeX source](paper/manuscript.tex) ·
 [Exact problem and certificate](proof/PROBLEM_AND_PROOF.md) ·
 [Mathematical audit](audits/public_safe_reports/MATHEMATICAL_AUDIT.md) ·
+[Literature and priority audit](audits/public_safe_reports/LITERATURE_PRIORITY_AUDIT_2026-08-09.md) ·
 [Reproduce](REPRODUCIBILITY.md) ·
+[Evidence bundle](release/EVIDENCE_BUNDLE.zip) ·
 [Formalization status](formalization/README.md) ·
+[Release notes](release/RELEASE_NOTES_v1.0.0.md) ·
 [Citation](CITATION.cff)
 
 Dmitry Fuchs's Conjecture 3.2 asserts that a short geodesic of source type
@@ -13,7 +27,7 @@ Dmitry Fuchs's Conjecture 3.2 asserts that a short geodesic of source type
 Here *short* means that the geodesic joins two vertices and contains no other
 dodecahedral vertex in its interior.
 
-The assertion is false: the frozen candidate gives an explicit legal
+The assertion is false. This repository gives an explicit legal
 sixteen-face unfolding with fifteen open-edge crossings, no intermediate
 vertex hit, and endpoints at graph distance two. Exact endpoint-frame
 arithmetic gives
@@ -28,13 +42,12 @@ so the segment has source type `A0`. Its squared length in edge units is
 (307 + 137*sqrt(5))/2.
 ```
 
-The candidate has passed two independent hostile mathematical audits and a
+The construction has passed two independent hostile mathematical audits and a
 separate hostile source-level manuscript audit; it is also supported by two
 independent exact encodings. Three independent public-source priority lanes
 through August 9, 2026 found no earlier counterexample. The permitted
 classification is **apparently new after documented search, with moderate
-confidence**; absolute historical priority is not claimed. This repository is
-therefore a **private public candidate**, not a public release.
+confidence**; absolute historical priority is not claimed.
 
 The source paper reports an exhaustive census of 3,750 qualifying geodesics
 of length below 120 and a zero in the source-type-`A0`, graph-distance-two
@@ -68,7 +81,7 @@ not adjacent. Thus their graph distance is exactly two.
 
 ## Scope
 
-The public-candidate headline is only the literal counterexample above. A
+The headline result is only the literal counterexample above. A
 separate all-length finite-state classification was explored during discovery
 but is excluded because one proposed seed lemma is false and its replacement
 has not passed a complete independent geometric audit. See
@@ -95,7 +108,7 @@ rays and the terminal angle uses the reversed terminal tangent. Printed page
 | Current literature and priority | Three independent lanes through 2026-08-09; apparently new after documented search, moderate confidence; no absolute-priority claim |
 | Manuscript | Core-only TeX is hostile-audited; the citation-repaired exact source rebuilt in pinned private CI and its four-page A4 PDF passed page-by-page visual and privacy preflight |
 | Lean/Aristotle | Feasibility packet prepared; no kernel-checked theorem |
-| Public release | Not authorized |
+| Release status | The repository remains private; public visibility, public-main CI, immutable release, and DOI remain pending |
 
 The exact verifiers use only Python's standard library. They perform finite
 arithmetic in `Q(sqrt(5))[eta]/(eta^2-phi*eta+1)` and do not use floating point
@@ -125,8 +138,8 @@ no scope-matched kernel theorem. Activation instructions are in
 
 ## Authorship and AI disclosure
 
-The intended repository author identity is `DannyExperiments`, matching the
-existing proof repositories. AI systems assisted discovery, proof checking,
+The repository author identity is `DannyExperiments`, matching the existing
+proof repositories. AI systems assisted discovery, proof checking,
 literature-search preparation, manuscript preparation, and repository
 assembly. No AI system is proposed as an author. See
 [`AI_DISCLOSURE.md`](AI_DISCLOSURE.md) and [`PROVENANCE.md`](PROVENANCE.md).

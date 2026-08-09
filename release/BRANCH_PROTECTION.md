@@ -23,7 +23,8 @@ Required checks after their first successful run:
 ```text
 Verify public candidate
 Replay exact certificate
+Rebuild manuscript PDF
 ```
 
-Add the PDF or Lean job only after that workflow exists, passes on `main`, and
-its path filters cannot leave a required check permanently pending.
+No Lean check is authorized because no scope-matched theorem has been
+kernel-checked.

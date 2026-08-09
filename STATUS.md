@@ -1,6 +1,6 @@
 # Release status
 
-Current state: `CORE_PASS_CENSUS_RECONCILED_THREE_PRIORITY_LANES_EXACT_PDF_PASS_PRIVATE_REVIEW_HOLD`.
+Current state: `PUBLIC_CANDIDATE_PASS_VISIBILITY_PENDING`.
 
 ## Completed
 
@@ -16,7 +16,7 @@ Current state: `CORE_PASS_CENSUS_RECONCILED_THREE_PRIORITY_LANES_EXACT_PDF_PASS_
 - [x] Stronger all-length classification excluded from the headline claim.
 - [x] Stronger route retained only as a separate future research direction,
       status `NOT_PROVED`.
-- [x] Sanitized private public-candidate skeleton assembled.
+- [x] Sanitized release repository assembled.
 - [x] Formalization-feasibility and Aristotle request packets prepared.
 - [x] Core-only `amsart` manuscript source frozen and source-audited.
 - [x] Core-only manuscript source hostile-audited against the canonical
@@ -31,21 +31,23 @@ Current state: `CORE_PASS_CENSUS_RECONCILED_THREE_PRIORITY_LANES_EXACT_PDF_PASS_
 - [x] The exact PDF was integrated into the deterministic evidence bundle and
       the repository checksum ledger.
 
-## Required before public-candidate pass
+## Remaining release steps
 
-- [ ] Decide whether to attempt Lean and/or Aristotle; do not claim formal
-      verification unless a returned theorem is rebuilt and scope-matched.
+- [x] Formalization status frozen as not attempted; no Lean or Aristotle badge
+      or kernel-verification claim is made.
 - [x] Re-run final privacy, scope, checksum, verifier, and archive-integrity
       checks after the last audit lane and exact PDF are integrated.
-- [ ] Human approval of authorship, license, AI disclosure, visibility, DOI
-      metadata, and external notice.
+- [x] Repository authorship convention `DannyExperiments`, AI disclosure,
+      all-rights-reserved license posture, and DOI metadata pattern approved.
+- [ ] Public visibility change, public-main CI, badge activation, immutable
+      release, DOI deposit, and external notice.
 
 ## Explicit exclusions
 
 - No absolute historical-priority or first-discovery claim is authorized; the
   only permitted novelty wording is the qualified moderate-confidence negative-search
   result with its 2026-08-09 cutoff.
-- No public release, DOI, or external status notice is authorized.
+- No DOI or external status notice exists yet.
 - No journal acceptance, peer review, or human-specialist endorsement is
   claimed.
 - No Lean or Aristotle result exists in this repository.

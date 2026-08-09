@@ -1,6 +1,6 @@
-# Public-candidate manifest
+# Release manifest
 
-This repository is an allowlisted, sanitized candidate surface. It contains:
+This repository is an allowlisted, sanitized release surface. It contains:
 
 - theorem-first problem and counterexample exposition;
 - a source-faithful reconciliation of the published census conflict;
