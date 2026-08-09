@@ -17,6 +17,6 @@ completeness claim from that route is asserted anywhere in the public
 theorem, proof, paper target, or release evidence. This file exists solely to
 make the scope boundary explicit.
 
-The route is preserved outside this release surface only as post-slate
-candidate `#19`, status `NOT_PROVED`.  The core census reconciliation neither
-proves nor promotes it.
+The route is preserved outside this release surface only as a separate future
+research direction with status `NOT_PROVED`.  The core census reconciliation
+neither proves nor promotes it.

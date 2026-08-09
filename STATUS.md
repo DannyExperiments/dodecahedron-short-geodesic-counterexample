@@ -14,8 +14,8 @@ Current state: `CORE_PASS_CENSUS_RECONCILED_RELEASE_HOLD`.
       `A0`/distance-two zero is erroneous; the historical software mechanism
       is unknown.
 - [x] Stronger all-length classification excluded from the headline claim.
-- [x] Stronger route retained only as post-slate candidate `#19`, status
-      `NOT_PROVED`.
+- [x] Stronger route retained only as a separate future research direction,
+      status `NOT_PROVED`.
 - [x] Sanitized private public-candidate skeleton assembled.
 - [x] Formalization-feasibility and Aristotle request packets prepared.
 - [x] Core-only `amsart` manuscript source prepared without compilation or a
@@ -45,6 +45,5 @@ Current state: `CORE_PASS_CENSUS_RECONCILED_RELEASE_HOLD`.
 - No journal acceptance, peer review, or human-specialist endorsement is
   claimed.
 - No Lean or Aristotle result exists in this repository.
-- Post-slate candidate `#19` (the proposed all-length M10 classification) is
-  `NOT_PROVED` and is not part of the theorem, manuscript, verifier claim, or
-  release evidence.
+- The proposed all-length classification is `NOT_PROVED` and is not part of
+  the theorem, manuscript, verifier claim, or release evidence.

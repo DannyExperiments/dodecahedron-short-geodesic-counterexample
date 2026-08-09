@@ -44,8 +44,9 @@ counterexample.
 
 This reconciliation supports only the literal core counterexample and the
 correction of the published census cell.  It does not establish any all-length
-classification.  The separate M10 route remains post-slate candidate `#19`,
-status `NOT_PROVED`, and is excluded from this repository's theorem.
+classification.  The separate all-length route remains a future research
+direction with status `NOT_PROVED` and is excluded from this repository's
+theorem.
 
 ## Sources and exact evidence
 

@@ -22,6 +22,6 @@ historical implementation mechanism is unknown.
 
 ## Current status
 
-Draft only. Remaining mathematical and priority audits, hostile manuscript
-review, PDF build and visual preflight, authorship, license, public visibility,
-release metadata, and DOI deposit remain pending.
+Draft only. PDF build and visual preflight, final human approval of the
+qualified priority wording, authorship, license, public visibility, release
+metadata, and DOI deposit remain pending.

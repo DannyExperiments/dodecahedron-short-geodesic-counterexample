@@ -70,13 +70,17 @@ def digest(path: Path) -> str:
 def regular_files() -> set[str]:
     result = set()
     for path in ROOT.rglob("*"):
+        if path.is_symlink():
+            raise AssertionError(
+                f"symlink is forbidden: {path.relative_to(ROOT).as_posix()}"
+            )
         if not path.is_file() or ".git" in path.parts:
             continue
         rel = path.relative_to(ROOT).as_posix()
         if rel == "SHA256SUMS.txt":
             continue
         if "__pycache__" in path.relative_to(ROOT).parts or path.suffix in {".pyc", ".pyo"}:
-            continue
+            raise AssertionError(f"generated Python cache file is forbidden: {rel}")
         result.add(rel)
     return result
 
@@ -166,8 +170,10 @@ def verify_scope() -> None:
     if (ROOT / "paper/manuscript.pdf").exists():
         raise AssertionError("source-only preparation must not contain a manuscript PDF")
     build_status = (ROOT / "paper/BUILD_STATUS.md").read_text(encoding="utf-8")
-    if "COMPILE_ATTEMPTED_IN_THIS_PREPARATION_PASS: NO" not in build_status:
-        raise AssertionError("BUILD_STATUS.md must record that compilation was not run")
+    if "COMPILE_ATTEMPTED_IN_THIS_PREPARATION_PASS: YES" not in build_status:
+        raise AssertionError("BUILD_STATUS.md must record the private CI compile attempt")
+    if "LAST_COMPILE_RESULT: FAILED_NONMATHEMATICAL_TEX_DECLARATION_REPAIRED_RERUN_PENDING" not in build_status:
+        raise AssertionError("BUILD_STATUS.md must retain the exact pending rerun state")
 
 
 def verify_archives() -> None:

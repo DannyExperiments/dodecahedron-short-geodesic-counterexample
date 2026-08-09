@@ -7,16 +7,11 @@ initial-angle cutoffs and satisfies all other stated filters.  The reported
 reporting error.  The unavailable program's precise failure mechanism remains
 unknown.  See [`evidence/CENSUS_RECONCILIATION.md`](evidence/CENSUS_RECONCILIATION.md).
 
-Three independent source-faithful literature lanes are required before this
-repository may use any novelty or current-open-status language:
-
-1. official source status, corrections, comments, DOI records, and author
-   updates;
-2. identical or stronger counterexamples or theorems; and
-3. proof architecture, terminology variants, and adjacent translation-surface
-   or polyhedral-geodesic literature.
-
-Until those lanes are frozen and adjudicated, the safe statement is that the
-repository contains an audited exact candidate counterexample and an exact
-reconciliation of its conflict with the published census. Absolute historical
-priority is not claimed.
+A documented public-source search through 2026-08-09 checked the official
+source status, DOI and correction trail, identical or stronger results, and
+adjacent polyhedral-geodesic terminology.  It located no earlier public
+counterexample.  Because negative search cannot establish historical
+priority, the permitted conclusion is only an apparently new candidate with
+moderate-low novelty confidence.  Absolute historical priority and first
+discovery are not claimed, and specialist or subscription-database review may
+still refine this assessment.

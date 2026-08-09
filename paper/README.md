@@ -1,8 +1,9 @@
 # Manuscript status
 
-`manuscript.tex` is a core-only source candidate.  It has not been compiled,
-hostile-audited, or approved for release.  No `manuscript.pdf` exists and no
-visual-preflight claim is made.
+`manuscript.tex` is a core-only source candidate.  It passed a hostile
+source-level audit against the canonical certificate, but it has not yet
+cleanly compiled or been approved for release.  No `manuscript.pdf` exists and
+no visual-preflight claim is made.
 
 The final paper must:
 

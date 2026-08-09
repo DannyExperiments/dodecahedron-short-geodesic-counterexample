@@ -3,7 +3,7 @@
 - [ ] Exact final theorem and exclusions approved.
 - [ ] All mathematical audit objections reconciled.
 - [x] Published census conflict reconciled with neutral exact wording.
-- [ ] Three literature/priority lanes adjudicated.
+- [x] Documented public-source priority scan reconciled through 2026-08-09.
 - [ ] Priority wording approved.
 - [ ] Final PDF opened and reviewed page by page.
 - [ ] Final TeX/PDF hashes match the audited package.

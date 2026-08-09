@@ -12,7 +12,7 @@ OUTPUT = ROOT / "SHA256SUMS.txt"
 
 
 def is_ephemeral(path: Path) -> bool:
-    """Return whether *path* is generated Python cache state, not evidence."""
+    """Return whether *path* is forbidden generated Python cache state."""
 
     relative = path.relative_to(ROOT)
     return "__pycache__" in relative.parts or path.suffix in {".pyc", ".pyo"}
@@ -26,13 +26,22 @@ def digest(path: Path) -> str:
     return h.hexdigest()
 
 
+symlinks = [path for path in ROOT.rglob("*") if path.is_symlink()]
+if symlinks:
+    names = ", ".join(sorted(path.relative_to(ROOT).as_posix() for path in symlinks))
+    raise SystemExit(f"refusing to hash symlinks: {names}")
+
+ephemeral = [path for path in ROOT.rglob("*") if path.is_file() and is_ephemeral(path)]
+if ephemeral:
+    names = ", ".join(sorted(path.relative_to(ROOT).as_posix() for path in ephemeral))
+    raise SystemExit(f"refusing to hash generated Python cache files: {names}")
+
 files = []
 for path in ROOT.rglob("*"):
     if (
         not path.is_file()
         or ".git" in path.parts
         or path == OUTPUT
-        or is_ephemeral(path)
     ):
         continue
     files.append(path)
