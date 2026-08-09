@@ -17,7 +17,9 @@ CURRENT_ARTIFACT_ZIP_SHA256: d7c53ef2d4ddbea11f6f4b61e7a211454e59a6e094616963bd0
 CURRENT_PDF_SHA256: 3a5e2f2046ee6b4cab5d9ea74e5f262d703970fe8fc8c9f7d5e0895a2bc3a042
 CURRENT_PDF_STATUS: PASS_EXACT_SOURCE_PRIVATE_CI_ARTIFACT
 EVIDENCE_BUNDLE_STATUS: REBUILT_EXACT_SOURCE
-RELEASE_BADGE_ELIGIBLE: NO_PUBLIC_MAIN_PENDING
+PUBLIC_MAIN_COMMIT: ea9c20f27fa2e9fa98d5fb055aa17fe5939b40a7
+PUBLIC_MAIN_PDF_WORKFLOW_RUN: 31298395841
+RELEASE_BADGE_ELIGIBLE: PASS_PUBLIC_MAIN_ANONYMOUSLY_TESTED
 ```
 
 The unit-corrected `manuscript.tex` rebuilt in the pinned private workflow.
@@ -39,6 +41,6 @@ the historical visual inspection. The bibliography number and supporting
 self-intersection citation have since been corrected in the source. The
 earlier three-page artifact became stale at that point. It was replaced by a
 citation-repaired four-page artifact, which was itself superseded by the
-unit-corrected exact-source artifact recorded above. The PDF badge remains
-ineligible only because it has not yet passed and been click-tested on the
-public default branch.
+unit-corrected exact-source artifact recorded above. The PDF reconstruction
+workflow subsequently passed on public `main`, and the badge image and target
+were anonymously click-tested before activation.

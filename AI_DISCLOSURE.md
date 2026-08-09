@@ -15,5 +15,5 @@ of novelty. The release process separates:
 6. formal verification, if completed; and
 7. human release approval.
 
-No AI system is proposed as an author. The intended human-approved repository
-author identity is `DannyExperiments`.
+No AI system is proposed as an author. The approved repository author identity
+is `DannyExperiments`.

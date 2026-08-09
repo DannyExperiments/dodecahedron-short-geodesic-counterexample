@@ -55,5 +55,6 @@ The three mathematical audit lanes and three priority-search lanes are
 complete. The unit-corrected PDF build and visual preflight passed. The result
 is described as apparently new after documented search through 2026-08-09, with moderate
 confidence; absolute historical priority, human peer review, and formal
-verification are not claimed. Public visibility, the immutable GitHub release,
-and DOI deposit remain separate post-approval actions.
+verification are not claimed. The public repository and its three authorized
+default-branch workflows have passed their gates. The immutable GitHub
+Version 1.0.0 release and DOI deposit remain separate post-approval actions.

@@ -2,4 +2,4 @@
 270465e52d28c9185ce6260312c48f7b81908db0728f2939ad39573bc1dab5ee  dodecahedron-short-geodesic-counterexample-v1.0.0.tex
 acd1877ca6f2baba45774d5bceecff2c49eb3a89e37ceba1c30e7ee00a7e41fd  references.bib
 e0c6a8aed30aa1c20b4ae1a26e6884a7c31bb6cba3c0ff52ed8da0a213f6782c  CITATION.cff
-49779a4bac75ed130b56e1923bc2817574e42f0b9432829e11b86551749919bd  dodecahedron-short-geodesic-counterexample-public-evidence-v1.0.0.zip
+f58ce87b4b0ba7bbcaadd9f1d4a844ef0f1e27b36f519e15f2c21bcf8bbe97eb  dodecahedron-short-geodesic-counterexample-public-evidence-v1.0.0.zip

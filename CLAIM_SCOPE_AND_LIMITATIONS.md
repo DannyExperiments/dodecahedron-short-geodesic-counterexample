@@ -39,6 +39,7 @@ know which step of the unavailable historical program or tabulation failed.
 - The current core-only manuscript source is hostile-audited. Its corrected
   bibliography, self-intersection citation, and squared-length wording rebuilt
   in pinned private CI; the exact four-page A4 PDF passed page-by-page visual,
-  text, metadata, and privacy preflight. Public-default-branch badge and human
-  release approval remain pending.
+  text, metadata, and privacy preflight. The public-default-branch PDF workflow
+  subsequently passed and its badge was anonymously checked. Immutable release
+  and DOI publication remain pending.
 - Formalization is assessed as feasible but has not been attempted.

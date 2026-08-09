@@ -96,6 +96,6 @@ The unit-corrected exact manuscript source at commit
 `31297278395`. Its exact artifact is `paper/manuscript.pdf`, SHA-256
 `3a5e2f2046ee6b4cab5d9ea74e5f262d703970fe8fc8c9f7d5e0895a2bc3a042`;
 it has four A4 pages and passed the text/privacy, metadata, searchability, and
-page-by-page visual checks recorded in `paper/PDF_PREFLIGHT.md`. No PDF badge
-is authorized until the workflow passes on public `main` and is anonymously
-click-tested.
+page-by-page visual checks recorded in `paper/PDF_PREFLIGHT.md`. The PDF
+workflow subsequently passed on public `main`, and both the badge image and
+target were anonymously click-tested before activation.

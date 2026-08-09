@@ -309,8 +309,8 @@ def verify_scope() -> None:
             if phrase in text:
                 raise AssertionError(f"quarantined extension imported into {path.name}: {phrase}")
     status = (ROOT / "STATUS.md").read_text(encoding="utf-8")
-    if "PUBLIC_CANDIDATE_PASS_VISIBILITY_PENDING" not in status:
-        raise AssertionError("STATUS.md must retain the visibility-pending boundary")
+    if "PUBLIC_MAIN_CI_PASS_RELEASE_PENDING" not in status:
+        raise AssertionError("STATUS.md must retain the release-pending boundary")
     if "No absolute historical-priority or first-discovery claim" not in status:
         raise AssertionError("STATUS.md must retain the priority disclaimer")
     if not (ROOT / "paper/manuscript.pdf").is_file():
@@ -331,7 +331,9 @@ def verify_scope() -> None:
         "CURRENT_PDF_SHA256: 3a5e2f2046ee6b4cab5d9ea74e5f262d703970fe8fc8c9f7d5e0895a2bc3a042",
         "CURRENT_PDF_STATUS: PASS_EXACT_SOURCE_PRIVATE_CI_ARTIFACT",
         "EVIDENCE_BUNDLE_STATUS: REBUILT_EXACT_SOURCE",
-        "RELEASE_BADGE_ELIGIBLE: NO_PUBLIC_MAIN_PENDING",
+        "PUBLIC_MAIN_COMMIT: ea9c20f27fa2e9fa98d5fb055aa17fe5939b40a7",
+        "PUBLIC_MAIN_PDF_WORKFLOW_RUN: 31298395841",
+        "RELEASE_BADGE_ELIGIBLE: PASS_PUBLIC_MAIN_ANONYMOUSLY_TESTED",
     ]
     for marker in required_build_markers:
         if marker not in build_status:
@@ -342,7 +344,7 @@ def verify_scope() -> None:
         "CURRENT_SOURCE_VISUAL_PREFLIGHT: PASS_ALL_4_PAGES",
         "CURRENT_SOURCE_PDF_PARITY: PASS_EXACT_SOURCE",
         "CURRENT_ARTIFACT_VERDICT: PASS_EXACT_SOURCE_PRIVATE_CI",
-        "CURRENT_RELEASE_VERDICT: PRIVATE_CANDIDATE_PASS_PUBLIC_ACTION_PENDING",
+        "CURRENT_RELEASE_VERDICT: PUBLIC_MAIN_CI_PASS_RELEASE_PENDING",
         "FINAL_EXACT_SOURCE_TREE: 7edd8df23e6a90174aa7cc67cb14195d1b089c5d",
         "FINAL_EXACT_SOURCE_COMMIT: 825b394cf0b0d9ad551d9edb1413840081a5af5b",
         "FINAL_EXACT_WORKFLOW_RUN: 31297278395",
@@ -350,6 +352,9 @@ def verify_scope() -> None:
         "FINAL_ARTIFACT_ID: 9033381151",
         "FINAL_ARTIFACT_ZIP_SHA256: d7c53ef2d4ddbea11f6f4b61e7a211454e59a6e094616963bd0412eb08d93c3a",
         "FINAL_PDF_SHA256: 3a5e2f2046ee6b4cab5d9ea74e5f262d703970fe8fc8c9f7d5e0895a2bc3a042",
+        "PUBLIC_MAIN_COMMIT: ea9c20f27fa2e9fa98d5fb055aa17fe5939b40a7",
+        "PUBLIC_MAIN_PDF_WORKFLOW_RUN: 31298395841",
+        "PUBLIC_DEFAULT_BRANCH_BADGE: ACTIVE_PASSING_ANONYMOUSLY_TESTED",
     ]
     for marker in required_preflight_markers:
         if marker not in preflight:
@@ -362,8 +367,22 @@ def verify_scope() -> None:
         raise AssertionError("README.md must retain the qualified novelty classification")
     if "RELEASE_NOTES_v1.0.0.md" not in readme:
         raise AssertionError("README.md must link the final Version 1.0.0 release notes")
-    if "Private candidate status" not in readme or "page-by-page visual preflight" not in readme:
-        raise AssertionError("README.md must record exact-source PDF preflight")
+    if "Public evidence status" not in readme or "page-by-page visual preflight" not in readme:
+        raise AssertionError("README.md must record public evidence and exact-source PDF status")
+    active_badges = [
+        "[![Verify public evidence](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/verify.yml/badge.svg?branch=main)]",
+        "[![Replay exact certificate](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/replay.yml/badge.svg?branch=main)]",
+        "[![PDF build](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/pdf.yml/badge.svg?branch=main)]",
+    ]
+    for badge in active_badges:
+        if badge not in readme:
+            raise AssertionError(f"README.md missing authorized public-main badge: {badge}")
+    if "No Lean badge is shown" not in readme:
+        raise AssertionError("README.md must state the no-Lean-badge boundary")
+    if re.search(r"\[!\[[^\]]*Lean[^\]]*\]\(", readme, flags=re.IGNORECASE):
+        raise AssertionError("README.md must not display a Lean badge")
+    if "immutable Version 1.0.0 release" not in readme or "DOI deposit" not in readme:
+        raise AssertionError("README.md must retain immutable-release and DOI boundaries")
 
     security = (ROOT / "SECURITY.md").read_text(encoding="utf-8")
     security_markers = [
@@ -422,7 +441,7 @@ def main() -> int:
     print("WITNESS_SEMANTICS: SAME_PHYSICAL_WITNESS_UNDER_RELABELING PASS")
     print("CANONICAL_SCOPE_SCAN: PASS")
     print("ARCHIVE_INTEGRITY: PASS")
-    print("PUBLIC_CANDIDATE_VERIFICATION: PASS_VISIBILITY_PENDING")
+    print("PUBLIC_CANDIDATE_VERIFICATION: PASS_RELEASE_PENDING")
     return 0
 
 

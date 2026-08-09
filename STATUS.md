@@ -1,6 +1,6 @@
 # Release status
 
-Current state: `PUBLIC_CANDIDATE_PASS_VISIBILITY_PENDING`.
+Current state: `PUBLIC_MAIN_CI_PASS_RELEASE_PENDING`.
 
 ## Completed
 
@@ -41,6 +41,13 @@ Current state: `PUBLIC_CANDIDATE_PASS_VISIBILITY_PENDING`.
 - [x] The Aristotle request packet, deterministic evidence bundle, release
       asset ledger, and root checksum ledger were regenerated after the PDF
       integration.
+- [x] Repository visibility is public and anonymous access to the repository,
+      README, manuscript PDF, and citation metadata was confirmed.
+- [x] Public `main` commit
+      `ea9c20f27fa2e9fa98d5fb055aa17fe5939b40a7` passed the integrity/privacy,
+      exact replay, and PDF reconstruction workflows.
+- [x] All three non-Lean badge images and targets were anonymously
+      click-tested and activated.
 
 ## Remaining release steps
 
@@ -53,8 +60,10 @@ Current state: `PUBLIC_CANDIDATE_PASS_VISIBILITY_PENDING`.
       archive checks.
 - [x] Repository authorship convention `DannyExperiments`, AI disclosure,
       all-rights-reserved license posture, and DOI metadata pattern approved.
-- [ ] Public visibility change, public-main CI, badge activation, immutable
-      release, DOI deposit, and external notice.
+- [ ] Publish the immutable Version 1.0.0 tag and release with the exact staged
+      assets and checksum ledger.
+- [ ] Deposit and resolve the DOI against that immutable release.
+- [ ] Publish any external problem-page notice after release and DOI checks.
 
 ## Explicit exclusions
 

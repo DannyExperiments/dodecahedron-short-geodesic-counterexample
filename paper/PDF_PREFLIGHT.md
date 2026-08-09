@@ -4,7 +4,7 @@
 CURRENT_SOURCE_PDF_REBUILD: PASS_PRIVATE_CI
 CURRENT_SOURCE_VISUAL_PREFLIGHT: PASS_ALL_4_PAGES
 CURRENT_SOURCE_PDF_PARITY: PASS_EXACT_SOURCE
-CURRENT_RELEASE_VERDICT: PRIVATE_CANDIDATE_PASS_PUBLIC_ACTION_PENDING
+CURRENT_RELEASE_VERDICT: PUBLIC_MAIN_CI_PASS_RELEASE_PENDING
 CURRENT_PDF_FILE: paper/manuscript.pdf
 CURRENT_ARTIFACT_VERDICT: PASS_EXACT_SOURCE_PRIVATE_CI
 UNIT_REPAIR: SQUARED_VALUE_306_670656458736_VS_LENGTH_17_512014631639
@@ -28,7 +28,9 @@ FINAL_ARTIFACT_JAVASCRIPT: NO
 FINAL_ARTIFACT_AUTHOR_METADATA: BLANK
 FINAL_ARTIFACT_TITLE_METADATA: BLANK
 FONT_EMBEDDING: NOT_INDEPENDENTLY_CHECKED
-PUBLIC_DEFAULT_BRANCH_BADGE: WITHHELD
+PUBLIC_MAIN_COMMIT: ea9c20f27fa2e9fa98d5fb055aa17fe5939b40a7
+PUBLIC_MAIN_PDF_WORKFLOW_RUN: 31298395841
+PUBLIC_DEFAULT_BRANCH_BADGE: ACTIVE_PASSING_ANONYMOUSLY_TESTED
 ```
 
 The unit-corrected exact source rebuilt in the pinned private workflow. The
@@ -42,7 +44,7 @@ the three references with normal blank remainder and is acceptable. Extracted
 text and metadata contain no local absolute path, private chat URL, email
 address, internal attachment identifier, placeholder, or author identity.
 
-This private-CI preflight does not authorize public visibility, a green public
-badge, a DOI, a peer-review claim, or a formal-verification claim. The PDF badge
-remains withheld until the workflow passes on public `main` and both the badge
-image and target are anonymously click-tested.
+The private-CI preflight alone did not authorize a public badge. The PDF
+workflow later passed on public `main`, and both its badge image and target were
+anonymously click-tested before activation. No immutable Version 1.0.0 release,
+DOI, peer-review claim, or formal-verification claim follows from that badge.
