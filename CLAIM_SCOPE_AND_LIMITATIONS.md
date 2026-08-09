@@ -37,7 +37,8 @@ know which step of the unavailable historical program or tabulation failed.
   documented search with moderate confidence and the usual negative-search
   limitations.
 - The current core-only manuscript source is hostile-audited. Its corrected
-  bibliography and self-intersection citation rebuilt in pinned private CI;
-  the exact four-page A4 PDF passed page-by-page visual and privacy preflight.
-  Public-default-branch badge and human release approval remain pending.
+  bibliography, self-intersection citation, and squared-length wording rebuilt
+  in pinned private CI; the exact four-page A4 PDF passed page-by-page visual,
+  text, metadata, and privacy preflight. Public-default-branch badge and human
+  release approval remain pending.
 - Formalization is assessed as feasible but has not been attempted.

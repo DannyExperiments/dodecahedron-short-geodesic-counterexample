@@ -22,10 +22,11 @@ No Lean badge is authorized: no scope-matched theorem is kernel checked.
 [Release notes](release/RELEASE_NOTES_v1.0.0.md) ·
 [Citation](CITATION.cff)
 
-**Private repair hold:** `manuscript.tex` contains the corrected distinction
-between squared length and length. The embedded PDF and deterministic evidence
-bundle still belong to the superseded source and must not be released; a fresh
-private-CI PDF build and page-by-page preflight are pending.
+**Private candidate status:** the unit-corrected source was rebuilt in pinned
+private CI, and the exact returned PDF passed hash, text, metadata, and
+page-by-page visual preflight. The PDF-dependent evidence bundle and checksum
+ledgers have been regenerated. Public visibility, public-`main` CI, badge
+activation, release publication, and DOI deposit remain separate human gates.
 
 Dmitry Fuchs's Conjecture 3.2 asserts that a short geodesic of source type
 `A0` on the regular dodecahedron cannot join vertices at graph distance two.
@@ -120,9 +121,9 @@ rays and the terminal angle uses the reversed terminal tangent. Printed page
 | Source-frame/type calculation | Frozen and replayable |
 | Mathematical audit | Two independent hostile passes with high confidence plus a hostile source-level manuscript pass; exact replay corroborated |
 | Current literature and priority | Three independent lanes through 2026-08-09; apparently new after documented search, moderate confidence; no absolute-priority claim |
-| Manuscript | Unit-corrected TeX frozen for private CI; embedded PDF is stale relative to source, and rebuild/visual/privacy preflight are pending |
+| Manuscript | Unit-corrected TeX and exact-source private-CI PDF frozen; four-page visual, text, metadata, and privacy preflight passed |
 | Lean/Aristotle | Feasibility packet prepared; no kernel-checked theorem |
-| Release status | `MANUSCRIPT_UNIT_REPAIR_PRIVATE_CI_PENDING`; evidence bundle and release assets are stale until the rebuilt PDF is integrated |
+| Release status | `PUBLIC_CANDIDATE_PASS_VISIBILITY_PENDING`; no public action, badge, immutable release, or DOI is claimed |
 
 The exact verifiers use only Python's standard library. They perform finite
 arithmetic in `Q(sqrt(5))[eta]/(eta^2-phi*eta+1)` and do not use floating point

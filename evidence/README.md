@@ -8,10 +8,10 @@ The public evidence consists of:
 - two exact verifier encodings of the same physical headline witness under
   relabeling, including explicit raw and edge-normalized length data;
 - their expected outputs;
-- the claim-scope and claims–evidence maps; and
-- the superseded private-CI manuscript PDF, explicitly marked stale; and
-- the deterministic evidence bundle under `release/`, also stale pending the
-  unit-corrected PDF rebuild.
+- the claim-scope and claims–evidence maps;
+- the unit-corrected exact-source private-CI manuscript PDF and its preflight
+  record; and
+- the regenerated deterministic evidence bundle under `release/`.
 
 Raw prompts, model receipts, thread URLs, private logs, personal screenshots,
 and source-page images remain in the permanently private evidence archive.

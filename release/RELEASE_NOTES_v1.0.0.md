@@ -22,7 +22,7 @@ edge-normalized square `85+137*phi=(307+137*sqrt(5))/2` and length
 encodings, not two witnesses. That relabeling correction itself did not change
 the manuscript TeX, PDF, or headline theorem.
 
-## Length-unit repair hold
+## Length-unit repair
 
 An independent gate found that the human-readable proof and manuscript
 abstract attached the approximation `17.512...` directly to the squared value
@@ -33,10 +33,11 @@ squared edge-unit length = 306.670656458736...,
 edge-unit length         = 17.512014631639... .
 ```
 
-The counterexample and exact formula are unchanged. The embedded PDF,
-evidence bundle, and Version 1.0.0 asset ledger remain stale until authorized
-private CI rebuilds the PDF and the returned artifact passes fresh visual and
-privacy preflight.
+The counterexample and exact formula are unchanged. The unit-corrected source
+rebuilt in pinned private-CI run `31297278395`, and the exact returned
+four-page PDF passed hash, visual, extracted-text, metadata, and private-text
+preflight. The evidence bundle, Aristotle packet, Version 1.0.0 asset ledger,
+and root checksum ledger were regenerated afterward.
 
 ## Frozen evidence for Version 1.0.0
 
@@ -51,8 +52,8 @@ privacy preflight.
 ## Scope and status
 
 The three mathematical audit lanes and three priority-search lanes are
-complete. The unit-corrected PDF build and visual preflight are pending. The result is described as
-apparently new after documented search through 2026-08-09, with moderate
+complete. The unit-corrected PDF build and visual preflight passed. The result
+is described as apparently new after documented search through 2026-08-09, with moderate
 confidence; absolute historical priority, human peer review, and formal
 verification are not claimed. Public visibility, the immutable GitHub release,
 and DOI deposit remain separate post-approval actions.

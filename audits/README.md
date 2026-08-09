@@ -21,8 +21,9 @@ counterexample verdict.
 A later independent HOLD corrected a separate presentation defect: the exact
 squared edge-unit length is approximately `306.670656458736`, whereas
 `17.512014631639` is its square root and hence the edge-unit length. The
-counterexample theorem and exact expression are unchanged; the repaired
-manuscript source is awaiting private-CI PDF reconstruction.
+counterexample theorem and exact expression are unchanged. The repaired
+manuscript source rebuilt in pinned private CI, and the four-page returned PDF
+passed exact hash, visual, text, metadata, and private-text preflight.
 
 Public-safe report:
 

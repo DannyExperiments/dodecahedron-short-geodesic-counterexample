@@ -1,6 +1,6 @@
 # Release status
 
-Current state: `MANUSCRIPT_UNIT_REPAIR_PRIVATE_CI_PENDING`.
+Current state: `PUBLIC_CANDIDATE_PASS_VISIBILITY_PENDING`.
 
 ## Completed
 
@@ -31,19 +31,26 @@ Current state: `MANUSCRIPT_UNIT_REPAIR_PRIVATE_CI_PENDING`.
       2026-08-09; the qualified classification is apparently new after
       documented search with moderate confidence, without an absolute-priority
       claim.
-- [x] The superseded citation-repaired source built in pinned private CI run
-      `31292333118`; that historical artifact remains preserved only as the
-      known stale PDF pending replacement.
+- [x] The unit-corrected source rebuilt in pinned private CI run
+      `31297278395` from exact source commit
+      `825b394cf0b0d9ad551d9edb1413840081a5af5b`; artifact `9033381151`
+      was downloaded and its PDF hash matched the recorded value.
+- [x] All four A4 pages of the exact returned PDF were rendered and inspected;
+      the corrected abstract is visible, and visual, text, metadata, and
+      private-text preflight passed.
+- [x] The Aristotle request packet, deterministic evidence bundle, release
+      asset ledger, and root checksum ledger were regenerated after the PDF
+      integration.
 
 ## Remaining release steps
 
 - [x] Formalization status frozen as not attempted; no Lean or Aristotle badge
       or kernel-verification claim is made.
-- [ ] Rebuild the unit-corrected source in authorized private CI, download and
+- [x] Rebuild the unit-corrected source in authorized private CI, download and
       hash the exact artifact, and inspect every rendered page.
-- [ ] Replace the stale PDF; rebuild the evidence bundle, release asset ledger,
-      and root checksums; then rerun final privacy, scope, replay, and archive
-      checks.
+- [x] Replace the superseded PDF; rebuild the evidence bundle, release asset
+      ledger, and root checksums; then rerun final privacy, scope, replay, and
+      archive checks.
 - [x] Repository authorship convention `DannyExperiments`, AI disclosure,
       all-rights-reserved license posture, and DOI metadata pattern approved.
 - [ ] Public visibility change, public-main CI, badge activation, immutable

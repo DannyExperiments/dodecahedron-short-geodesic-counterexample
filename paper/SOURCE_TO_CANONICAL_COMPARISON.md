@@ -4,7 +4,8 @@ The source candidate `manuscript.tex` was compared textually with the frozen
 core certificate, exact verifier outputs, mathematical audit, and census
 reconciliation. A subsequent hostile source-level audit passed the manuscript
 against those same canonical materials with high confidence. Neither source
-comparison nor source audit replaces a PDF build and visual preflight.
+comparison nor source audit replaces a PDF build and visual preflight; the
+current exact-source artifact has now passed both.
 
 | Manuscript item | Canonical evidence | Scope result |
 |---|---|---|
@@ -36,4 +37,7 @@ for the sentence permitting self-intersections. These are source-supported
 citation repairs only; the theorem, certificate, and proof are unchanged. That
 superseded source rebuilt in pinned private CI run `31292333118`; that
 four-page artifact passed its historical preflight. The current unit-corrected
-source awaits a new private-CI build and fresh visual/private-text preflight.
+source then rebuilt in pinned private CI run `31297278395` from exact source
+tree `7edd8df23e6a90174aa7cc67cb14195d1b089c5d`. Its returned four-page PDF
+passed exact hash, visual, extracted-text, metadata, and private-text
+preflight.

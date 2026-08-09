@@ -1,11 +1,11 @@
 # Manuscript status
 
-`manuscript.tex` is the current core-only manuscript source. It now correctly
+`manuscript.tex` is the current core-only manuscript source. It correctly
 distinguishes the squared edge-unit value `306.670656458736...` from its square
-root, the length `17.512014631639...`. `manuscript.pdf` predates that repair and
-is explicitly stale. A pinned private-CI rebuild and fresh page-by-page visual,
-searchability, metadata, and private-text preflight are pending. Nothing here
-is approved for public release.
+root, the length `17.512014631639...`. `manuscript.pdf` is the exact returned
+artifact from the pinned private-CI build of that source. Its four A4 pages
+passed page-by-page visual, searchability, metadata, and private-text
+preflight. Nothing here is approved for public release.
 
 The final paper must:
 

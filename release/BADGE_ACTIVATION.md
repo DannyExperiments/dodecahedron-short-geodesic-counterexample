@@ -12,9 +12,9 @@ directly under the README title only after click-testing both image and target:
 [![PDF build](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/pdf.yml/badge.svg)](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/pdf.yml)
 ```
 
-The citation-repaired exact source and integrated PDF passed private CI and
-visual preflight. Display the PDF badge only after the same workflow passes on
-public `main` with both image and target anonymously click-tested.
+The unit-corrected exact source and integrated PDF passed private CI and visual
+preflight. Display the PDF badge only after the same workflow passes on public
+`main` with both image and target anonymously click-tested.
 Add a Lean badge only after a scope-matched theorem rebuilds without
 placeholders or unsafe axioms. Label a partial result exactly, for example
 `Partial exact-witness Lean check`; never write `Lean verified` for a partial

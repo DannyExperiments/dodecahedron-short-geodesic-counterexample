@@ -90,10 +90,11 @@ This verifies required files, `SHA256SUMS.txt`, the public-safe file policy,
 scope exclusions, absence of private paths/internal URLs, and deterministic
 evidence-bundle integrity.
 
-The citation-repaired exact manuscript source at commit
-`2590ba98890e71ec1067d2a69118b4b5ffd92490` passed pinned private workflow run
-`31292333118`. Its exact artifact is `paper/manuscript.pdf`, SHA-256
-`5b1f46eca24f6f3b5a6d8539aa37668dea1fe09a9e7ba12c5d63b6a1fa2f20f6`;
+The unit-corrected exact manuscript source at commit
+`825b394cf0b0d9ad551d9edb1413840081a5af5b` and tree
+`7edd8df23e6a90174aa7cc67cb14195d1b089c5d` passed pinned private workflow run
+`31297278395`. Its exact artifact is `paper/manuscript.pdf`, SHA-256
+`3a5e2f2046ee6b4cab5d9ea74e5f262d703970fe8fc8c9f7d5e0895a2bc3a042`;
 it has four A4 pages and passed the text/privacy, metadata, searchability, and
 page-by-page visual checks recorded in `paper/PDF_PREFLIGHT.md`. No PDF badge
 is authorized until the workflow passes on public `main` and is anonymously

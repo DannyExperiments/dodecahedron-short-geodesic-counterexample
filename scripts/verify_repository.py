@@ -12,8 +12,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "SHA256SUMS.txt"
-STALE_PDF_SHA256 = (
-    "5b1f46eca24f6f3b5a6d8539aa37668dea1fe09a9e7ba12c5d63b6a1fa2f20f6"
+CURRENT_PDF_SHA256 = (
+    "3a5e2f2046ee6b4cab5d9ea74e5f262d703970fe8fc8c9f7d5e0895a2bc3a042"
 )
 
 REQUIRED = {
@@ -309,34 +309,47 @@ def verify_scope() -> None:
             if phrase in text:
                 raise AssertionError(f"quarantined extension imported into {path.name}: {phrase}")
     status = (ROOT / "STATUS.md").read_text(encoding="utf-8")
-    if "MANUSCRIPT_UNIT_REPAIR_PRIVATE_CI_PENDING" not in status:
-        raise AssertionError("STATUS.md must retain the unit-repair private-CI hold")
+    if "PUBLIC_CANDIDATE_PASS_VISIBILITY_PENDING" not in status:
+        raise AssertionError("STATUS.md must retain the visibility-pending boundary")
     if "No absolute historical-priority or first-discovery claim" not in status:
         raise AssertionError("STATUS.md must retain the priority disclaimer")
     if not (ROOT / "paper/manuscript.pdf").is_file():
         raise AssertionError("exact-source manuscript PDF is required")
-    if digest(ROOT / "paper/manuscript.pdf") != STALE_PDF_SHA256:
-        raise AssertionError("paper/manuscript.pdf is not the recorded stale artifact")
+    if digest(ROOT / "paper/manuscript.pdf") != CURRENT_PDF_SHA256:
+        raise AssertionError("paper/manuscript.pdf is not the recorded exact-source artifact")
     build_status = (ROOT / "paper/BUILD_STATUS.md").read_text(encoding="utf-8")
     required_build_markers = [
-        "CURRENT_SOURCE_PDF_REBUILD: PENDING_PRIVATE_CI",
-        "CURRENT_SOURCE_VISUAL_PREFLIGHT: PENDING_NEW_ARTIFACT",
-        "CURRENT_SOURCE_PDF_PARITY: NOT_ESTABLISHED_SOURCE_CHANGED",
-        "CURRENT_PDF_STATUS: STALE_SUPERSEDED_ARTIFACT",
-        "STALE_PDF_SHA256: 5b1f46eca24f6f3b5a6d8539aa37668dea1fe09a9e7ba12c5d63b6a1fa2f20f6",
-        "EVIDENCE_BUNDLE_STATUS: STALE_PENDING_REBUILT_PDF",
-        "RELEASE_BADGE_ELIGIBLE: NO",
+        "CURRENT_SOURCE_PDF_REBUILD: PASS_PRIVATE_CI",
+        "CURRENT_SOURCE_VISUAL_PREFLIGHT: PASS_ALL_4_PAGES",
+        "CURRENT_SOURCE_PDF_PARITY: PASS_EXACT_SOURCE",
+        "CURRENT_SOURCE_TREE: 7edd8df23e6a90174aa7cc67cb14195d1b089c5d",
+        "CURRENT_SOURCE_COMMIT: 825b394cf0b0d9ad551d9edb1413840081a5af5b",
+        "CURRENT_SOURCE_WORKFLOW_RUN: 31297278395",
+        "CURRENT_SOURCE_WORKFLOW_JOB: 93204339587",
+        "CURRENT_ARTIFACT_ID: 9033381151",
+        "CURRENT_ARTIFACT_ZIP_SHA256: d7c53ef2d4ddbea11f6f4b61e7a211454e59a6e094616963bd0412eb08d93c3a",
+        "CURRENT_PDF_SHA256: 3a5e2f2046ee6b4cab5d9ea74e5f262d703970fe8fc8c9f7d5e0895a2bc3a042",
+        "CURRENT_PDF_STATUS: PASS_EXACT_SOURCE_PRIVATE_CI_ARTIFACT",
+        "EVIDENCE_BUNDLE_STATUS: REBUILT_EXACT_SOURCE",
+        "RELEASE_BADGE_ELIGIBLE: NO_PUBLIC_MAIN_PENDING",
     ]
     for marker in required_build_markers:
         if marker not in build_status:
             raise AssertionError(f"BUILD_STATUS.md missing current boundary: {marker}")
     preflight = (ROOT / "paper/PDF_PREFLIGHT.md").read_text(encoding="utf-8")
     required_preflight_markers = [
-        "CURRENT_SOURCE_PDF_REBUILD: PENDING_PRIVATE_CI",
-        "CURRENT_SOURCE_VISUAL_PREFLIGHT: PENDING_NEW_ARTIFACT",
-        "CURRENT_SOURCE_PDF_PARITY: NOT_ESTABLISHED_SOURCE_CHANGED",
-        "CURRENT_ARTIFACT_VERDICT: STALE_DO_NOT_RELEASE",
-        "CURRENT_RELEASE_VERDICT: HOLD_UNIT_REPAIR_PDF_PENDING",
+        "CURRENT_SOURCE_PDF_REBUILD: PASS_PRIVATE_CI",
+        "CURRENT_SOURCE_VISUAL_PREFLIGHT: PASS_ALL_4_PAGES",
+        "CURRENT_SOURCE_PDF_PARITY: PASS_EXACT_SOURCE",
+        "CURRENT_ARTIFACT_VERDICT: PASS_EXACT_SOURCE_PRIVATE_CI",
+        "CURRENT_RELEASE_VERDICT: PRIVATE_CANDIDATE_PASS_PUBLIC_ACTION_PENDING",
+        "FINAL_EXACT_SOURCE_TREE: 7edd8df23e6a90174aa7cc67cb14195d1b089c5d",
+        "FINAL_EXACT_SOURCE_COMMIT: 825b394cf0b0d9ad551d9edb1413840081a5af5b",
+        "FINAL_EXACT_WORKFLOW_RUN: 31297278395",
+        "FINAL_EXACT_WORKFLOW_JOB: 93204339587",
+        "FINAL_ARTIFACT_ID: 9033381151",
+        "FINAL_ARTIFACT_ZIP_SHA256: d7c53ef2d4ddbea11f6f4b61e7a211454e59a6e094616963bd0412eb08d93c3a",
+        "FINAL_PDF_SHA256: 3a5e2f2046ee6b4cab5d9ea74e5f262d703970fe8fc8c9f7d5e0895a2bc3a042",
     ]
     for marker in required_preflight_markers:
         if marker not in preflight:
@@ -349,8 +362,8 @@ def verify_scope() -> None:
         raise AssertionError("README.md must retain the qualified novelty classification")
     if "RELEASE_NOTES_v1.0.0.md" not in readme:
         raise AssertionError("README.md must link the final Version 1.0.0 release notes")
-    if "Private repair hold" not in readme or "embedded PDF" not in readme:
-        raise AssertionError("README.md must disclose the stale PDF repair hold")
+    if "Private candidate status" not in readme or "page-by-page visual preflight" not in readme:
+        raise AssertionError("README.md must record exact-source PDF preflight")
 
     security = (ROOT / "SECURITY.md").read_text(encoding="utf-8")
     security_markers = [
@@ -409,7 +422,7 @@ def main() -> int:
     print("WITNESS_SEMANTICS: SAME_PHYSICAL_WITNESS_UNDER_RELABELING PASS")
     print("CANONICAL_SCOPE_SCAN: PASS")
     print("ARCHIVE_INTEGRITY: PASS")
-    print("PRIVATE_SOURCE_REPAIR_VERIFICATION: PASS_PDF_REBUILD_PENDING")
+    print("PUBLIC_CANDIDATE_VERIFICATION: PASS_VISIBILITY_PENDING")
     return 0
 
 

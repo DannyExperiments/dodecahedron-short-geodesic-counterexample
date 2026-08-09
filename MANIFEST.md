@@ -9,8 +9,8 @@ This repository is an allowlisted, sanitized release surface. It contains:
 - canonical exact verifier programs and an independently written exact
   same-witness encoding under relabeling, with expected outputs and explicit
   raw/edge-normalized length data;
-- unit-corrected core-only manuscript TeX and bibliography; the embedded PDF
-  and its prior preflight are explicitly marked stale pending private CI;
+- unit-corrected core-only manuscript TeX, bibliography, and exact-source
+  private-CI PDF with a fresh four-page visual/text/metadata preflight;
 - three independent public-source priority lanes, represented by sanitized
   literature/status and architecture/terminology reports;
 - formalization feasibility and Aristotle request material;
