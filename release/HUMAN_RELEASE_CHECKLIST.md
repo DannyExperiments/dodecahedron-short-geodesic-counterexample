@@ -3,10 +3,10 @@
 - [ ] Exact final theorem and exclusions approved.
 - [ ] All mathematical audit objections reconciled.
 - [x] Published census conflict reconciled with neutral exact wording.
-- [x] Documented public-source priority scan reconciled through 2026-08-09.
+- [x] Three independent public-source priority lanes reconciled through 2026-08-09.
 - [ ] Priority wording approved.
-- [ ] Final PDF opened and reviewed page by page.
-- [ ] Final TeX/PDF hashes match the audited package.
+- [ ] Current exact-source PDF opened and reviewed page by page.
+- [ ] Current TeX/PDF hashes match the audited private package.
 - [ ] Both verifier workflows pass on the default branch.
 - [ ] Formalization claim and badge, if any, match rebuilt scope.
 - [ ] Privacy and third-party redistribution scan passes.

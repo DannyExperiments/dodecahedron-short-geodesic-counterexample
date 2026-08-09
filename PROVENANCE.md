@@ -2,7 +2,8 @@
 
 This clean candidate repository was assembled from a frozen exact
 counterexample certificate, two independent exact verifier encodings, and a
-public-safe hostile audit. The private evidence archive retains raw prompts,
+public-safe hostile audits, and three independent public-source priority lanes.
+The private evidence archive retains raw prompts,
 model receipts, thread URLs, and source-research material; none of those
 private artifacts is redistributed here.
 

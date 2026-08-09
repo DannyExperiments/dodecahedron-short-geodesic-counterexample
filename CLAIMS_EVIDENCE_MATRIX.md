@@ -8,9 +8,10 @@
 | Endpoint graph distance is exactly 2 | explicit `0-16-2` path plus nonadjacency | both verifier encodings | graph distance, not unfolded Euclidean distance |
 | The trajectory is source type `A0` | Figure-8 ray transport and `-S0=eta^2*S1` | source-frame verifier; hostile audit | terminal tangent is reversed; no extra `alpha` restriction |
 | Self-intersections do not invalidate shortness | source definition and local Euclidean chart argument | hostile audit | no simplicity condition is imported |
-| The witness refutes Fuchs Conjecture 3.2 | conjunction of all rows above | hostile audit | priority/current status remains separate |
+| The witness refutes Fuchs Conjecture 3.2 | conjunction of all rows above | two independent hostile mathematical audits | priority/current status remains separate |
 | The published `A0`/distance-two census zero is erroneous under the printed conditions | exact length and angle-sector checks; all core rows above; source pages 506 and 515 | `evidence/CENSUS_RECONCILIATION.md` | omission vs misclassification vs reporting mechanism remains unknown |
-| No earlier public counterexample was located through 2026-08-09 | documented public-source scan | moderate-low confidence | negative search does not establish absolute priority or first discovery |
+| No earlier public counterexample was located through 2026-08-09 | three independent public-source priority lanes; literature and architecture reports | apparently new after documented search, moderate confidence | negative search does not establish absolute priority or first discovery |
+| The current citation-repaired TeX and retained PDF are source-identical | **not asserted** | prior three-page PDF is retained only as a stale historical artifact | exact-source rebuild, source/PDF comparison, and visual re-preflight are pending; PDF badge remains withheld |
 | A stronger all-length classification holds | **not asserted** | none accepted | explicitly excluded |
 | The headline theorem is formally verified | **not asserted** | feasibility packet only | no Lean/Aristotle badge |
 

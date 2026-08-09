@@ -1,9 +1,12 @@
 # Manuscript status
 
-`manuscript.tex` is a core-only source candidate.  It passed a hostile
-source-level audit against the canonical certificate, but it has not yet
-cleanly compiled or been approved for release.  No `manuscript.pdf` exists and
-no visual-preflight claim is made.
+`manuscript.tex` is the current core-only manuscript source. It passed a
+hostile source-level audit against the canonical certificate; its later source
+number and self-intersection citation repairs do not change the mathematics.
+`manuscript.pdf` was built from the prior source and is retained only as a
+stale historical artifact. Exact-source rebuild, source/PDF comparison, and
+page-by-page visual re-preflight are pending. Nothing here is approved for
+public release.
 
 The final paper must:
 
@@ -24,8 +27,8 @@ See [`HOSTILE_MANUSCRIPT_AUDIT_PROMPT.md`](HOSTILE_MANUSCRIPT_AUDIT_PROMPT.md),
 [`SOURCE_TO_CANONICAL_COMPARISON.md`](SOURCE_TO_CANONICAL_COMPARISON.md), and
 [`BUILD_STATUS.md`](BUILD_STATUS.md).
 
-The PDF workflow and README badge must not be enabled until a final PDF
-cleanly rebuilds and passes visual preflight.  The historical census software
+The PDF badge must not be enabled until the same workflow passes on the public
+default branch and its image and target are anonymously click-tested. The historical census software
 mechanism is deliberately described as unknown; the source candidate claims
 only the demonstrable error in the published zero cell under the printed
 conditions.

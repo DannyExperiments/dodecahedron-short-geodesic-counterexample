@@ -67,3 +67,12 @@ python3 scripts/verify_repository.py
 This verifies required files, `SHA256SUMS.txt`, the public-safe file policy,
 scope exclusions, absence of private paths/internal URLs, and deterministic
 evidence-bundle integrity.
+
+A superseded layout-repaired manuscript source passed private workflow run
+`31290774033`. Its retained historical PDF is `paper/manuscript.pdf`, SHA-256
+`93acb2831ca1f52129a78940d6e67aa1f30d765457bb8680fbc0b97b1c41659d`;
+it has three A4 pages and passed the historical text/privacy and visual checks
+recorded in `paper/PDF_PREFLIGHT.md`. The current TeX and bibliography contain
+a source-number correction and an explicit self-intersection citation, so
+source/PDF parity is not established. Exact-source rebuild and page-by-page
+visual re-preflight are pending, and no PDF badge is authorized.

@@ -24,7 +24,14 @@ comparison nor source audit replaces a PDF build and visual preflight.
 | published census zero is erroneous under printed conditions | `evidence/CENSUS_RECONCILIATION.md` | qualified exactly |
 | historical enumeration failure mechanism | unavailable | stated unknown |
 | all-length M10 classification | not proved | explicitly excluded |
-| novelty and historical priority | documented scan through 2026-08-09 | qualified moderate-low negative-search language only; no absolute-priority claim |
+| novelty and historical priority | three independent public-source priority lanes through 2026-08-09 | apparently new after documented search, moderate confidence; no absolute-priority claim |
 
 The source candidate contains no author entry, no M10 state count, and no
 claim of formal verification, peer review, public release, or DOI deposit.
+
+After the mathematical comparison, the Fuchs 2009 series number was corrected
+to `MPIM Preprint Series 2009 (91)` and an explicit Fuchs 2016 source was added
+for the sentence permitting self-intersections. These are source-supported
+citation repairs only; the theorem, certificate, and proof are unchanged. The
+retained PDF predates those repairs, so current source/PDF parity and visual
+preflight are pending.

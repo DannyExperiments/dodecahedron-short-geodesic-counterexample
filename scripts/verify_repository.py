@@ -23,11 +23,15 @@ REQUIRED = {
     "CLAIM_SCOPE_AND_LIMITATIONS.md",
     "REPRODUCIBILITY.md",
     "audits/public_safe_reports/MATHEMATICAL_AUDIT.md",
+    "audits/public_safe_reports/FRESH_HOSTILE_MATHEMATICAL_AUDIT_2026-08-09.md",
+    "audits/public_safe_reports/LITERATURE_PRIORITY_AUDIT_2026-08-09.md",
+    "audits/public_safe_reports/PRIORITY_AUDIT_ARCHITECTURE_2026-08-09.md",
     "verification/src/canonical/verify_candidate.py",
     "verification/src/canonical/verify_source_frame.py",
     "verification/src/independent/verify_counterexample.py",
     "formalization/FORMALIZATION_FEASIBILITY.md",
     "paper/manuscript.tex",
+    "paper/manuscript.pdf",
     "paper/references.bib",
     "paper/HOSTILE_MANUSCRIPT_AUDIT_PROMPT.md",
     "paper/SOURCE_TO_CANONICAL_COMPARISON.md",
@@ -163,17 +167,54 @@ def verify_scope() -> None:
             if phrase in text:
                 raise AssertionError(f"quarantined extension imported into {path.name}: {phrase}")
     status = (ROOT / "STATUS.md").read_text(encoding="utf-8")
-    if "CORE_PASS_CENSUS_RECONCILED_RELEASE_HOLD" not in status:
+    if "CORE_PASS_CENSUS_RECONCILED_THREE_PRIORITY_LANES_PDF_REBUILD_PENDING_RELEASE_HOLD" not in status:
         raise AssertionError("STATUS.md must retain the reconciled release hold")
     if "No absolute historical-priority or first-discovery claim" not in status:
         raise AssertionError("STATUS.md must retain the priority disclaimer")
-    if (ROOT / "paper/manuscript.pdf").exists():
-        raise AssertionError("source-only preparation must not contain a manuscript PDF")
+    if not (ROOT / "paper/manuscript.pdf").is_file():
+        raise AssertionError("retained historical manuscript PDF is required")
     build_status = (ROOT / "paper/BUILD_STATUS.md").read_text(encoding="utf-8")
-    if "COMPILE_ATTEMPTED_IN_THIS_PREPARATION_PASS: YES" not in build_status:
-        raise AssertionError("BUILD_STATUS.md must record the private CI compile attempt")
-    if "LAST_COMPILE_RESULT: FAILED_NONMATHEMATICAL_TEX_DECLARATION_REPAIRED_RERUN_PENDING" not in build_status:
-        raise AssertionError("BUILD_STATUS.md must retain the exact pending rerun state")
+    required_build_markers = [
+        "CURRENT_SOURCE_PDF_REBUILD: PENDING",
+        "CURRENT_SOURCE_VISUAL_PREFLIGHT: PENDING",
+        "CURRENT_SOURCE_PDF_PARITY: NOT_ESTABLISHED",
+        "HISTORICAL_PDF_STATUS: STALE_AFTER_SOURCE_CORRECTION",
+        "RELEASE_BADGE_ELIGIBLE: NO",
+    ]
+    for marker in required_build_markers:
+        if marker not in build_status:
+            raise AssertionError(f"BUILD_STATUS.md missing current boundary: {marker}")
+    preflight = (ROOT / "paper/PDF_PREFLIGHT.md").read_text(encoding="utf-8")
+    required_preflight_markers = [
+        "CURRENT_SOURCE_PDF_REBUILD: PENDING",
+        "CURRENT_SOURCE_VISUAL_PREFLIGHT: PENDING",
+        "CURRENT_SOURCE_PDF_PARITY: NOT_ESTABLISHED",
+        "HISTORICAL_ARTIFACT_STATUS: STALE_AFTER_SOURCE_CORRECTION",
+        "CURRENT_RELEASE_VERDICT: HOLD",
+    ]
+    for marker in required_preflight_markers:
+        if marker not in preflight:
+            raise AssertionError(f"PDF_PREFLIGHT.md missing current boundary: {marker}")
+
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    if "Three independent public-source priority lanes" not in readme:
+        raise AssertionError("README.md must record all three independent priority lanes")
+    if "apparently new after documented search" not in readme:
+        raise AssertionError("README.md must retain the qualified novelty classification")
+
+    bibliography = (ROOT / "paper/references.bib").read_text(encoding="utf-8")
+    manuscript = (ROOT / "paper/manuscript.tex").read_text(encoding="utf-8")
+    if "@article{Fuchs2016" not in bibliography or "10.1007/s40598-016-0040-z" not in bibliography:
+        raise AssertionError("references.bib must contain the explicit Fuchs 2016 source")
+    if "Fuchs2016" not in manuscript:
+        raise AssertionError("manuscript.tex must cite Fuchs 2016 for self-intersections")
+
+    for path in ROOT.rglob("*"):
+        if not path.is_file() or ".git" in path.parts or path.suffix.lower() not in TEXT_SUFFIXES:
+            continue
+        stale_identifier = "2009" + "-" + "34"
+        if stale_identifier in path.read_text(encoding="utf-8", errors="strict"):
+            raise AssertionError(f"stale Fuchs preprint identifier in {path.relative_to(ROOT)}")
 
 
 def verify_archives() -> None:

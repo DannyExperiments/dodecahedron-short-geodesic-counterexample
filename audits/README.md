@@ -6,16 +6,23 @@ source files remain outside the public-candidate repository.
 
 ## Mathematical gate
 
-One independent hostile audit has reconstructed and passed the literal core
-counterexample with high confidence. The exact replay and source-frame checks
-corroborate it. Any later exact fatal objection would still block release.
+Two independent hostile mathematical audits have reconstructed and passed the
+literal core counterexample with high confidence. A separate hostile
+source-level manuscript audit also passed. The exact replay and source-frame
+checks corroborate them. Any later exact fatal objection would still block
+release.
 
 Public-safe report:
 
 - [`public_safe_reports/MATHEMATICAL_AUDIT.md`](public_safe_reports/MATHEMATICAL_AUDIT.md)
+- [`public_safe_reports/FRESH_HOSTILE_MATHEMATICAL_AUDIT_2026-08-09.md`](public_safe_reports/FRESH_HOSTILE_MATHEMATICAL_AUDIT_2026-08-09.md)
 
 ## Priority gate
 
-A documented public-source scan through August 9, 2026 found no earlier
-counterexample. It supports only a qualified moderate-low novelty assessment;
-absolute historical priority and first discovery are not claimed.
+Three independent public-source priority lanes through August 9, 2026 found no
+earlier counterexample. They support only the qualified classification
+apparently new after documented search, with moderate confidence; absolute
+historical priority and first discovery are not claimed.
+
+- [`public_safe_reports/LITERATURE_PRIORITY_AUDIT_2026-08-09.md`](public_safe_reports/LITERATURE_PRIORITY_AUDIT_2026-08-09.md)
+- [`public_safe_reports/PRIORITY_AUDIT_ARCHITECTURE_2026-08-09.md`](public_safe_reports/PRIORITY_AUDIT_ARCHITECTURE_2026-08-09.md)

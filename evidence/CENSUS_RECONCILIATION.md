@@ -54,7 +54,8 @@ theorem.
   Regular Polyhedra*, Arnold Mathematical Journal 7 (2021), 493--517,
   DOI `10.1007/s40598-020-00170-8`, especially printed pages 502, 506, and
   515.
-- Dmitry Fuchs, *Geodesics on a regular dodecahedron*, MPIM preprint 2009-34.
+- Dmitry Fuchs, *Geodesics on a regular dodecahedron*, MPIM Preprint Series
+  2009 (91).
 - [`../proof/PROBLEM_AND_PROOF.md`](../proof/PROBLEM_AND_PROOF.md).
 - [`../verification/`](../verification/).
 - [`../audits/public_safe_reports/MATHEMATICAL_AUDIT.md`](../audits/public_safe_reports/MATHEMATICAL_AUDIT.md).

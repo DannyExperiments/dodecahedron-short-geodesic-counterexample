@@ -3,7 +3,7 @@
 The public evidence consists of:
 
 - the exact human-readable certificate;
-- the public-safe audit report;
+- the public-safe mathematical and priority audit reports;
 - the public-safe source-census reconciliation;
 - the canonical and independent exact verifier sources;
 - their expected outputs;

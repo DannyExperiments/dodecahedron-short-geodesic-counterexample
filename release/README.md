@@ -18,4 +18,6 @@ Before release:
 10. make the repository public and create an immutable release.
 
 `EVIDENCE_BUNDLE.zip` is a deterministic, sanitized subset. It does not
-contain private evidence or third-party source files.
+contain private evidence, third-party source files, or the retained stale
+historical PDF. A current PDF may be added only after exact-source rebuild and
+visual re-preflight.

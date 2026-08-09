@@ -4,10 +4,14 @@ This repository is an allowlisted, sanitized candidate surface. It contains:
 
 - theorem-first problem and counterexample exposition;
 - a source-faithful reconciliation of the published census conflict;
-- one public-safe mathematical audit report;
+- two public-safe hostile mathematical audit reports and a separate hostile
+  source-level manuscript audit status;
 - two independent exact verifier implementations and expected outputs;
-- core-only manuscript source, hostile-audit status, build instructions,
-  and bibliography;
+- current core-only manuscript TeX and bibliography, a retained historical PDF
+  explicitly marked stale, hostile-audit status, and pending exact-source
+  rebuild and visual re-preflight records;
+- three independent public-source priority lanes, represented by sanitized
+  literature/status and architecture/terminology reports;
 - formalization feasibility and Aristotle request material;
 - deterministic evidence-bundle tooling;
 - release, badge, and branch-protection guidance; and
