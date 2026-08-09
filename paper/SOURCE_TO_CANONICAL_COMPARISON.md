@@ -19,7 +19,7 @@ comparison nor source audit replaces a PDF build and visual preflight.
 | no intermediate developed vertex | canonical verifier | preserved |
 | graph distance `2` through `0-16-2` | frozen certificate | preserved |
 | exact source identity `-S0=eta^2*S1` | source-frame verifier | preserved |
-| squared edge-unit length `(307+137 sqrt(5))/2` | both exact verifiers | preserved |
+| squared edge-unit length `(307+137 sqrt(5))/2` | canonical verifier | preserved |
 | three transverse self-intersections | source-frame verifier | explicitly disclosed |
 | published census zero is erroneous under printed conditions | `evidence/CENSUS_RECONCILIATION.md` | qualified exactly |
 | historical enumeration failure mechanism | unavailable | stated unknown |
