@@ -4,7 +4,7 @@
 CURRENT_SOURCE_PDF_REBUILD: PASS_PRIVATE_CI
 CURRENT_SOURCE_VISUAL_PREFLIGHT: PASS_ALL_4_PAGES
 CURRENT_SOURCE_PDF_PARITY: PASS_EXACT_SOURCE
-CURRENT_RELEASE_VERDICT: PUBLIC_MAIN_CI_PASS_RELEASE_PENDING
+CURRENT_RELEASE_VERDICT: DOI_DEPOSITED
 CURRENT_PDF_FILE: paper/manuscript.pdf
 CURRENT_ARTIFACT_VERDICT: PASS_EXACT_SOURCE_PRIVATE_CI
 UNIT_REPAIR: SQUARED_VALUE_306_670656458736_VS_LENGTH_17_512014631639
@@ -31,6 +31,10 @@ FONT_EMBEDDING: NOT_INDEPENDENTLY_CHECKED
 PUBLIC_MAIN_COMMIT: ea9c20f27fa2e9fa98d5fb055aa17fe5939b40a7
 PUBLIC_MAIN_PDF_WORKFLOW_RUN: 31298395841
 PUBLIC_DEFAULT_BRANCH_BADGE: ACTIVE_PASSING_ANONYMOUSLY_TESTED
+IMMUTABLE_RELEASE_TAG: v1.0.0
+IMMUTABLE_RELEASE_COMMIT: 7b403decdc9317f6ba3dc2c4a91243a0bf0c9ff9
+VERSION_DOI: 10.5281/zenodo.21875076
+DOI_FILE_PARITY: PASS_ALL_6_ASSETS
 ```
 
 The unit-corrected exact source rebuilt in the pinned private workflow. The
@@ -46,5 +50,7 @@ address, internal attachment identifier, placeholder, or author identity.
 
 The private-CI preflight alone did not authorize a public badge. The PDF
 workflow later passed on public `main`, and both its badge image and target were
-anonymously click-tested before activation. No immutable Version 1.0.0 release,
-DOI, peer-review claim, or formal-verification claim follows from that badge.
+anonymously click-tested before activation. The subsequent immutable Version
+1.0.0 release and DOI deposit are separately recorded and did not alter the
+PDF. Neither the workflow badge nor the DOI implies peer review or formal
+verification.

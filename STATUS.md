@@ -1,6 +1,6 @@
 # Release status
 
-Current state: `PUBLIC_MAIN_CI_PASS_RELEASE_PENDING`.
+Current state: `DOI_DEPOSITED`.
 
 ## Completed
 
@@ -48,6 +48,15 @@ Current state: `PUBLIC_MAIN_CI_PASS_RELEASE_PENDING`.
       exact replay, and PDF reconstruction workflows.
 - [x] All three non-Lean badge images and targets were anonymously
       click-tested and activated.
+- [x] Immutable Version 1.0.0 published at tag `v1.0.0`, targeting commit
+      `7b403decdc9317f6ba3dc2c4a91243a0bf0c9ff9` without changing the frozen
+      theorem, manuscript, PDF, verifier data, or scope.
+- [x] Version DOI [`10.5281/zenodo.21875076`](https://doi.org/10.5281/zenodo.21875076)
+      and concept DOI [`10.5281/zenodo.21875075`](https://doi.org/10.5281/zenodo.21875075)
+      published and resolved.
+- [x] All six Zenodo files anonymously re-downloaded; their SHA-256 values
+      exactly match the six immutable GitHub Version 1.0.0 release assets.
+- [x] DOI badge image and DOI target anonymously returned HTTP 200.
 
 ## Remaining release steps
 
@@ -60,9 +69,9 @@ Current state: `PUBLIC_MAIN_CI_PASS_RELEASE_PENDING`.
       archive checks.
 - [x] Repository authorship convention `DannyExperiments`, AI disclosure,
       all-rights-reserved license posture, and DOI metadata pattern approved.
-- [ ] Publish the immutable Version 1.0.0 tag and release with the exact staged
+- [x] Publish the immutable Version 1.0.0 tag and release with the exact staged
       assets and checksum ledger.
-- [ ] Deposit and resolve the DOI against that immutable release.
+- [x] Deposit and resolve the DOI against that immutable release.
 - [ ] Publish any external problem-page notice after release and DOI checks.
 
 ## Explicit exclusions
@@ -70,7 +79,7 @@ Current state: `PUBLIC_MAIN_CI_PASS_RELEASE_PENDING`.
 - No absolute historical-priority or first-discovery claim is authorized; the
   only permitted novelty wording is the qualified moderate-confidence negative-search
   result with its 2026-08-09 cutoff.
-- No DOI or external status notice exists yet.
+- No external problem-page status notice has been posted yet.
 - No journal acceptance, peer review, or human-specialist endorsement is
   claimed.
 - No Lean or Aristotle result exists in this repository.

@@ -3,6 +3,7 @@
 [![Verify public evidence](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/verify.yml)
 [![Replay exact certificate](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/replay.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/replay.yml)
 [![PDF build](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/pdf.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/pdf.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21875076.svg)](https://doi.org/10.5281/zenodo.21875076)
 
 No Lean badge is shown: no scope-matched theorem is kernel checked.
 
@@ -15,15 +16,20 @@ No Lean badge is shown: no scope-matched theorem is kernel checked.
 [Evidence bundle](release/EVIDENCE_BUNDLE.zip) ·
 [Formalization status](formalization/README.md) ·
 [Release notes](release/RELEASE_NOTES_v1.0.0.md) ·
+[Version 1.0.0](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/releases/tag/v1.0.0) ·
+[DOI deposit](release/DOI_DEPOSIT.md) ·
 [Citation](CITATION.cff)
 
-**Public evidence status:** the repository is public. At commit
-`ea9c20f27fa2e9fa98d5fb055aa17fe5939b40a7`, the integrity/privacy, exact
-certificate replay, and PDF reconstruction workflows all passed on `main`;
-the three badge images and targets were then anonymously click-tested. The
-unit-corrected paper PDF also retains its earlier hash, text, metadata, and
-page-by-page visual preflight. An immutable Version 1.0.0 release, DOI deposit,
-and external problem-page notice remain pending.
+**Public evidence status:** the immutable Version 1.0.0 release targets commit
+`7b403decdc9317f6ba3dc2c4a91243a0bf0c9ff9` and was published on
+2026-08-10 after the integrity/privacy, exact-certificate replay, and PDF
+reconstruction workflows passed for that commit. Its six audited assets are
+archived at the [version DOI](https://doi.org/10.5281/zenodo.21875076), with
+[concept DOI](https://doi.org/10.5281/zenodo.21875075); all six Zenodo files
+match the immutable GitHub release assets byte for byte. The release tag,
+assets, theorem, manuscript, PDF, verifier data, and scope are unchanged by
+this post-release metadata update, and the frozen PDF retains its page-by-page
+visual preflight. An external problem-page notice remains pending.
 
 Dmitry Fuchs's Conjecture 3.2 asserts that a short geodesic of source type
 `A0` on the regular dodecahedron cannot join vertices at graph distance two.
@@ -120,11 +126,20 @@ rays and the terminal angle uses the reversed terminal tangent. Printed page
 | Current literature and priority | Three independent lanes through 2026-08-09; apparently new after documented search, moderate confidence; no absolute-priority claim |
 | Manuscript | Unit-corrected TeX and exact-source private-CI PDF frozen; four-page visual, text, metadata, and privacy preflight passed |
 | Lean/Aristotle | Feasibility packet prepared; no kernel-checked theorem |
-| Release status | `PUBLIC_MAIN_CI_PASS_RELEASE_PENDING`; public repository and three passing badges confirmed; no immutable release or DOI is claimed |
+| Release status | `DOI_DEPOSITED`; immutable Version 1.0.0 and the version/concept DOI pair are published and hash-verified; external notice remains pending |
 
 The exact verifiers use only Python's standard library. They perform finite
 arithmetic in `Q(sqrt(5))[eta]/(eta^2-phi*eta+1)` and do not use floating point
 for any certification decision. See [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
+
+## Citation
+
+Cite the immutable Version 1.0.0 archive using
+[`10.5281/zenodo.21875076`](https://doi.org/10.5281/zenodo.21875076). The
+collection-level identifier for all versions is
+[`10.5281/zenodo.21875075`](https://doi.org/10.5281/zenodo.21875075). The root
+[`CITATION.cff`](CITATION.cff) supplies the same preferred version citation to
+GitHub's **Cite this repository** control.
 
 ## Repository map
 
@@ -136,7 +151,8 @@ for any certification decision. See [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
   build/preflight records, hostile-audit prompt, and bibliography.
 - [`formalization/`](formalization/) — Lean/Aristotle feasibility and exact
   request packet.
-- [`release/`](release/) — deterministic evidence bundle and release gates.
+- [`release/`](release/) — immutable release hashes, DOI-deposit record, and
+  deterministic current-main evidence bundle.
 - [`scripts/`](scripts/) — scope, privacy, checksum, and replay checks.
 
 ## Automation badges
@@ -144,8 +160,9 @@ for any certification decision. See [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 The repository includes workflows for integrity/privacy verification, exact
 certificate replay, and PDF reconstruction. All three passed on public `main`,
 and their badge images and targets were anonymously click-tested before the
-badges above were activated. No Lean badge is shown because there is no
-scope-matched kernel theorem. The exact activation record is in
+badges above were activated. The DOI badge image and both DOI targets were
+also anonymously checked after deposit. No Lean badge is shown because there
+is no scope-matched kernel theorem. The exact activation record is in
 [`release/BADGE_ACTIVATION.md`](release/BADGE_ACTIVATION.md).
 
 ## Authorship and AI disclosure

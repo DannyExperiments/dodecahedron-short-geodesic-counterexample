@@ -24,5 +24,6 @@ page-by-page visual inspection.
 The exact returned four-page A4 PDF passed page-by-page visual inspection,
 text extraction, metadata inspection, and private-text scanning. The public
 default-branch PDF workflow subsequently passed, and its badge was anonymously
-checked before activation. Immutable release and DOI approval remain separate
-gates. See `BUILD_STATUS.md` and `PDF_PREFLIGHT.md`.
+checked before activation. The later immutable release and DOI deposit were
+separate metadata gates and did not alter this source or PDF. See
+`BUILD_STATUS.md` and `PDF_PREFLIGHT.md`.

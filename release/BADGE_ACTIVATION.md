@@ -12,6 +12,7 @@ These are the exact active README badges:
 [![Verify public evidence](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/verify.yml)
 [![Replay exact certificate](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/replay.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/replay.yml)
 [![PDF build](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/pdf.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/pdf.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21875076.svg)](https://doi.org/10.5281/zenodo.21875076)
 ```
 
 The unit-corrected exact source and integrated PDF also retain their separate
@@ -21,5 +22,8 @@ placeholders or unsafe axioms. Label a partial result exactly, for example
 `Partial exact-witness Lean check`; never write `Lean verified` for a partial
 kernel.
 
-Add the DOI badge only after an immutable release is deposited, the DOI
-resolves, and the archived hashes match the GitHub release.
+The Version 1.0.0 DOI badge was activated only after the DOI and concept DOI
+resolved, all six archived files matched the immutable GitHub release assets,
+and the badge image and target anonymously returned HTTP 200. The badge uses
+the version DOI because it cites the exact immutable Version 1.0.0 artifact;
+the concept DOI is linked in the README citation section.
