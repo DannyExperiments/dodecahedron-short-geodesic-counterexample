@@ -15,7 +15,8 @@ This repository is an allowlisted, sanitized release surface. It contains:
   literature/status and architecture/terminology reports;
 - formalization feasibility and Aristotle request material;
 - deterministic evidence-bundle tooling;
-- release, badge, and branch-protection guidance; and
+- immutable release hashes, DOI-deposit verification, badge and
+  branch-protection records; and
 - citation, provenance, AI disclosure, license, security, and contribution
   files.
 
@@ -28,8 +29,9 @@ It intentionally excludes:
 - the unaudited stronger all-length classification and its computational
   artifacts; and
 - any absolute historical-priority or first-discovery claim, formal
-  verification, peer review, immutable GitHub release publication, or DOI
-  deposit.
+  verification, peer review, or external problem-page notice.
 
 `SHA256SUMS.txt` hashes every regular repository file except itself. The
-deterministic public evidence ZIP has a separate sidecar hash.
+deterministic current-`main` public evidence ZIP has a separate sidecar hash.
+The immutable Version 1.0.0 asset hashes remain separately frozen in
+`release/RELEASE_ASSET_SHA256SUMS.txt`.

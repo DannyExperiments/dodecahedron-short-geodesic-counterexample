@@ -17,6 +17,6 @@
 - [x] Visibility changed to public and anonymously verified.
 - [x] Integrity/privacy, exact replay, and PDF badge images and targets
       anonymously verified after passing on public `main`.
-- [ ] Release tag/assets/hashes approved.
-- [x] DOI metadata pattern approved; minting remains after the immutable public release.
+- [x] Release tag/assets/hashes approved and published as immutable Version 1.0.0.
+- [x] DOI metadata approved, minted, resolved, and checked against the release assets.
 - [ ] External problem-page notice approved.

@@ -15,6 +15,12 @@ LEDGER = ROOT / "SHA256SUMS.txt"
 CURRENT_PDF_SHA256 = (
     "3a5e2f2046ee6b4cab5d9ea74e5f262d703970fe8fc8c9f7d5e0895a2bc3a042"
 )
+IMMUTABLE_RELEASE_ASSET_LEDGER_SHA256 = (
+    "cd6c9a963ee602bb8f4647d772ffcec1b4f6561c0c0c349faf7043bf05799b4d"
+)
+IMMUTABLE_RELEASE_NOTES_SHA256 = (
+    "edd7be749fc7cb1648d08a1909396ae056de6e3c628b741a3651c8be8dbba371"
+)
 
 REQUIRED = {
     "README.md",
@@ -44,6 +50,7 @@ REQUIRED = {
     "release/EVIDENCE_BUNDLE.zip",
     "release/RELEASE_ASSET_SHA256SUMS.txt",
     "release/RELEASE_NOTES_v1.0.0.md",
+    "release/DOI_DEPOSIT.md",
     ".github/workflows/verify.yml",
     ".github/workflows/replay.yml",
     ".github/workflows/pdf.yml",
@@ -309,8 +316,8 @@ def verify_scope() -> None:
             if phrase in text:
                 raise AssertionError(f"quarantined extension imported into {path.name}: {phrase}")
     status = (ROOT / "STATUS.md").read_text(encoding="utf-8")
-    if "PUBLIC_MAIN_CI_PASS_RELEASE_PENDING" not in status:
-        raise AssertionError("STATUS.md must retain the release-pending boundary")
+    if "Current state: `DOI_DEPOSITED`." not in status:
+        raise AssertionError("STATUS.md must record the DOI-deposited state")
     if "No absolute historical-priority or first-discovery claim" not in status:
         raise AssertionError("STATUS.md must retain the priority disclaimer")
     if not (ROOT / "paper/manuscript.pdf").is_file():
@@ -334,6 +341,11 @@ def verify_scope() -> None:
         "PUBLIC_MAIN_COMMIT: ea9c20f27fa2e9fa98d5fb055aa17fe5939b40a7",
         "PUBLIC_MAIN_PDF_WORKFLOW_RUN: 31298395841",
         "RELEASE_BADGE_ELIGIBLE: PASS_PUBLIC_MAIN_ANONYMOUSLY_TESTED",
+        "IMMUTABLE_RELEASE_TAG: v1.0.0",
+        "IMMUTABLE_RELEASE_COMMIT: 7b403decdc9317f6ba3dc2c4a91243a0bf0c9ff9",
+        "IMMUTABLE_RELEASE_PUBLISHED_AT: 2026-08-10T14:34:27Z",
+        "VERSION_DOI: 10.5281/zenodo.21875076",
+        "DOI_FILE_PARITY: PASS_ALL_6_ASSETS",
     ]
     for marker in required_build_markers:
         if marker not in build_status:
@@ -344,7 +356,7 @@ def verify_scope() -> None:
         "CURRENT_SOURCE_VISUAL_PREFLIGHT: PASS_ALL_4_PAGES",
         "CURRENT_SOURCE_PDF_PARITY: PASS_EXACT_SOURCE",
         "CURRENT_ARTIFACT_VERDICT: PASS_EXACT_SOURCE_PRIVATE_CI",
-        "CURRENT_RELEASE_VERDICT: PUBLIC_MAIN_CI_PASS_RELEASE_PENDING",
+        "CURRENT_RELEASE_VERDICT: DOI_DEPOSITED",
         "FINAL_EXACT_SOURCE_TREE: 7edd8df23e6a90174aa7cc67cb14195d1b089c5d",
         "FINAL_EXACT_SOURCE_COMMIT: 825b394cf0b0d9ad551d9edb1413840081a5af5b",
         "FINAL_EXACT_WORKFLOW_RUN: 31297278395",
@@ -355,24 +367,30 @@ def verify_scope() -> None:
         "PUBLIC_MAIN_COMMIT: ea9c20f27fa2e9fa98d5fb055aa17fe5939b40a7",
         "PUBLIC_MAIN_PDF_WORKFLOW_RUN: 31298395841",
         "PUBLIC_DEFAULT_BRANCH_BADGE: ACTIVE_PASSING_ANONYMOUSLY_TESTED",
+        "IMMUTABLE_RELEASE_TAG: v1.0.0",
+        "IMMUTABLE_RELEASE_COMMIT: 7b403decdc9317f6ba3dc2c4a91243a0bf0c9ff9",
+        "VERSION_DOI: 10.5281/zenodo.21875076",
+        "DOI_FILE_PARITY: PASS_ALL_6_ASSETS",
     ]
     for marker in required_preflight_markers:
         if marker not in preflight:
             raise AssertionError(f"PDF_PREFLIGHT.md missing current boundary: {marker}")
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    if "Three independent public-source priority lanes" not in readme:
+    flat_readme = " ".join(readme.split())
+    if "Three independent public-source priority lanes" not in flat_readme:
         raise AssertionError("README.md must record all three independent priority lanes")
-    if "apparently new after documented search" not in readme:
+    if "apparently new after documented search" not in flat_readme:
         raise AssertionError("README.md must retain the qualified novelty classification")
     if "RELEASE_NOTES_v1.0.0.md" not in readme:
         raise AssertionError("README.md must link the final Version 1.0.0 release notes")
-    if "Public evidence status" not in readme or "page-by-page visual preflight" not in readme:
+    if "Public evidence status" not in flat_readme or "page-by-page visual preflight" not in flat_readme:
         raise AssertionError("README.md must record public evidence and exact-source PDF status")
     active_badges = [
         "[![Verify public evidence](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/verify.yml/badge.svg?branch=main)]",
         "[![Replay exact certificate](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/replay.yml/badge.svg?branch=main)]",
         "[![PDF build](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/pdf.yml/badge.svg?branch=main)]",
+        "[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21875076.svg)](https://doi.org/10.5281/zenodo.21875076)",
     ]
     for badge in active_badges:
         if badge not in readme:
@@ -381,8 +399,66 @@ def verify_scope() -> None:
         raise AssertionError("README.md must state the no-Lean-badge boundary")
     if re.search(r"\[!\[[^\]]*Lean[^\]]*\]\(", readme, flags=re.IGNORECASE):
         raise AssertionError("README.md must not display a Lean badge")
-    if "immutable Version 1.0.0 release" not in readme or "DOI deposit" not in readme:
-        raise AssertionError("README.md must retain immutable-release and DOI boundaries")
+    doi_readme_markers = [
+        "https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/releases/tag/v1.0.0",
+        "https://doi.org/10.5281/zenodo.21875076",
+        "https://doi.org/10.5281/zenodo.21875075",
+        "DOI_DEPOSITED",
+        "all six Zenodo files",
+    ]
+    for marker in doi_readme_markers:
+        if marker not in readme:
+            raise AssertionError(f"README.md missing release/DOI marker: {marker}")
+
+    current_metadata = [
+        ROOT / "README.md",
+        ROOT / "STATUS.md",
+        ROOT / "MANIFEST.md",
+        ROOT / "CLAIMS_EVIDENCE_MATRIX.md",
+        ROOT / "CLAIM_SCOPE_AND_LIMITATIONS.md",
+        ROOT / "paper/README.md",
+        ROOT / "paper/BUILD.md",
+        ROOT / "paper/PDF_PREFLIGHT.md",
+        ROOT / "release/README.md",
+        ROOT / "release/BADGE_ACTIVATION.md",
+        ROOT / "release/DOI_DEPOSIT.md",
+        ROOT / "release/HUMAN_RELEASE_CHECKLIST.md",
+    ]
+    for path in current_metadata:
+        text = path.read_text(encoding="utf-8")
+        if "PUBLIC_MAIN_CI_PASS_RELEASE_PENDING" in text:
+            raise AssertionError(f"stale release-pending state in {path.relative_to(ROOT)}")
+
+    citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    citation_markers = [
+        "date-released: 2026-08-10",
+        'doi: "10.5281/zenodo.21875076"',
+        'url: "https://doi.org/10.5281/zenodo.21875076"',
+        'value: "10.5281/zenodo.21875075"',
+        'value: "https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/releases/tag/v1.0.0"',
+    ]
+    for marker in citation_markers:
+        if marker not in citation:
+            raise AssertionError(f"CITATION.cff missing release/DOI marker: {marker}")
+
+    doi_record = (ROOT / "release/DOI_DEPOSIT.md").read_text(encoding="utf-8")
+    doi_record_markers = [
+        "Release ID: `367419756`",
+        "Tagged commit: `7b403decdc9317f6ba3dc2c4a91243a0bf0c9ff9`",
+        "Tagged tree: `90a30f779b522ec140bb0aff1adc9b9a9550f01c`",
+        "Version DOI: <https://doi.org/10.5281/zenodo.21875076>",
+        "Concept DOI: <https://doi.org/10.5281/zenodo.21875075>",
+        "All six files",
+        "No external problem-page notice is asserted",
+    ]
+    for marker in doi_record_markers:
+        if marker not in doi_record:
+            raise AssertionError(f"DOI_DEPOSIT.md missing closure marker: {marker}")
+
+    if digest(ROOT / "release/RELEASE_ASSET_SHA256SUMS.txt") != IMMUTABLE_RELEASE_ASSET_LEDGER_SHA256:
+        raise AssertionError("immutable Version 1.0.0 asset ledger changed")
+    if digest(ROOT / "release/RELEASE_NOTES_v1.0.0.md") != IMMUTABLE_RELEASE_NOTES_SHA256:
+        raise AssertionError("immutable Version 1.0.0 release notes changed")
 
     security = (ROOT / "SECURITY.md").read_text(encoding="utf-8")
     security_markers = [
@@ -441,7 +517,9 @@ def main() -> int:
     print("WITNESS_SEMANTICS: SAME_PHYSICAL_WITNESS_UNDER_RELABELING PASS")
     print("CANONICAL_SCOPE_SCAN: PASS")
     print("ARCHIVE_INTEGRITY: PASS")
-    print("PUBLIC_CANDIDATE_VERIFICATION: PASS_RELEASE_PENDING")
+    print("IMMUTABLE_RELEASE_ASSET_LEDGER: PASS_UNCHANGED")
+    print("DOI_METADATA_CLOSURE: PASS_DEPOSITED")
+    print("PUBLIC_CANDIDATE_VERIFICATION: PASS_DOI_DEPOSITED")
     return 0
 
 

@@ -5,8 +5,8 @@ distinguishes the squared edge-unit value `306.670656458736...` from its square
 root, the length `17.512014631639...`. `manuscript.pdf` is the exact returned
 artifact from the pinned private-CI build of that source. Its four A4 pages
 passed page-by-page visual, searchability, metadata, and private-text
-preflight. The paper is public in the repository, but no immutable Version
-1.0.0 release or DOI has yet been published.
+preflight. The identical PDF is now frozen in the immutable Version 1.0.0
+release and archived under version DOI `10.5281/zenodo.21875076`.
 
 The final paper must:
 

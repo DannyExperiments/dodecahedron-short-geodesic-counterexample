@@ -3,8 +3,20 @@ message: "If you use this research release, cite it using the metadata below."
 title: "A short dodecahedral geodesic at graph distance two"
 type: software
 version: 1.0.0
-date-released: 2026-08-09
+date-released: 2026-08-10
 repository-code: "https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample"
+doi: "10.5281/zenodo.21875076"
+url: "https://doi.org/10.5281/zenodo.21875076"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.21875076"
+    description: "The version DOI for the immutable Version 1.0.0 release."
+  - type: doi
+    value: "10.5281/zenodo.21875075"
+    description: "The concept DOI for all versions of this work."
+  - type: url
+    value: "https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/releases/tag/v1.0.0"
+    description: "The immutable GitHub Version 1.0.0 release."
 authors:
   - name: "DannyExperiments"
 preferred-citation:
@@ -13,7 +25,9 @@ preferred-citation:
   authors:
     - name: "DannyExperiments"
   year: 2026
-  url: "https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample"
+  version: 1.0.0
+  doi: "10.5281/zenodo.21875076"
+  url: "https://doi.org/10.5281/zenodo.21875076"
 keywords:
   - polyhedral geodesics
   - regular dodecahedron

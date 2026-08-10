@@ -40,6 +40,7 @@ know which step of the unavailable historical program or tabulation failed.
   bibliography, self-intersection citation, and squared-length wording rebuilt
   in pinned private CI; the exact four-page A4 PDF passed page-by-page visual,
   text, metadata, and privacy preflight. The public-default-branch PDF workflow
-  subsequently passed and its badge was anonymously checked. Immutable release
-  and DOI publication remain pending.
+  subsequently passed and its badge was anonymously checked. The immutable
+  Version 1.0.0 release and its Zenodo version/concept DOI pair were published
+  on 2026-08-10; all archived files match the GitHub release assets.
 - Formalization is assessed as feasible but has not been attempted.
