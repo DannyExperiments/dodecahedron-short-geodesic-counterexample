@@ -399,10 +399,9 @@ def verify_scope() -> None:
     for badge in active_badges:
         if badge not in readme:
             raise AssertionError(f"README.md missing authorized public-main badge: {badge}")
-    if "No Lean badge is shown" not in readme:
-        raise AssertionError("README.md must state the no-Lean-badge boundary")
-    if re.search(r"\[!\[[^\]]*Lean[^\]]*\]\(", readme, flags=re.IGNORECASE):
-        raise AssertionError("README.md must not display a Lean badge")
+    lean_badges = re.findall(r"\[!\[([^\]]*Lean[^\]]*)\]\(", readme, flags=re.IGNORECASE)
+    if lean_badges != ["Partial Lean graph certificate"]:
+        raise AssertionError("README must show exactly the scoped graph certificate badge")
     doi_readme_markers = [
         "https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/releases/tag/v1.0.0",
         "https://doi.org/10.5281/zenodo.21875076",
