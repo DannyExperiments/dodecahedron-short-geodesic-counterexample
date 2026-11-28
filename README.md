@@ -134,7 +134,7 @@ rays and the terminal angle uses the reversed terminal tangent. Printed page
 | Mathematical audit | Two independent hostile passes with high confidence plus a hostile source-level manuscript pass; exact replay corroborated |
 | Current literature and priority | Three independent lanes through 2026-08-09; apparently new after documented search, moderate confidence; no absolute-priority claim |
 | Manuscript | Unit-corrected TeX and exact-source private-CI PDF frozen; four-page visual, text, metadata, and privacy preflight passed |
-| Lean/Aristotle | Feasibility packet prepared; no kernel-checked theorem |
+| Lean/Aristotle | Lean verifies the endpoint graph distance and ordered face itinerary. Aristotle feasibility material covers the remaining geometric target. |
 | Release status | `DOI_DEPOSITED`; immutable Version 1.0.0 and the version/concept DOI pair are published and hash-verified; external notice remains pending |
 
 The exact verifiers use only Python's standard library. They perform finite
