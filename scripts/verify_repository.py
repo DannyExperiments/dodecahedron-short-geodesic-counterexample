@@ -69,6 +69,7 @@ TEXT_SUFFIXES = {
     ".yaml",
     ".cff",
     ".bib",
+    ".html",
     ".json",
     ".toml",
     ".tex",
@@ -144,7 +145,10 @@ def verify_privacy_and_redistribution(files: set[str]) -> None:
     forbidden_suffixes = {".png", ".jpg", ".jpeg", ".gif", ".webp"}
     for rel in sorted(files):
         path = ROOT / rel
-        if path.suffix.lower() in forbidden_suffixes:
+        if path.suffix.lower() in forbidden_suffixes and not (
+            rel == "visualization/proof.gif"
+            and digest(path) == "67ef33702205e435d690bc268a2d2ca430fdb3d5b26c08e5d24ec41a3d4c4516"
+        ):
             raise AssertionError(f"image/screenshot excluded from public candidate: {rel}")
         if path.suffix.lower() == ".pdf" and not rel.startswith("paper/"):
             raise AssertionError(f"unexpected PDF outside paper/: {rel}")

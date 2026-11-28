@@ -62,6 +62,8 @@ def sha(data: bytes) -> str:
 
 def build_bytes() -> bytes:
     members = {rel: (ROOT / rel).read_bytes() for rel in ALLOWLIST}
+    # Preserve the exact archived README as the public guide evolves.
+    members["README.md"] = (ROOT / "release/evidence-inputs/README-v1.txt").read_bytes()
     ledger = "".join(f"{sha(members[rel])}  {rel}\n" for rel in sorted(members))
     members["SHA256SUMS.txt"] = ledger.encode("utf-8")
     buffer = io.BytesIO()
