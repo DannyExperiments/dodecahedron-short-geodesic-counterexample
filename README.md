@@ -77,6 +77,14 @@ the original program and raw list are unavailable; that uncertainty does not
 affect the exact counterexample.  See
 [`evidence/CENSUS_RECONCILIATION.md`](evidence/CENSUS_RECONCILIATION.md).
 
+## Explore the proof in 3D
+
+![A geodesic in sixteen face visits](visualization/proof.gif)
+
+The vertices are two graph edges apart. The certified surface geodesic has length about 17.512 edge units. The fifteen fractional intersection positions in the proof locate this exact path on a unit-edge regular dodecahedron. The transparent wireframe shows front and back together. Straightness is proved in the planar unfolding. Here “short” means that the path meets no vertex between its endpoints.
+
+[Download the interactive 3D guide](https://raw.githubusercontent.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/main/visualization/explorer.zip). Unzip and open `explorer.html` in a browser. Drag to rotate, or use the Turn and Tilt sliders.
+
 ## Literal certificate
 
 The face-occurrence word is
