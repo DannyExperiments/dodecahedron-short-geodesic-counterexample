@@ -64,7 +64,7 @@ def build_bytes() -> bytes:
     members = {rel: (ROOT / rel).read_bytes() for rel in ALLOWLIST}
     # Preserve the exact archived README as the public guide evolves.
     members["README.md"] = (ROOT / "release/evidence-inputs/README-v1.txt").read_bytes()
-    for archived in ("STATUS.md", "CLAIMS_EVIDENCE_MATRIX.md", "formalization/README.md"):
+    for archived in ("STATUS.md", "CLAIMS_EVIDENCE_MATRIX.md", "CLAIM_SCOPE_AND_LIMITATIONS.md", "formalization/README.md"):
         filename = archived.replace("/", "-").replace(".md", "-v1.txt")
         members[archived] = (ROOT / "release/evidence-inputs" / filename).read_bytes()
     ledger = "".join(f"{sha(members[rel])}  {rel}\n" for rel in sorted(members))
