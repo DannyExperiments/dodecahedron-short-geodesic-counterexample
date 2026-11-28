@@ -43,4 +43,4 @@ know which step of the unavailable historical program or tabulation failed.
   subsequently passed and its badge was anonymously checked. The immutable
   Version 1.0.0 release and its Zenodo version/concept DOI pair were published
   on 2026-08-10; all archived files match the GitHub release assets.
-- Formalization is assessed as feasible but has not been attempted.
+- The [Lean certificate](formalization/README.md) proves that the witness endpoints are at graph distance two and checks the fifteen crossed edges against the ordered face itinerary. The planar developments, interior crossings, exclusion of intermediate vertex hits and endpoint angles defining type A0 remain in the geometric proof.
