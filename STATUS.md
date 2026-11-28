@@ -60,8 +60,7 @@ Current state: `DOI_DEPOSITED`.
 
 ## Remaining release steps
 
-- [x] Formalization status frozen as not attempted; no Lean or Aristotle badge
-      or kernel-verification claim is made.
+- [x] Version 1.0.0 was deposited with a formalization-feasibility report.
 - [x] Rebuild the unit-corrected source in authorized private CI, download and
       hash the exact artifact, and inspect every rendered page.
 - [x] Replace the superseded PDF; rebuild the evidence bundle, release asset
@@ -82,6 +81,6 @@ Current state: `DOI_DEPOSITED`.
 - No external problem-page status notice has been posted yet.
 - No journal acceptance, peer review, or human-specialist endorsement is
   claimed.
-- No Lean or Aristotle result exists in this repository.
+- The public-main partial Lean certificate proves endpoint distance two and the ordered shared edges. The surface geodesic theorem remains outside this certificate.
 - The proposed all-length classification is `NOT_PROVED` and is not part of
   the theorem, manuscript, verifier claim, or release evidence.

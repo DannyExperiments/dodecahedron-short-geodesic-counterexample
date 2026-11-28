@@ -14,7 +14,8 @@
 | No earlier public counterexample was located through 2026-08-09 | three independent public-source priority lanes; literature and architecture reports | apparently new after documented search, moderate confidence | negative search does not establish absolute priority or first discovery |
 | The unit-corrected manuscript distinguishes squared value `306.670656458736...` from length `17.512014631639...` | exact canonical verifier, repaired proof/TeX, and exact-source private-CI PDF | independent HOLD supplied the exact correction; private-CI run `31297278395`; four-page visual/text/metadata preflight; public-main PDF workflow pass | immutable Version 1.0.0 and DOI archive published with exact file parity |
 | A stronger all-length classification holds | **not asserted** | none accepted | explicitly excluded |
-| The headline theorem is formally verified | **not asserted** | feasibility packet only | no Lean/Aristotle badge |
+| Minimum graph distance and ordered shared edges | **Lean-checked** | [graph certificate](formalization/DodecahedronWalk.lean) | combinatorial portion of the witness |
+| The full surface geodesic theorem is formally verified | **open** | [formalization status](formalization/README.md) | unfolding, crossing positions and endpoint angles remain |
 
 ## Computational classification
 

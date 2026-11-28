@@ -3,9 +3,10 @@
 [![Verify public evidence](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/verify.yml)
 [![Replay exact certificate](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/replay.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/replay.yml)
 [![PDF build](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/pdf.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/pdf.yml)
+[![Partial Lean graph certificate](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/dodecahedron-short-geodesic-counterexample/actions/workflows/lean.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21875076.svg)](https://doi.org/10.5281/zenodo.21875076)
 
-No Lean badge is shown: no scope-matched theorem is kernel checked.
+The [partial Lean certificate](formalization/DodecahedronWalk.lean) proves that the minimum graph-walk length from vertex 0 to vertex 2 is exactly two. It also checks all fifteen shared edges along the sixteen face visits. The unfolding, crossing positions and angle classification are proved in the paper.
 
 [Paper PDF](paper/manuscript.pdf) ·
 [TeX source](paper/manuscript.tex) ·
@@ -157,8 +158,7 @@ GitHub's **Cite this repository** control.
 - [`audits/`](audits/) — sanitized audit status and public-safe reports.
 - [`paper/`](paper/) — current core-only manuscript TeX and exact-source PDF,
   build/preflight records, hostile-audit prompt, and bibliography.
-- [`formalization/`](formalization/) — Lean/Aristotle feasibility and exact
-  request packet.
+- [`formalization/`](formalization/) — the graph-walk Lean certificate, scope and the original Aristotle request.
 - [`release/`](release/) — immutable release hashes, DOI-deposit record, and
   deterministic current-main evidence bundle.
 - [`scripts/`](scripts/) — scope, privacy, checksum, and replay checks.
@@ -169,8 +169,7 @@ The repository includes workflows for integrity/privacy verification, exact
 certificate replay, and PDF reconstruction. All three passed on public `main`,
 and their badge images and targets were anonymously click-tested before the
 badges above were activated. The DOI badge image and both DOI targets were
-also anonymously checked after deposit. No Lean badge is shown because there
-is no scope-matched kernel theorem. The exact activation record is in
+also anonymously checked after deposit. The later partial Lean badge covers the graph distance and the ordered face itinerary. The original activation record is in
 [`release/BADGE_ACTIVATION.md`](release/BADGE_ACTIVATION.md).
 
 ## Authorship and AI disclosure

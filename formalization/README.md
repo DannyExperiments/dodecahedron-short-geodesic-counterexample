@@ -1,17 +1,14 @@
-# Formalization status
+# Lean graph certificate
 
-State: `FORMALIZATION_NOT_ATTEMPTED`.
+[DodecahedronWalk.lean](DodecahedronWalk.lean) encodes the twelve face boundaries on the twenty labeled vertices of the paper. Two vertices are adjacent when they occur consecutively in a cyclic boundary. The declaration `endpoint_distance_two` constructs the walk 0–16–2 and proves that every graph walk from 0 to 2 has length at least two. The declaration `itinerary` computes the entire ordered list of common edges for the sixteen face visits. Each consecutive pair has exactly one edge in common.
 
-No theorem in this repository is kernel checked. There is no Lean badge and
-no Aristotle badge.
+Run from the repository root with Lean 4.30.0 and Python 3:
 
-The headline counterexample is a good formalization candidate because it is a
-finite exact certificate. A practical formalization should target the finite
-certificate kernel rather than attempt to formalize the entire theory of
-polyhedral geodesics at once. See
-[`FORMALIZATION_FEASIBILITY.md`](FORMALIZATION_FEASIBILITY.md).
+```sh
+python3 formalization/check_inputs.py
+lean -DwarningAsError=true formalization/DodecahedronWalk.lean
+```
 
-The Aristotle request packet is prepared in [`aristotle/`](aristotle/). A
-returned archive is acceptable only after it is downloaded, inspected,
-rebuilt with pinned dependencies, checked for placeholders/unsafe axioms, and
-compared statement-for-statement with the manuscript theorem.
+The first command compares all face labels, visits and crossed edges against the public proof. The second checks both theorems and prints their axiom dependencies. The project uses Lean’s bundled standard library.
+
+The geometric argument still requires planar developments, sign checks for the crossing positions, exclusion of intermediate vertex hits, and the endpoint-angle computation for source type A0. Those steps are documented in the [paper](../paper/manuscript.pdf), the [exact replay](../verification/) and the [original formalization assessment](FORMALIZATION_FEASIBILITY.md). The original [Aristotle request](aristotle/) was prepared for the wider target. The graph certificate was written separately.
